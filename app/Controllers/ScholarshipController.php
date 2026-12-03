@@ -7,48 +7,191 @@ namespace App\Controllers;
 use App\Models\Scholarship;
 use App\Models\SavedScholarship;
 use App\Models\Application;
+use App\Services\SemanticSearchService;
 
 class ScholarshipController extends Controller
 {
+
     public function index(): void
     {
-        // Nhận dữ liệu tìm kiếm từ URL
         $keyword = trim((string) ($_GET['keyword'] ?? ''));
-        $major = trim((string) ($_GET['major'] ?? ''));
 
-        $minAmountInput = trim((string) ($_GET['min_amount'] ?? ''));
-        $maxAmountInput = trim((string) ($_GET['max_amount'] ?? ''));
+        // Không nhập từ khóa: giữ nguyên cách hiển thị hiện tại
+        if ($keyword === '') {
+            $scholarships = Scholarship::searchPublished();
 
-        // Kiểm tra giá trị tiền hợp lệ
-        $minAmount = (
-            $minAmountInput !== ''
-            && is_numeric($minAmountInput)
-            && (float) $minAmountInput >= 0
-        ) ? (float) $minAmountInput : null;
+            $this->view('scholarships/index', [
+                'scholarships' => $scholarships,
+                'keyword' => $keyword
+            ]);
+            return;
+        }
 
-        $maxAmount = (
-            $maxAmountInput !== ''
-            && is_numeric($maxAmountInput)
-            && (float) $maxAmountInput >= 0
-        ) ? (float) $maxAmountInput : null;
+        // 1. Tìm kiếm theo từ khóa bằng MySQL
+        $keywordResults = Scholarship::searchPublished($keyword);
 
-        // Gọi Model tìm kiếm học bổng
-        $scholarships = Scholarship::searchPublished(
+        // 2. Lấy danh sách học bổng hợp lệ cho MiniLM
+        $semanticData = Scholarship::getSemanticSearchData();
+
+        // 3. Chạy MiniLM cục bộ thông qua Python
+        $startTime = microtime(true);
+
+        $semanticResults = SemanticSearchService::search(
             $keyword,
-            $major,
-            $minAmount,
-            $maxAmount
+            $semanticData
         );
 
-        // Truyền dữ liệu sang View
+        $elapsed = round(microtime(true) - $startTime, 2);
+
+        error_log('MINILM TIME: ' . $elapsed . ' seconds');
+        file_put_contents(
+            dirname(__DIR__, 2) . '/semantic_debug.log',
+            date('Y-m-d H:i:s') .
+                ' | QUERY: ' . $keyword .
+                ' | TIME: ' . $elapsed . ' seconds' .
+                ' | RESULTS: ' . json_encode(
+                    $semanticResults,
+                    JSON_UNESCAPED_UNICODE
+                ) . PHP_EOL,
+            FILE_APPEND | LOCK_EX
+        );
+
+        // Nếu Python lỗi, vẫn sử dụng tìm kiếm từ khóa
+        if ($semanticResults === null) {
+            $scholarships = $keywordResults;
+        } else {
+            // 4. Tạo danh sách học bổng theo ID
+            $scholarshipMap = [];
+
+            foreach ($semanticData as $scholarship) {
+                $id = (int) $scholarship['scholarship_id'];
+                $scholarshipMap[$id] = $scholarship;
+            }
+
+
+            // 5. Khởi tạo kết quả từ MySQL
+            $rankedResults = [];
+
+            foreach ($keywordResults as $scholarship) {
+                $id = (int) $scholarship['scholarship_id'];
+
+                $rankedResults[$id] = [
+                    'scholarship' => $scholarship,
+                    'score' => 0.20
+                ];
+            }
+
+
+            // Lấy hai điểm tương đồng tổng cao nhất
+            $similarityScores = [];
+
+            foreach ($semanticResults as $result) {
+                $similarityScores[] = (float) (
+                    $result['similarity'] ?? 0
+                );
+            }
+
+            rsort($similarityScores, SORT_NUMERIC);
+
+            $topScore = $similarityScores[0] ?? 0;
+            $secondScore = $similarityScores[1] ?? 0;
+
+            // Kiểm tra kết quả đứng đầu có nổi bật không
+            $hasClearTopResult = (
+                $topScore >= 0.20 &&
+                ($topScore - $secondScore) >= 0.10
+            );
+
+            // 6. Kết hợp điểm MiniLM
+            foreach ($semanticResults as $result) {
+                $id = (int) ($result['scholarship_id'] ?? 0);
+
+                if (!isset($scholarshipMap[$id])) {
+                    continue;
+                }
+
+                $similarity = (float) ($result['similarity'] ?? 0);
+
+                $isKeywordMatch = isset($rankedResults[$id]);
+
+
+                // Chấp nhận kết quả khớp từ khóa,
+                // hoặc kết quả ngữ nghĩa đủ mạnh
+                $isStrongSemanticMatch = $similarity >= 0.30;
+
+                // Cho phép kết quả đứng đầu có điểm thấp hơn
+                // nếu nổi bật rõ rệt so với các kết quả còn lại
+                $isClearTopMatch = (
+                    $hasClearTopResult &&
+                    abs($similarity - $topScore) < 0.00001
+                );
+
+                if (
+                    !$isKeywordMatch &&
+                    !$isStrongSemanticMatch &&
+                    !$isClearTopMatch
+                ) {
+                    continue;
+                }
+
+
+
+                // Điểm tương đồng của từng trường
+                $nameSimilarity = (float) (
+                    $result['name_similarity'] ?? 0
+                );
+
+                $majorSimilarity = (float) (
+                    $result['major_similarity'] ?? 0
+                );
+
+                $descriptionSimilarity = (float) (
+                    $result['description_similarity'] ?? 0
+                );
+
+                // Kết hợp nhiều tín hiệu ngữ nghĩa
+                $score =
+                    0.55 * $similarity +
+                    0.15 * $nameSimilarity +
+                    0.10 * $majorSimilarity +
+                    0.20 * $descriptionSimilarity;
+
+                // Ưu tiên học bổng khớp từ khóa MySQL
+                if ($isKeywordMatch) {
+                    $score += 0.20;
+                }
+
+
+                if ($isKeywordMatch) {
+                    $score += 0.20;
+                }
+
+                $rankedResults[$id] = [
+                    'scholarship' => $scholarshipMap[$id],
+                    'score' => $score
+                ];
+            }
+
+            // 7. Sắp xếp theo điểm giảm dần
+            uasort(
+                $rankedResults,
+                static fn(array $a, array $b): int =>
+                $b['score'] <=> $a['score']
+            );
+
+            // 8. Lấy danh sách học bổng để hiển thị
+            $scholarships = array_column(
+                array_values($rankedResults),
+                'scholarship'
+            );
+        }
+
         $this->view('scholarships/index', [
             'scholarships' => $scholarships,
-            'keyword' => $keyword,
-            'major' => $major,
-            'minAmount' => $minAmountInput,
-            'maxAmount' => $maxAmountInput
+            'keyword' => $keyword
         ]);
     }
+
 
 
     // Hiển thị thông tin chi tiết một học bổng

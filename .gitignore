@@ -3,3 +3,27 @@
 
 # Thư viện Composer
 /vendor/
+
+/storage/exports/
+
+# Python virtual environment
+.venv/
+venv/
+ai-search/.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Environment variables
+.env
+
+# Runtime data
+/storage/online.json
+
+# Application documents
+/storage/uploads/applications/
+
+# Log files
+*.log

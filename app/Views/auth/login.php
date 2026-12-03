@@ -15,6 +15,22 @@
             <p>Log in to continue your scholarship journey.</p>
         </div>
 
+
+        <?php if (!empty($loginSuccess)): ?>
+            <div class="alert alert-success login-alert d-flex align-items-center gap-2"
+                role="status">
+                <i class="bi bi-check-circle-fill"></i>
+                <span>
+                    <?= htmlspecialchars(
+                        (string) $loginSuccess,
+                        ENT_QUOTES,
+                        'UTF-8'
+                    ) ?>
+                </span>
+            </div>
+        <?php endif; ?>
+
+
         <?php if (is_array($loginError)): ?>
             <div class="alert alert-<?= ($loginError['type'] ?? '') === 'warning' ? 'warning' : 'danger' ?> login-alert" role="alert">
                 <i class="bi bi-exclamation-circle"></i>

@@ -4,99 +4,45 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
-use App\Core\Database;
-use PDO;
+use App\Models\User;
+use App\Models\Provider;
 use App\Models\Scholarship;
+use App\Models\ScoringCriteria;
+use App\Models\Application;
 
 class AdminController extends Controller
 {
+
     public function index(): void
     {
         // Kiểm tra quyền Admin
         $this->requireActiveUser('Admin');
-        $db = Database::connect();
 
         // Thống kê tài khoản
-        $stmt = $db->query("
-            SELECT
-                SUM(CASE WHEN role = 'Student' THEN 1 ELSE 0 END) AS students,
-                SUM(CASE WHEN role = 'Provider' THEN 1 ELSE 0 END) AS providers,
-                SUM(CASE WHEN role = 'Provider' AND status = 'Pending' THEN 1 ELSE 0 END) AS pending_providers
-            FROM users
-        ");
-        $usersStats = $stmt->fetch(PDO::FETCH_ASSOC);
+        $usersStats = User::getStatistics();
 
-        // Thống kê học bổng
-        $totalScholarships = (int) $db->query("
-            SELECT COUNT(*) FROM scholarships
-        ")->fetchColumn();
+        // Danh sách tài khoản Student và Provider
+        $accounts = User::getManageableAccounts();
 
-        // Tổng hợp số liệu Dashboard
-        $stats = [
-            'students' => (int) ($usersStats['students'] ?? 0),
-            'providers' => (int) ($usersStats['providers'] ?? 0),
-            'scholarships' => $totalScholarships,
-            'pending' => (int) ($usersStats['pending_providers'] ?? 0)
-        ];
-
-        // Lấy danh sách tài khoản Student và Provider
-        $stmt = $db->query("
-            SELECT
-                u.user_id,
-                u.email,
-                u.role,
-                u.status,
-                u.created_at,
-                CASE
-                    WHEN u.role = 'Student' THEN s.student_name
-                    WHEN u.role = 'Provider' THEN p.provider_name
-                END AS display_name
-            FROM users u
-            LEFT JOIN students s ON s.user_id = u.user_id
-            LEFT JOIN providers p ON p.user_id = u.user_id
-            WHERE u.role IN ('Student', 'Provider')
-            AND u.status IN ('Active', 'Locked')
-            ORDER BY u.created_at DESC, u.user_id DESC
-        ");
-        $accounts = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-        // Danh sách nhà cung cấp đang chờ duyệt
-
-        // Lấy hồ sơ nhà cung cấp theo trạng thái xét duyệt
-        $stmt = $db->query("
-            SELECT
-                u.user_id,
-                u.email,
-                u.status,
-                u.created_at,
-                p.provider_name,
-                p.provider_logo,
-                p.organization,
-                p.contact_email,
-                p.provider_phone,
-                p.provider_address,
-                p.verification_document
-            FROM users u
-            INNER JOIN providers p ON p.user_id = u.user_id
-            WHERE u.role = 'Provider'
-              AND u.status IN ('Pending', 'Active', 'Rejected')
-            ORDER BY u.created_at DESC, u.user_id DESC
-        ");
-
-        $allProviders = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        // Danh sách nhà cung cấp
+        $allProviders = Provider::getReviewList();
 
         $pendingProviders = [];
         $approvedProviders = [];
         $rejectedProviders = [];
 
         foreach ($allProviders as $provider) {
+
             switch ($provider['status']) {
+
                 case 'Pending':
                     $pendingProviders[] = $provider;
                     break;
+
                 case 'Active':
                     $approvedProviders[] = $provider;
                     break;
+
                 case 'Rejected':
                     $rejectedProviders[] = $provider;
                     break;
@@ -104,31 +50,155 @@ class AdminController extends Controller
         }
 
         // Danh sách học bổng theo trạng thái xét duyệt
-        $pendingScholarships = Scholarship::getByStatus('Pending');
-        $publishedScholarships = Scholarship::getByStatus('Published');
-        $rejectedScholarships = Scholarship::getByStatus('Rejected');
+        $pendingScholarships =
+            Scholarship::getByStatus('Pending');
+
+        $publishedScholarships =
+            Scholarship::getByStatus('Published');
+
+        $rejectedScholarships =
+            Scholarship::getByStatus('Rejected');
+
+        // Danh sách toàn bộ học bổng để quản lý
+        $managedScholarships =
+            Scholarship::getAdminManagementList();
+
+        // Thống kê hồ sơ ứng tuyển
+        $applicationStats =
+            Application::getAdminStatistics();
+
+        // Thống kê trạng thái học bổng
+        $scholarshipStats = [
+            'Open' => 0,
+            'Upcoming' => 0,
+            'Expired' => 0,
+            'Pending' => 0,
+            'Rejected' => 0,
+            'Other' => 0
+        ];
+
+        $publishedResultCount = 0;
+
+        foreach ($managedScholarships as $scholarship) {
+
+            $status =
+                $scholarship['management_status'];
+
+            if (isset($scholarshipStats[$status])) {
+                $scholarshipStats[$status]++;
+            }
+
+            if (!empty($scholarship['results_published_at'])) {
+                $publishedResultCount++;
+            }
+        }
+
+        // Tổng hợp số liệu Dashboard
+        $stats = [
+            'students' =>
+            $usersStats['students'],
+
+            'providers' =>
+            $usersStats['providers'],
+
+            'scholarships' =>
+            count($managedScholarships),
+
+            'pending' =>
+            $usersStats['pending_providers']
+                + count($pendingScholarships),
+
+            'pending_providers' =>
+            $usersStats['pending_providers'],
+
+            'pending_scholarships' =>
+            count($pendingScholarships),
+
+            'applications' =>
+            $applicationStats['total'],
+
+            'published_results' =>
+            $publishedResultCount
+        ];
+
+        // Lấy 5 học bổng mới nhất
+        $recentScholarships = array_slice(
+            $managedScholarships,
+            0,
+            5
+        );
+
+        // Lấy tiêu chí chấm điểm của học bổng
+        $scholarshipCriteria = [];
+
+        foreach (
+            array_merge(
+                $pendingScholarships,
+                $publishedScholarships,
+                $rejectedScholarships
+            ) as $scholarship
+        ) {
+
+            $scholarshipId =
+                (int) $scholarship['scholarship_id'];
+
+            $scholarshipCriteria[$scholarshipId] =
+                ScoringCriteria::getByScholarship(
+                    $scholarshipId
+                );
+        }
 
         // Hiển thị Dashboard Admin
         $this->adminView('admin/dashboard', [
+
             'stats' => $stats,
+
             'accounts' => $accounts,
-            'pendingProviders' => $pendingProviders,
-            'approvedProviders' => $approvedProviders,
-            'rejectedProviders' => $rejectedProviders,
-            'pendingScholarships' => $pendingScholarships,
-            'publishedScholarships' => $publishedScholarships,
-            'rejectedScholarships' => $rejectedScholarships
+
+            'pendingProviders' =>
+            $pendingProviders,
+
+            'approvedProviders' =>
+            $approvedProviders,
+
+            'rejectedProviders' =>
+            $rejectedProviders,
+
+            'pendingScholarships' =>
+            $pendingScholarships,
+
+            'publishedScholarships' =>
+            $publishedScholarships,
+
+            'rejectedScholarships' =>
+            $rejectedScholarships,
+
+            'scholarshipCriteria' =>
+            $scholarshipCriteria,
+
+            'managedScholarships' =>
+            $managedScholarships,
+
+            'scholarshipStats' =>
+            $scholarshipStats,
+
+            'applicationStats' =>
+            $applicationStats,
+
+            'recentScholarships' =>
+            $recentScholarships
         ]);
     }
+
 
     public function toggleAccountStatus(): void
     {
         // Kiểm tra quyền Admin
         $this->requireActiveUser('Admin');
-        $db = Database::connect();
 
         // Kiểm tra CSRF
         $token = $_POST['csrf_token'] ?? '';
+
         if (
             !is_string($token) ||
             !isset($_SESSION['csrf_token']) ||
@@ -140,24 +210,32 @@ class AdminController extends Controller
         }
 
         // Kiểm tra ID tài khoản
-        $userId = filter_var($_POST['user_id'] ?? null, FILTER_VALIDATE_INT);
-        if (!$userId || $userId === (int) $_SESSION['user_id']) {
+        $userId = filter_var(
+            $_POST['user_id'] ?? null,
+            FILTER_VALIDATE_INT
+        );
+
+        if (
+            !$userId ||
+            $userId <= 0 ||
+            $userId === (int) $_SESSION['user_id']
+        ) {
             http_response_code(400);
             exit('Tài khoản không hợp lệ.');
         }
 
-        // Lấy thông tin tài khoản cần thay đổi
-        $stmt = $db->prepare("
-            SELECT role, status
-            FROM users
-            WHERE user_id = :id
-            LIMIT 1
-        ");
-        $stmt->execute(['id' => $userId]);
-        $account = $stmt->fetch(PDO::FETCH_ASSOC);
+        // Lấy thông tin tài khoản
+        $account = User::findById($userId);
 
-        // Chỉ cho phép thao tác với Student và Provider
-        if (!$account || !in_array($account['role'], ['Student', 'Provider'], true)) {
+        // Chỉ thao tác với Student và Provider
+        if (
+            !$account ||
+            !in_array(
+                $account['role'],
+                ['Student', 'Provider'],
+                true
+            )
+        ) {
             http_response_code(400);
             exit('Không thể thay đổi tài khoản này.');
         }
@@ -174,19 +252,19 @@ class AdminController extends Controller
             exit('Trạng thái tài khoản không cho phép thao tác.');
         }
 
-        // Cập nhật trạng thái tài khoản
-        $stmt = $db->prepare("
-            UPDATE users
-            SET status = :new_status
-            WHERE user_id = :id AND status = :old_status
-        ");
-        $stmt->execute([
-            'new_status' => $newStatus,
-            'id' => $userId,
-            'old_status' => $account['status']
-        ]);
+        // Cập nhật trạng thái thông qua Model
+        $updated = User::updateStatus(
+            $userId,
+            $account['status'],
+            $newStatus
+        );
 
-        // Quay lại tab Quản lý tài khoản
+        if (!$updated) {
+            http_response_code(409);
+            exit('Trạng thái tài khoản đã thay đổi. Vui lòng thử lại.');
+        }
+
+        // Quay lại tab quản lý tài khoản
         header('Location: /admin?tab=users');
         exit;
     }
@@ -197,19 +275,8 @@ class AdminController extends Controller
         // Chỉ Admin đang hoạt động mới được xem
         $this->requireActiveUser('Admin');
 
-        $db = Database::connect();
-
-        // Lấy đường dẫn tài liệu từ database
-        $stmt = $db->prepare("
-        SELECT p.verification_document
-        FROM providers p
-        INNER JOIN users u ON u.user_id = p.user_id
-        WHERE p.user_id = :id
-          AND u.role = 'Provider'
-        LIMIT 1
-    ");
-        $stmt->execute(['id' => $id]);
-        $document = $stmt->fetchColumn();
+        // Lấy đường dẫn tài liệu thông qua Model
+        $document = Provider::getVerificationDocument($id);
 
         if (!is_string($document) || $document === '') {
             http_response_code(404);
@@ -273,7 +340,7 @@ class AdminController extends Controller
 
     public function reviewProvider(): void
     {
-        // Chỉ Admin đang hoạt động mới được xử lý
+        // Kiểm tra quyền Admin
         $this->requireActiveUser('Admin');
 
         // Kiểm tra CSRF
@@ -289,7 +356,7 @@ class AdminController extends Controller
             exit('Phiên làm việc không hợp lệ.');
         }
 
-        // Lấy ID nhà cung cấp và quyết định duyệt
+        // Lấy ID Provider và quyết định xét duyệt
         $providerId = filter_var(
             $_POST['provider_id'] ?? null,
             FILTER_VALIDATE_INT
@@ -299,6 +366,7 @@ class AdminController extends Controller
 
         if (
             !$providerId ||
+            $providerId <= 0 ||
             !is_string($action) ||
             !in_array($action, ['approve', 'reject'], true)
         ) {
@@ -306,38 +374,18 @@ class AdminController extends Controller
             exit('Yêu cầu không hợp lệ.');
         }
 
-        // Xác định trạng thái mới
-        $newStatus = $action === 'approve'
-            ? 'Active'
-            : 'Rejected';
+        // Xét duyệt Provider thông qua Model
+        $updated = Provider::review(
+            $providerId,
+            $action
+        );
 
-        $db = Database::connect();
-
-        // Chỉ cập nhật Provider đang Pending
-        $stmt = $db->prepare("
-        UPDATE users
-        SET status = :new_status
-        WHERE user_id = :provider_id
-          AND role = 'Provider'
-          AND status = 'Pending'
-          AND EXISTS (
-              SELECT 1
-              FROM providers p
-              WHERE p.user_id = users.user_id
-          )
-    ");
-
-        $stmt->execute([
-            'new_status' => $newStatus,
-            'provider_id' => $providerId
-        ]);
-
-        if ($stmt->rowCount() === 0) {
+        if (!$updated) {
             http_response_code(409);
             exit('Hồ sơ không tồn tại hoặc đã được xử lý.');
         }
 
-        // Quay lại đúng tab Duyệt nhà cung cấp
+        // Quay lại tab duyệt nhà cung cấp
         header('Location: /admin?tab=providers');
         exit;
     }
@@ -402,6 +450,10 @@ class AdminController extends Controller
             http_response_code(409);
             exit('Học bổng không tồn tại hoặc đã được xử lý.');
         }
+
+        $_SESSION['success'] = $action === 'approve'
+            ? 'Phê duyệt học bổng thành công!'
+            : 'Từ chối học bổng thành công!';
 
         header('Location: /admin?tab=reviews');
         exit;

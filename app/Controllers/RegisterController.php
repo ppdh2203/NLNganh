@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Core\Database;
+use App\Models\User;
+use App\Models\Student;
+use App\Models\Provider;
 
 class RegisterController extends Controller
 {
@@ -114,49 +117,20 @@ class RegisterController extends Controller
             exit('Thông tin nhập vào vượt quá độ dài cho phép.');
         }
 
-        // Hash mật khẩu trước khi lưu database
-        $passwordHash = password_hash($password, PASSWORD_DEFAULT);
-
-        // Kết nối database
         $db = Database::connect();
 
-        // Kiểm tra email đã tồn tại chưa
-        $stmt = $db->prepare("SELECT user_id FROM users WHERE email = :email LIMIT 1");
-        $stmt->execute(['email' => $email]);
-
-        if ($stmt->fetch()) {
+        // Kiểm tra email đã tồn tại
+        if (User::emailExists($email)) {
             exit('Email này đã được đăng ký.');
         }
 
-        // Kiểm tra số điện thoại đã được đăng ký chưa
-        $stmt = $db->prepare("
-            SELECT user_id
-            FROM students
-            WHERE student_phone = :phone
-            LIMIT 1
-        ");
-
-        $stmt->execute(['phone' => $phone]);
-
-        if ($stmt->fetch()) {
+        // Kiểm tra số điện thoại
+        if (Student::phoneExists($phone)) {
             exit('Số điện thoại này đã được đăng ký.');
         }
 
-        // Kiểm tra mã sinh viên trùng trong cùng trường
-        $stmt = $db->prepare("
-            SELECT user_id
-            FROM students
-            WHERE student_school = :school
-            AND student_code = :student_code
-            LIMIT 1
-        ");
-
-        $stmt->execute([
-            'school' => $school,
-            'student_code' => $studentCode
-        ]);
-
-        if ($stmt->fetch()) {
+        // Kiểm tra mã sinh viên trong cùng trường
+        if (Student::studentCodeExists($school, $studentCode)) {
             exit('Mã sinh viên này đã được đăng ký tại trường đã nhập.');
         }
 
@@ -165,44 +139,33 @@ class RegisterController extends Controller
             $db->beginTransaction();
 
             // Tạo tài khoản Student
-            $stmt = $db->prepare("
-                INSERT INTO users (email, password_hash, role, status)
-                VALUES (:email, :password_hash, 'Student', 'Active')
-            ");
+            $userId = User::create(
+                $email,
+                $password,
+                'Student',
+                $db
+            );
 
-            $stmt->execute([
-                'email' => $email,
-                'password_hash' => $passwordHash
-            ]);
+            // Tạo hồ sơ sinh viên
+            $created = Student::create(
+                $userId,
+                [
+                    'student_name' => $fullName,
+                    'student_code' => $studentCode,
+                    'student_school' => $school,
+                    'student_major' => $major,
+                    'student_address' => $address,
+                    'student_cohort' => (int) $cohort,
+                    'student_phone' => $phone
+                ],
+                $db
+            );
 
-            // Lấy ID tài khoản vừa tạo
-            $userId = (int) $db->lastInsertId();
-
-            // Lưu hồ sơ sinh viên gắn với tài khoản
-            $stmt = $db->prepare("
-                INSERT INTO students (
-                    user_id, student_name, student_code,
-                    student_school, student_major, student_address,
-                    student_cohort, student_phone
-                )
-                VALUES (
-                    :user_id, :student_name, :student_code,
-                    :student_school, :student_major, :student_address,
-                    :student_cohort, :student_phone
-                )
-            ");
-
-            $stmt->execute([
-                'user_id' => $userId,
-                'student_name' => $fullName,
-                'student_code' => $studentCode,
-                'student_school' => $school,
-                'student_major' => $major,
-                'student_address' => $address,
-                'student_cohort' => (int) $cohort,
-                'student_phone' => $phone
-            ]);
-
+            if (!$created) {
+                throw new \RuntimeException(
+                    'Không thể lưu hồ sơ sinh viên.'
+                );
+            }
             // Chỉ lưu chính thức khi cả hai bảng đều thành công
             $db->commit();
 
@@ -210,14 +173,17 @@ class RegisterController extends Controller
             $_SESSION['register_success'] = true;
             header('Location: /login');
             exit;
-        } catch (\PDOException $e) {
+        } catch (\Throwable $e) {
             // Hủy toàn bộ giao dịch nếu có lỗi
             if ($db->inTransaction()) {
                 $db->rollBack();
             }
 
             // Email có thể bị đăng ký đồng thời ở yêu cầu khác
-            if ($e->getCode() === '23000') {
+            if (
+                $e instanceof \PDOException &&
+                $e->getCode() === '23000'
+            ) {
                 exit('Email này đã được đăng ký hoặc dữ liệu bị trùng.');
             }
 
@@ -400,10 +366,7 @@ class RegisterController extends Controller
 
         try {
             // Kiểm tra email trùng
-            $stmt = $db->prepare("SELECT user_id FROM users WHERE email = :email LIMIT 1");
-            $stmt->execute(['email' => $email]);
-
-            if ($stmt->fetch()) {
+            if (User::emailExists($email)) {
                 exit('Email này đã được đăng ký.');
             }
 
@@ -423,16 +386,12 @@ class RegisterController extends Controller
             $db->beginTransaction();
 
             // Tạo tài khoản Provider ở trạng thái chờ duyệt
-            $stmt = $db->prepare("
-            INSERT INTO users (email, password_hash, role, status)
-            VALUES (:email, :password_hash, 'Provider', 'Pending')
-        ");
-            $stmt->execute([
-                'email' => $email,
-                'password_hash' => password_hash($password, PASSWORD_DEFAULT)
-            ]);
-
-            $userId = (int)$db->lastInsertId();
+            $userId = User::create(
+                $email,
+                $password,
+                'Provider',
+                $db
+            );
 
             if (!move_uploaded_file($tmpPath, $uploadDir . '/' . $filename)) {
                 throw new \RuntimeException('Không thể lưu giấy tờ xác minh.');
@@ -459,32 +418,30 @@ class RegisterController extends Controller
 
 
             // Lưu hồ sơ nhà cung cấp
+            $created = Provider::create(
+                $userId,
+                [
+                    'provider_name' => $name,
+                    'provider_address' => $address,
+                    'provider_logo' => $logoPublicPath,
+                    'verification_document' => $relativePath,
+                    'organization' => $organization !== ''
+                        ? $organization : null,
+                    'contact_email' => $contactEmail !== ''
+                        ? $contactEmail : null,
+                    'provider_phone' => $phone !== ''
+                        ? $phone : null
+                ],
+                $db
+            );
 
-            $stmt = $db->prepare("
-                INSERT INTO providers (
-                    user_id, provider_name, provider_logo,
-                    provider_address, verification_document,
-                    organization, contact_email, provider_phone
-                )
-                VALUES (
-                    :user_id, :provider_name, :provider_logo,
-                    :provider_address, :verification_document,
-                    :organization, :contact_email, :provider_phone
-                )
-            ");
+            if (!$created) {
+                throw new \RuntimeException(
+                    'Không thể lưu hồ sơ nhà cung cấp.'
+                );
+            }
 
-
-            $stmt->execute([
-                'user_id' => $userId,
-                'provider_name' => $name,
-                'provider_address' => $address,
-                'provider_logo' => $logoPublicPath,
-                'verification_document' => $relativePath,
-                'organization' => $organization !== '' ? $organization : null,
-                'contact_email' => $contactEmail !== '' ? $contactEmail : null,
-                'provider_phone' => $phone !== '' ? $phone : null
-            ]);
-
+            // Xác nhận lưu tài khoản và hồ sơ Provider
             $db->commit();
 
             $_SESSION['provider_register_pending'] = true;

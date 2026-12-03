@@ -4,14 +4,19 @@
 /** @var array|false $requirements */
 /** @var array $documents */
 ?>
-<main>
+<main class="applications-page-bg scholarship-detail-page">
     <!-- Tiêu đề học bổng -->
-    <section class="py-5" style="background:var(--light-blue);">
+    <section class="applications-page-hero">
         <div class="container">
-            <a href="/scholarships" class="text-decoration-none d-inline-block mb-3" style="color:var(--primary);">
-                <i class="bi bi-arrow-left"></i> Back to Scholarships
+            <a href="/scholarships"
+                class="text-decoration-none text-secondary">
+                <i class="bi bi-arrow-left me-1"></i>
+                Quay lại
             </a>
-            <h1 class="fw-bold mb-3"><?= htmlspecialchars($scholarship['scholarship_name'], ENT_QUOTES, 'UTF-8') ?></h1>
+
+            <h1 class="h4 fw-bold mt-3 mb-2">
+                <?= htmlspecialchars($scholarship['scholarship_name'], ENT_QUOTES, 'UTF-8') ?>
+            </h1>
             <p class="mb-0" style="color:var(--text-muted);">
                 <i class="bi bi-building"></i>
                 <?= htmlspecialchars($scholarship['provider_name'], ENT_QUOTES, 'UTF-8') ?>
@@ -19,7 +24,7 @@
         </div>
     </section>
 
-    <section class="py-5">
+    <section class="applications-page-content">
         <div class="container">
             <div class="row g-4">
                 <!-- Nội dung học bổng -->

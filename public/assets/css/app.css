@@ -2389,12 +2389,647 @@ body:has(.student-settings-page) .site-footer {
 }
 
 /* Background trang Hồ sơ đã nộp */
+/* Background trang Hồ sơ đã nộp */
 .applications-page-bg {
-    min-height: 75vh;
+    min-height: calc(100vh - 130px);
+
     background-image:
         linear-gradient(
-            rgba(248, 247, 252, 0.78),
-            rgba(248, 247, 252, 0.88)
+            rgba(248, 247, 255, 0.55),
+            rgba(248, 247, 255, 0.55)
+        ),
+        url('/assets/images/profile-bg.jpg');
+
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Xóa khoảng trống giữa hình nền và footer */
+body:has(.applications-page-bg) .site-footer {
+    margin-top: 0 !important;
+}
+
+/* Khung hồ sơ đã nộp đồng bộ với trang Thông tin cá nhân */
+/* Đồng bộ khung hồ sơ với trang thông tin cá nhân */
+.applications-page-bg .student-profile-card {
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid #e0e2eb;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 2px 8px rgba(32, 33, 61, 0.025);
+}
+
+/* Đồng bộ trang Hồ sơ đã nộp */
+.applications-page-hero {
+    padding: 20px 0;
+}
+
+.applications-page-hero h1,
+.applications-page-hero a {
+    color: #303741 !important;
+}
+
+.applications-page-hero a:hover {
+    color: var(--primary) !important;
+}
+
+.applications-page-content {
+    padding: 40px 0;
+}
+
+@media (max-width: 576px) {
+    .applications-page-hero {
+        padding: 16px 0;
+    }
+
+    .applications-page-content {
+        padding: 25px 0;
+    }
+}
+
+
+/* Ảnh nền trang Chi tiết hồ sơ */
+.application-detail-bg {
+    min-height: calc(100vh - 130px);
+
+    background-image:
+        linear-gradient(
+            rgba(248, 247, 255, 0.55),
+            rgba(248, 247, 255, 0.55)
+        ),
+        url('/assets/images/detail-bg.jpg');
+
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Giữ khung chi tiết hồ sơ trắng, hơi trong suốt */
+.application-detail-bg .application-detail-card {
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #e0e2eb;
+    border-radius: 16px;
+}
+
+/* Không để footer cách xa ảnh nền */
+body:has(.application-detail-bg) .site-footer {
+    margin-top: 0 !important;
+}
+
+/* ===== CĂN CHỈNH TRANG CHI TIẾT HỒ SƠ ===== */
+
+/* Tiêu đề và khung nội dung cùng chiều rộng */
+.application-detail-container {
+    max-width: 960px;
+}
+
+/* Khoảng cách phía trên và dưới khung */
+.application-detail-content {
+    padding: 20px 0 40px;
+}
+
+/* Tiêu đề giống trang Thông tin cá nhân */
+.application-detail-hero {
+    padding: 20px 0;
+}
+
+.application-detail-hero h1,
+.application-detail-hero a {
+    color: #303741 !important;
+}
+
+.application-detail-hero a:hover {
+    color: var(--primary) !important;
+}
+
+/* Giữ khoảng cách với footer */
+.application-detail-bg {
+    padding-bottom: 0;
+}
+
+body:has(.application-detail-bg) .site-footer {
+    margin-top: 0 !important;
+}
+
+@media (max-width: 576px) {
+    .application-detail-hero {
+        padding: 16px 0;
+    }
+
+    .application-detail-content {
+        padding: 20px 0 30px;
+    }
+}
+
+/* Căn tiêu đề giống trang Hồ sơ đã nộp */
+.application-detail-hero .container {
+    max-width: 1320px;
+}
+
+/* Giữ khoảng cách dưới khung trắng */
+.application-detail-content {
+    padding: 20px 0 40px;
+}
+
+
+/* ==========================================
+   PROVIDER - QUẢN LÝ HỌC BỔNG
+   ========================================== */
+
+/* Ảnh nền toàn trang */
+.provider-scholarships-page {
+    min-height: calc(100vh - 130px);
+}
+
+/* Tiêu đề */
+.provider-scholarships-page .applications-page-hero {
+    padding: 20px 0;
+    background: transparent;
+}
+
+.provider-scholarships-page .applications-page-hero h1 {
+    color: #303741;
+}
+
+/* Nội dung danh sách học bổng */
+.provider-scholarships-page .provider-dashboard {
+    max-width: none;
+    margin: 0;
+    padding: 20px 0 40px;
+    min-height: auto;
+}
+
+/* Khung danh sách trắng, hơi trong suốt */
+.provider-scholarships-page .provider-card {
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #e0e2eb;
+    border-radius: 16px;
+    padding: 26px;
+}
+
+/* Nút đăng học bổng mới */
+.provider-scholarships-page .applications-page-hero .btn-provider {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: var(--primary);
+    color: #fff !important;
+    border: none;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.provider-scholarships-page .applications-page-hero .btn-provider:hover {
+    background: var(--primary-dark);
+    color: #fff !important;
+}
+
+/* Không để khoảng trắng trước footer */
+body:has(.provider-scholarships-page) .site-footer {
+    margin-top: 0 !important;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .provider-scholarships-page .applications-page-hero {
+        padding: 16px 0;
+    }
+
+    .provider-scholarships-page .provider-dashboard {
+        padding: 20px 0 30px;
+    }
+
+    .provider-scholarships-page .provider-card {
+        padding: 16px;
+    }
+}
+
+
+/* ==========================================
+   PROVIDER - ĐĂNG HỌC BỔNG MỚI
+   ========================================== */
+
+/* Ảnh nền toàn trang */
+.provider-create-page {
+    min-height: calc(100vh - 130px);
+
+    background-image:
+        linear-gradient(
+            rgba(248, 247, 255, 0.55),
+            rgba(248, 247, 255, 0.55)
+        ),
+        url('/assets/images/save-bg.jpg');
+
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Tiêu đề trang */
+.provider-create-page .student-saved-hero {
+    padding: 20px 0;
+    background: transparent;
+}
+
+.provider-create-page .student-saved-hero h1,
+.provider-create-page .student-saved-hero a {
+    color: #303741 !important;
+}
+
+.provider-create-page .student-saved-hero a:hover {
+    color: var(--primary) !important;
+}
+
+/* Căn chỉnh nội dung */
+.provider-create-page .provider-dashboard {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 20px 0 40px;
+    min-height: auto;
+}
+
+/* Các khung thông tin */
+.provider-create-page .provider-card {
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #e0e2eb;
+    border-radius: 16px;
+    padding: 26px;
+    height: auto;
+}
+
+/* Ô nhập liệu */
+.provider-create-page .form-control {
+    padding: 10px 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.provider-create-page .form-control:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(96, 82, 219, 0.12);
+}
+
+/* Nút thêm giấy tờ */
+.provider-create-page #addDocument {
+    color: var(--primary);
+    border-color: var(--primary);
+    background-color: #fff;
+}
+
+.provider-create-page #addDocument:hover {
+    color: #fff;
+    background-color: var(--primary);
+}
+
+.provider-create-page #addDocument i {
+    color: inherit;
+}
+
+/* Checkbox */
+.provider-create-page .form-check-input:checked {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+/* Xóa khoảng trắng trước footer */
+body:has(.provider-create-page) .site-footer {
+    margin-top: 0 !important;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .provider-create-page .student-saved-hero {
+        padding: 16px 0;
+    }
+
+    .provider-create-page .provider-dashboard {
+        padding: 20px 0 30px;
+    }
+
+    .provider-create-page .provider-card {
+        padding: 18px;
+    }
+}
+
+
+/* ==========================================
+   PROVIDER - THÔNG TIN NHÀ CUNG CẤP
+   ========================================== */
+
+.provider-profile-page {
+    min-height: calc(100vh - 130px);
+
+    background-image:
+        linear-gradient(
+            rgba(248, 247, 255, 0.55),
+            rgba(248, 247, 255, 0.55)
+        ),
+        url('/assets/images/save-bg.jpg');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Dải tiêu đề */
+.provider-profile-page .student-settings-hero {
+    padding: 20px 0;
+    background: transparent;
+}
+
+.provider-profile-page .student-settings-hero h1,
+.provider-profile-page .student-settings-hero a {
+    color: #303741;
+}
+
+.provider-profile-page .student-settings-hero a:hover {
+    color: var(--primary);
+}
+
+/* Nội dung trang */
+.provider-profile-page .provider-dashboard {
+    width: 100%;
+    max-width: none;
+    min-height: auto;
+    margin: 0;
+    padding: 20px 0 40px;
+    background: transparent;
+}
+
+/* Khung thông tin */
+.provider-profile-page .provider-card {
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #e0e2eb;
+    border-radius: 16px;
+    padding: 26px;
+    height: auto;
+}
+
+/* Ô nhập liệu */
+.provider-profile-page .form-control {
+    padding: 10px 13px;
+    border-radius: 8px;
+    border: 1px solid #e0e2eb;
+}
+
+.provider-profile-page .form-control:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(96, 82, 219, 0.12);
+}
+
+/* Ô không được chỉnh sửa */
+.provider-profile-page .form-control[readonly] {
+    background-color: #f5f5f8;
+    color: #6c757d;
+}
+
+/* Nút thay đổi logo */
+.provider-profile-page .btn-outline-provider {
+    color: var(--primary);
+    border-color: var(--primary);
+    background-color: #fff;
+}
+
+.provider-profile-page .btn-outline-provider:hover {
+    color: #fff;
+    background-color: var(--primary);
+}
+
+/* Khoảng cách footer */
+body:has(.provider-profile-page) .site-footer {
+    margin-top: 0 !important;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .provider-profile-page .student-settings-hero {
+        padding: 16px 0;
+    }
+
+    .provider-profile-page .provider-dashboard {
+        padding: 20px 0 30px;
+    }
+
+    .provider-profile-page .provider-card {
+        padding: 18px;
+    }
+}
+
+
+/* ==========================================
+   PROVIDER - TỔNG QUAN
+   ========================================== */
+
+/* Ảnh nền toàn trang */
+.provider-overview-page {
+    min-height: calc(100vh - 130px);
+
+    background-image:
+        linear-gradient(
+            rgba(248, 247, 255, 0.55),
+            rgba(248, 247, 255, 0.55)
+        ),
+        url('/assets/images/save-bg.jpg');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Dải tiêu đề */
+.provider-overview-page .student-settings-hero {
+    padding: 20px 0;
+    background: transparent;
+}
+
+.provider-overview-page .student-settings-hero h1 {
+    color: #303741;
+}
+
+/* Nội dung trang */
+.provider-overview-page .provider-dashboard {
+    width: 100%;
+    max-width: none;
+    min-height: auto;
+    margin: 0;
+    padding: 20px 0 40px;
+    background: transparent;
+}
+
+/* Các khung thống kê */
+.provider-overview-page .provider-card {
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #e0e2eb;
+    border-radius: 16px;
+    padding: 26px;
+}
+
+/* Số liệu thống kê */
+.provider-overview-page .provider-card h3 {
+    color: #303741;
+}
+
+/* Xóa khoảng trắng trước footer */
+body:has(.provider-overview-page) .site-footer {
+    margin-top: 0 !important;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .provider-overview-page .student-settings-hero {
+        padding: 16px 0;
+    }
+
+    .provider-overview-page .provider-dashboard {
+        padding: 20px 0 30px;
+    }
+
+    .provider-overview-page .provider-card {
+        padding: 18px;
+    }
+}
+
+
+/* ==========================================
+   PROVIDER - CÀI ĐẶT TÀI KHOẢN
+   ========================================== */
+
+/* Ảnh nền giống trang Tổng quan */
+.provider-settings-page {
+    min-height: calc(100vh - 130px);
+
+    background-image:
+        linear-gradient(
+            rgba(248, 247, 255, 0.55),
+            rgba(248, 247, 255, 0.55)
+        ),
+        url('/assets/images/save-bg.jpg');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Dải tiêu đề */
+.provider-settings-page .student-settings-hero {
+    padding: 20px 0;
+    background: transparent;
+}
+
+.provider-settings-page .student-settings-hero h1,
+.provider-settings-page .student-settings-hero a {
+    color: #303741 !important;
+}
+
+.provider-settings-page .student-settings-hero a:hover {
+    color: var(--primary) !important;
+}
+
+/* Nội dung trang */
+.provider-settings-page .provider-dashboard {
+    width: 100%;
+    max-width: none;
+    min-height: auto;
+    margin: 0;
+    padding: 20px 0 40px;
+    background: transparent;
+}
+
+/* Khung thông tin tài khoản và đổi mật khẩu */
+.provider-settings-page .provider-card {
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #e0e2eb;
+    border-radius: 16px;
+    padding: 26px;
+    height: auto;
+}
+
+/* Ô nhập liệu */
+.provider-settings-page .form-control {
+    padding: 10px 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.provider-settings-page .form-control:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(96, 82, 219, 0.12);
+}
+
+/* Ô không được chỉnh sửa */
+.provider-settings-page .form-control[readonly] {
+    background-color: #f5f5f8;
+    color: #6c757d;
+}
+
+/* Căn chỉnh ô mật khẩu và nút hiện mật khẩu */
+.provider-settings-page .input-group .form-control {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.provider-settings-page .toggle-password {
+    border-color: var(--border);
+    background-color: #fff;
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+.provider-settings-page .toggle-password:hover {
+    background-color: var(--light-blue);
+    border-color: var(--primary);
+}
+
+/* Nút đổi mật khẩu khi chưa đủ điều kiện */
+.provider-settings-page .btn-provider:disabled {
+    background-color: var(--primary);
+    color: #fff;
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* Xóa khoảng trắng trước footer */
+body:has(.provider-settings-page) .site-footer {
+    margin-top: 0 !important;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .provider-settings-page .student-settings-hero {
+        padding: 16px 0;
+    }
+
+    .provider-settings-page .provider-dashboard {
+        padding: 20px 0 30px;
+    }
+
+    .provider-settings-page .provider-card {
+        padding: 18px;
+    }
+}
+
+
+/* ==========================================
+   STUDENT - NỘP HỒ SƠ HỌC BỔNG
+   ========================================== */
+
+.application-create-page {
+    min-height: calc(100vh - 130px);
+
+    background-image:
+        linear-gradient(
+            rgba(248, 247, 255, 0.55),
+            rgba(248, 247, 255, 0.55)
         ),
         url('/assets/images/profile-bg.jpg');
 
@@ -2404,12 +3039,1251 @@ body:has(.student-settings-page) .site-footer {
     background-attachment: fixed;
 }
 
-/* Trang Hồ sơ đã nộp */
-.applications-page-bg {
-    min-height: calc(100vh - 130px);
+.application-create-page .applications-page-hero {
+    padding: 20px 0;
+    background: transparent;
 }
 
-/* Xóa khoảng trống giữa hình nền và footer */
-body:has(.applications-page-bg) .site-footer {
+.application-create-page .applications-page-content {
+    padding: 20px 0 40px;
+}
+
+.application-create-page .bg-white.rounded-4 {
+    background: rgba(255, 255, 255, 0.96) !important;
+    border-color: #e0e2eb !important;
+    border-radius: 16px !important;
+}
+
+.application-create-page .form-control,
+.application-create-page .form-select {
+    border-radius: 8px;
+    padding: 10px 13px;
+}
+
+.application-create-page .form-control:focus,
+.application-create-page .form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(96, 82, 219, 0.12);
+}
+
+.application-create-page .form-check-input:checked {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+body:has(.application-create-page) .site-footer {
     margin-top: 0 !important;
+}
+
+@media (max-width: 576px) {
+    .application-create-page .applications-page-hero {
+        padding: 16px 0;
+    }
+
+    .application-create-page .applications-page-content {
+        padding: 20px 0 30px;
+    }
+}
+
+/* ==========================================
+   STUDENT - CHI TIẾT HỌC BỔNG
+   ========================================== */
+
+.scholarship-detail-page {
+    min-height: calc(100vh - 130px);
+
+    background-image:
+        linear-gradient(
+            rgba(248, 247, 255, 0.55),
+            rgba(248, 247, 255, 0.55)
+        ),
+        url('/assets/images/profile-bg.jpg');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.scholarship-detail-page .applications-page-hero {
+    padding: 20px 0;
+    background: transparent;
+}
+
+.scholarship-detail-page .applications-page-content {
+    padding: 20px 0 40px;
+}
+
+.scholarship-detail-page .bg-white.rounded-4 {
+    background: rgba(255, 255, 255, 0.96) !important;
+    border: 1px solid #e0e2eb !important;
+    border-radius: 16px !important;
+}
+
+body:has(.scholarship-detail-page) .site-footer {
+    margin-top: 0 !important;
+}
+
+@media (max-width: 576px) {
+    .scholarship-detail-page .applications-page-hero {
+        padding: 16px 0;
+    }
+
+    .scholarship-detail-page .applications-page-content {
+        padding: 20px 0 30px;
+    }
+}
+
+/* ==========================================
+   PROVIDER - CHI TIẾT HỌC BỔNG
+   ========================================== */
+
+.provider-scholarship-detail-page {
+    min-height: calc(100vh - 130px);
+
+    background-image:
+        linear-gradient(
+            rgba(248, 247, 255, 0.55),
+            rgba(248, 247, 255, 0.55)
+        ),
+        url('/assets/images/profile-bg.jpg');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Dải tiêu đề */
+.provider-scholarship-detail-page .applications-page-hero {
+    padding: 20px 0;
+    background: transparent;
+}
+
+.provider-scholarship-detail-page .applications-page-hero h1 {
+    color: #303741;
+}
+
+/* Khu vực nội dung */
+.provider-scholarship-detail-page .provider-dashboard {
+    max-width: none;
+    min-height: auto;
+    margin: 0;
+    padding: 20px 0 40px;
+}
+
+/* Khung thông tin */
+.provider-scholarship-detail-page .provider-card {
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #e0e2eb;
+    border-radius: 16px;
+    padding: 26px;
+    height: auto;
+    box-shadow: 0 2px 8px rgba(32, 33, 61, 0.025);
+}
+
+/* Loại bỏ khoảng trắng trước footer */
+body:has(.provider-scholarship-detail-page) .site-footer {
+    margin-top: 0 !important;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .provider-scholarship-detail-page .applications-page-hero {
+        padding: 16px 0;
+    }
+
+    .provider-scholarship-detail-page .provider-dashboard {
+        padding: 20px 0 30px;
+    }
+
+    .provider-scholarship-detail-page .provider-card {
+        padding: 20px;
+    }
+}
+
+
+/* ==========================================
+   PROVIDER - QUẢN LÝ HỒ SƠ ỨNG TUYỂN
+   ========================================== */
+
+.provider-applications-page {
+    min-height: calc(100vh - 130px);
+
+    background-image:
+        linear-gradient(
+            rgba(248, 247, 255, 0.55),
+            rgba(248, 247, 255, 0.55)
+        ),
+        url('/assets/images/profile-bg.jpg');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.provider-applications-page .applications-page-hero {
+    padding: 20px 0;
+    background: transparent;
+}
+
+.provider-applications-page .applications-page-hero h1 {
+    color: #303741;
+}
+
+.provider-applications-page .provider-dashboard {
+    max-width: none;
+    min-height: auto;
+    margin: 0;
+    padding: 20px 0 40px;
+}
+
+.provider-applications-page .provider-card {
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #e0e2eb;
+    border-radius: 16px;
+    padding: 26px;
+    height: auto;
+}
+
+.provider-applications-page .form-select {
+    border-radius: 8px;
+    padding: 10px 36px 10px 13px;
+}
+
+.provider-applications-page .form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(96, 82, 219, 0.12);
+}
+
+.provider-applications-page .table {
+    margin-bottom: 0;
+}
+
+.provider-applications-page .table th {
+    white-space: nowrap;
+}
+
+body:has(.provider-applications-page) .site-footer {
+    margin-top: 0 !important;
+}
+
+@media (max-width: 576px) {
+
+    .provider-applications-page .applications-page-hero {
+        padding: 16px 0;
+    }
+
+    .provider-applications-page .provider-dashboard {
+        padding: 20px 0 30px;
+    }
+
+    .provider-applications-page .provider-card {
+        padding: 18px;
+    }
+}
+
+
+
+/* ==========================================
+   PROVIDER - CHI TIẾT HỒ SƠ ỨNG TUYỂN
+   ========================================== */
+
+.provider-application-detail-page .provider-card h3 {
+    font-size: 18px;
+    color: #303741;
+}
+
+.provider-application-detail-page .application-gpa {
+    color: var(--primary);
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.provider-application-detail-page .application-note {
+    background: #f8f7fc;
+    border: 1px solid #e7e4f0;
+    border-radius: 8px;
+    padding: 14px 16px;
+    overflow-wrap: anywhere;
+}
+
+.provider-application-detail-page .application-document-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border: 1px solid #e7e4f0;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 12px;
+    background: #fff;
+}
+
+.provider-application-detail-page .application-document-item:last-child {
+    margin-bottom: 0;
+}
+
+.provider-application-detail-page .application-pdf-icon {
+    color: #dc3545 !important;
+    font-size: 30px;
+}
+
+.provider-application-detail-page .badge {
+    padding: 8px 12px;
+    font-weight: 500;
+}
+
+@media (max-width: 576px) {
+
+    .provider-application-detail-page .application-document-item {
+        flex-wrap: wrap;
+    }
+}
+
+/* ADMIN - Tab duyệt nhà cung cấp và học bổng */
+[data-admin-panel="providers"] .nav-pills .nav-link,
+[data-admin-panel="reviews"] .nav-pills .nav-link {
+    color: var(--primary);
+    border-radius: 8px;
+    font-weight: 500;
+    padding: 10px 16px;
+}
+
+[data-admin-panel="providers"] .nav-pills .nav-link:hover,
+[data-admin-panel="reviews"] .nav-pills .nav-link:hover {
+    background: var(--light-blue);
+    color: var(--primary-dark);
+}
+
+[data-admin-panel="providers"] .nav-pills .nav-link.active,
+[data-admin-panel="reviews"] .nav-pills .nav-link.active {
+    background: var(--primary);
+    color: #fff;
+}
+
+[data-admin-panel="providers"] .nav-pills .nav-link.active .badge,
+[data-admin-panel="reviews"] .nav-pills .nav-link.active .badge {
+    background: #fff !important;
+    color: var(--primary) !important;
+}
+
+/* ==========================================
+   PROVIDER - CHẤM ĐIỂM HỒ SƠ
+   ========================================== */
+
+.provider-scoring-table th {
+    color: var(--text);
+    font-weight: 600;
+    font-size: 14px;
+    background-color: var(--background);
+    padding: 14px 12px;
+}
+
+.provider-scoring-table td {
+    padding: 16px 12px;
+    border-color: var(--border);
+}
+
+.provider-scoring-table .score-input {
+    width: 95px;
+    min-width: 95px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.provider-scoring-table .score-comment {
+    min-width: 180px;
+    border-radius: 8px;
+    resize: vertical;
+}
+
+.provider-scoring-table .form-control:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(96, 82, 219, 0.12);
+}
+
+.provider-scoring-table .form-control[readonly] {
+    background-color: var(--background);
+}
+
+.scoring-summary {
+    background-color: var(--light-blue);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.scoring-total {
+    color: var(--primary);
+    font-size: 30px;
+    font-weight: 700;
+}
+
+@media (max-width: 576px) {
+    .scoring-summary {
+        padding: 16px;
+    }
+
+    .scoring-total {
+        font-size: 26px;
+    }
+}
+
+/* ==========================================
+   PROVIDER - TỔNG QUAN: CARD CHỨC NĂNG
+   ========================================== */
+
+/* Nút đăng học bổng mới */
+.provider-overview-page .overview-create-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 18px;
+    background-color: var(--primary);
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+    color: #fff;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.provider-overview-page .overview-create-btn:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+    color: #fff;
+}
+
+/* Card chức năng có thể bấm toàn bộ */
+.provider-overview-page .provider-feature-card {
+    display: block;
+    color: var(--text);
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+/* Hiệu ứng hover */
+.provider-overview-page .provider-feature-card:hover {
+    color: var(--text);
+    border-color: var(--primary);
+    background-color: #fff;
+    box-shadow: 0 8px 24px rgba(96, 82, 219, 0.15);
+    transform: translateY(-4px);
+}
+
+/* Đổi màu tiêu đề khi hover */
+.provider-overview-page .provider-feature-card:hover h3 {
+    color: var(--primary);
+}
+
+/* Mũi tên điều hướng */
+.provider-overview-page .feature-arrow {
+    color: var(--primary);
+    font-size: 22px;
+    transition: transform 0.25s ease;
+}
+
+.provider-overview-page .provider-feature-card:hover .feature-arrow {
+    transform: translateX(5px);
+}
+
+/* Hỗ trợ điều hướng bằng bàn phím */
+.provider-overview-page .provider-feature-card:focus-visible,
+.provider-overview-page .overview-create-btn:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .provider-overview-page .overview-create-btn {
+        width: 100%;
+    }
+}
+
+/* Màu chữ và icon nút Đăng học bổng mới */
+.provider-overview-page .student-settings-hero a.overview-create-btn,
+.provider-overview-page .student-settings-hero a.overview-create-btn:hover,
+.provider-overview-page .student-settings-hero a.overview-create-btn:focus,
+.provider-overview-page .student-settings-hero a.overview-create-btn i {
+    color: var(--white) !important;
+}
+
+/* Tổng điểm hồ sơ ứng tuyển */
+.provider-applications-page .result-total-score {
+    color: var(--primary);
+    font-size: 18px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.provider-applications-page .application-results-table td {
+    vertical-align: middle;
+}
+
+.provider-applications-page .application-results-table th {
+    white-space: nowrap;
+}
+
+/* ==========================================
+   PROVIDER - GIAO DIỆN QUẢN LÝ HỒ SƠ
+   ========================================== */
+
+/* Hai tab chức năng chính */
+.provider-applications-page .application-management-tabs {
+    display: flex;
+    gap: 8px;
+    padding: 6px;
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.provider-applications-page .application-management-tabs .nav-link {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 18px;
+    color: var(--text-muted);
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.provider-applications-page .application-management-tabs .nav-link i {
+    color: inherit;
+    font-size: 18px;
+}
+
+.provider-applications-page .application-management-tabs .nav-link:hover {
+    background-color: var(--light-blue);
+    color: var(--primary);
+}
+
+.provider-applications-page .application-management-tabs .nav-link.active {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+/* Tiêu đề phần kết quả */
+.provider-applications-page .result-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.provider-applications-page .result-heading-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--light-blue);
+    color: var(--primary);
+    border-radius: 10px;
+    font-size: 23px;
+}
+
+/* Trạng thái chưa chọn học bổng */
+.provider-applications-page .result-empty-state {
+    padding: 40px 20px;
+    text-align: center;
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.provider-applications-page .result-empty-icon {
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    border-radius: 50%;
+    background-color: var(--light-blue);
+    color: var(--primary);
+    font-size: 32px;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .provider-applications-page .application-management-tabs .nav-link {
+        padding: 10px 8px;
+        font-size: 13px;
+        gap: 6px;
+    }
+
+    .provider-applications-page .result-empty-state {
+        padding: 28px 15px;
+    }
+}
+
+/* ==========================================
+   SSE - ONLINE USERS
+   ========================================== */
+
+.top-bar-content {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 32px;
+}
+
+.top-bar-contact {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    width: 100%;
+}
+
+.top-bar-content .top-bar-links,
+.top-bar-content .top-bar-contact {
+    padding-right: 145px;
+    padding-left: 145px;
+}
+
+/* Khu vực hiển thị số người online */
+.online-indicator {
+    position: absolute;
+    right: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* Chấm xanh trạng thái hoạt động */
+.online-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: #4ade80;
+    box-shadow: 0 0 7px rgba(74, 222, 128, 0.5);
+}
+
+.online-indicator strong {
+    font-weight: 600;
+}
+
+/* Khi chưa có dữ liệu hoặc mất kết nối */
+.online-indicator.disconnected .online-dot {
+    background-color: #adb5bd;
+    box-shadow: none;
+}
+
+.online-indicator[hidden] {
+    display: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+
+    .top-bar-content {
+        flex-wrap: wrap;
+        gap: 4px;
+        padding: 4px 0;
+    }
+
+    .top-bar-content .top-bar-links,
+    .top-bar-content .top-bar-contact {
+        padding-left: 0;
+        padding-right: 0;
+        flex-wrap: wrap;
+    }
+
+    .top-bar-contact {
+        gap: 6px 15px;
+    }
+
+    .online-indicator {
+        position: static;
+        justify-content: center;
+        width: 100%;
+        font-size: 11px;
+    }
+
+}
+/* ==========================================
+   STUDENT - ẢNH ĐẠI DIỆN
+   ========================================== */
+
+.student-profile .student-avatar-section {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 4px 0;
+}
+
+.student-profile .student-avatar-frame {
+    width: 110px;
+    height: 110px;
+    flex-shrink: 0;
+    border: 3px solid var(--white);
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: var(--light-blue);
+    box-shadow: 0 0 0 2px var(--border);
+}
+
+.student-profile .student-avatar-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.student-profile .student-avatar-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    background-color: var(--light-blue);
+    font-size: 48px;
+}
+
+.student-profile .student-avatar-section [hidden] {
+    display: none !important;
+}
+
+.student-avatar-actions {
+    flex: 1;
+    min-width: 0;
+}
+
+.student-avatar-name {
+    margin: 0 0 4px;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.student-avatar-role {
+    margin: 0 0 14px;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.student-avatar-actions .btn {
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.student-avatar-actions .form-text {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.student-avatar-divider {
+    margin: 26px 0;
+    border-color: var(--border);
+    opacity: 1;
+}
+
+@media (max-width: 576px) {
+
+    .student-profile .student-avatar-section {
+        flex-direction: column;
+        text-align: center;
+        gap: 16px;
+    }
+
+    .student-profile .student-avatar-frame {
+        width: 96px;
+        height: 96px;
+    }
+
+    .student-avatar-actions .d-flex {
+        justify-content: center;
+    }
+
+    .student-avatar-name {
+        font-size: 19px;
+    }
+}
+
+/* ==========================================
+   PROVIDER - XÉT CHỌN SINH VIÊN
+   ========================================== */
+
+.selection-panel {
+    padding: 24px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.selection-panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.selection-heading-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--light-blue);
+    color: var(--primary);
+    border-radius: 10px;
+    font-size: 23px;
+}
+
+.selection-conditions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.selection-condition-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--text);
+}
+
+.selection-condition-item i {
+    flex-shrink: 0;
+    font-size: 17px;
+}
+
+.selection-stat-box {
+    height: 100%;
+    padding: 16px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.selection-stat-value {
+    margin-top: 6px;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.selection-interview-info {
+    padding: 20px;
+    background: var(--light-blue);
+    border-radius: 10px;
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+.selection-mail-section {
+    padding-top: 4px;
+}
+
+.selection-progress {
+    height: 9px;
+    background: var(--border);
+    border-radius: 20px;
+}
+
+.selection-progress .progress-bar {
+    background: var(--primary);
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+.selection-confirm-box {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+#tieSelectionList {
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+#tieSelectionList .form-check {
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+#tieSelectionList .form-check-input:checked {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.selection-result-row .badge {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 7px 9px;
+}
+
+.application-results-table th {
+    white-space: nowrap;
+}
+
+@media (max-width: 576px) {
+
+    .selection-panel {
+        padding: 16px;
+    }
+
+    .selection-stat-box {
+        padding: 12px;
+    }
+
+    .selection-stat-value {
+        font-size: 22px;
+    }
+
+    .selection-interview-info {
+        padding: 15px;
+    }
+}
+
+/* ==========================================
+   ADMIN - DASHBOARD STATISTICS
+========================================== */
+
+.admin-donut-layout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 28px;
+    min-height: 235px;
+}
+
+.admin-donut {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.admin-donut-center {
+    width: 126px;
+    height: 126px;
+    border-radius: 50%;
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.admin-donut-center strong {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+}
+
+.admin-donut-center span {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 5px;
+}
+
+.admin-chart-legend {
+    flex: 1;
+    min-width: 170px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.admin-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+}
+
+.admin-legend-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+.admin-legend-label {
+    flex: 1;
+    color: var(--text-muted);
+}
+
+.admin-legend-item strong {
+    color: var(--text);
+}
+
+
+/* ==========================================
+   ADMIN - BIỂU ĐỒ HỒ SƠ
+========================================== */
+
+.admin-application-chart {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    gap: 18px;
+    padding: 18px 10px 8px;
+}
+
+.admin-chart-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.admin-chart-track {
+    width: 100%;
+    height: 145px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.admin-chart-bar {
+    position: relative;
+    width: 52px;
+    max-width: 70%;
+    border-radius: 6px 6px 0 0;
+}
+
+.admin-chart-value {
+    position: absolute;
+    left: 50%;
+    top: -23px;
+    transform: translateX(-50%);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.admin-chart-label {
+    color: var(--text-muted);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.admin-chart-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+    margin-top: 12px;
+}
+
+.admin-chart-footer strong {
+    color: var(--primary);
+    font-size: 25px;
+}
+
+
+/* ==========================================
+   ADMIN - TIẾN ĐỘ XÉT TUYỂN
+========================================== */
+
+.admin-overview-summary {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    height: 100%;
+}
+
+.admin-overview-summary > i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    color: var(--primary);
+    background: var(--light-blue);
+    border-radius: 9px;
+    font-size: 21px;
+}
+
+.admin-overview-summary strong {
+    display: block;
+    font-size: 25px;
+    color: var(--text);
+    line-height: 1.4;
+    margin-top: 3px;
+}
+
+
+/* ==========================================
+   ADMIN - QUẢN LÝ HỌC BỔNG
+========================================== */
+
+.admin-management-table {
+    font-size: 14px;
+}
+
+.admin-management-table th {
+    padding: 13px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+}
+
+.admin-management-table td {
+    padding: 15px 12px;
+    border-color: var(--border);
+}
+
+.admin-management-table .badge {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 7px 9px;
+    white-space: nowrap;
+}
+
+.admin-scholarship-name {
+    min-width: 190px;
+    max-width: 290px;
+    overflow-wrap: anywhere;
+}
+
+.admin-review-progress {
+    min-width: 100px;
+}
+
+.admin-review-progress .progress {
+    height: 6px;
+    background: var(--border);
+    border-radius: 15px;
+}
+
+.admin-review-progress .progress-bar,
+.admin-email-progress .progress-bar {
+    background: var(--primary);
+    border-radius: 15px;
+}
+
+.admin-email-progress {
+    height: 9px;
+    background: var(--border);
+    border-radius: 15px;
+}
+
+.admin-management-stat {
+    height: 100%;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--background);
+}
+
+.admin-management-stat strong {
+    display: block;
+    font-size: 26px;
+    color: var(--text);
+    margin-top: 6px;
+}
+
+[data-admin-panel="scholarships"] .form-control,
+[data-admin-panel="scholarships"] .form-select,
+[data-admin-panel="scholarships"] .input-group-text {
+    border-color: var(--border);
+    min-height: 41px;
+    font-size: 14px;
+}
+
+[data-admin-panel="scholarships"] .form-control:focus,
+[data-admin-panel="scholarships"] .form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(96, 82, 219, 0.12);
+}
+
+[data-admin-panel="scholarships"] .admin-provider-btn {
+    border-radius: 7px;
+}
+
+[data-admin-panel="scholarships"] tr[hidden] {
+    display: none !important;
+}
+
+
+/* ==========================================
+   ADMIN - RESPONSIVE
+========================================== */
+
+@media (max-width: 576px) {
+
+    .admin-donut-layout {
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    .admin-chart-legend {
+        width: 100%;
+    }
+
+    .admin-donut {
+        width: 165px;
+        height: 165px;
+    }
+
+    .admin-donut-center {
+        width: 115px;
+        height: 115px;
+    }
+
+    .admin-application-chart {
+        gap: 10px;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .admin-chart-label {
+        font-size: 11px;
+    }
+
+    .admin-overview-summary {
+        padding: 14px;
+    }
+
+    .admin-management-stat {
+        padding: 12px;
+    }
+
+    .admin-management-stat strong {
+        font-size: 22px;
+    }
 }

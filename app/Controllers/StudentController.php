@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Models\Student;
-use PDOException;
+use App\Models\User;
 use App\Core\Database;
-use PDO;
+use PDOException;
 
 class StudentController extends Controller
 {
@@ -36,6 +36,7 @@ class StudentController extends Controller
 
         $this->view('student/profile', [
             'student' => $student,
+            'avatar' => $user['avatar'] ?? null,
             'success' => $success,
             'error' => $error
         ]);
@@ -126,19 +127,111 @@ class StudentController extends Controller
             );
         }
 
-        try {
-            Student::updateProfile($userId, $data);
+        $db = Database::connect();
 
-            $_SESSION['student_profile_success'] =
-                'Cập nhật thông tin cá nhân thành công.';
-        } catch (PDOException $e) {
-            error_log('[STUDENT PROFILE] ' . $e->getMessage());
+        $newAvatar = null;
+        $oldAvatar = null;
+        $avatarPath = null;
 
-            $_SESSION['student_profile_error'] =
-                'Không thể cập nhật hồ sơ. Vui lòng thử lại.';
+        $removeAvatar = $_POST['remove_avatar'] ?? '0';
+
+        if (!in_array($removeAvatar, ['0', '1'], true)) {
+            $this->redirectWithError(
+                'Thao tác ảnh đại diện không hợp lệ.'
+            );
         }
 
-        header('Location: /profile');
+        try {
+            // Kiểm tra và lưu ảnh mới nếu có
+            $newAvatar = $this->uploadAvatar();
+
+            if ($newAvatar !== null && $removeAvatar === '1') {
+                throw new \InvalidArgumentException(
+                    'Thao tác ảnh đại diện không hợp lệ.'
+                );
+            }
+
+            $db->beginTransaction();
+
+            // Lấy avatar hiện tại và khóa tài khoản
+            $account = User::lockStudentAvatar($userId, $db);
+
+            if (!$account) {
+                throw new \InvalidArgumentException(
+                    'Tài khoản không còn hợp lệ.'
+                );
+            }
+
+            $oldAvatar = $account['avatar'] ?? null;
+            $avatarPath = $oldAvatar;
+
+            // Xử lý ảnh đại diện
+            if ($removeAvatar === '1') {
+                $avatarPath = null;
+            } elseif ($newAvatar !== null) {
+                $avatarPath = $newAvatar;
+            }
+
+            // Cập nhật thông tin sinh viên
+            $updated = Student::updateProfile(
+                $userId,
+                $data,
+                $db
+            );
+
+            if ($updated === false) {
+                throw new \RuntimeException(
+                    'Không thể cập nhật thông tin sinh viên.'
+                );
+            }
+
+            // Cập nhật avatar nếu có thay đổi
+            if ($avatarPath !== $oldAvatar) {
+                if (!User::updateAvatar(
+                    $userId,
+                    $avatarPath,
+                    $db
+                )) {
+                    throw new \RuntimeException(
+                        'Không thể cập nhật ảnh đại diện.'
+                    );
+                }
+            }
+
+            $db->commit();
+        } catch (\Throwable $e) {
+
+            if ($db->inTransaction()) {
+                $db->rollBack();
+            }
+
+            // Xóa ảnh mới nếu cập nhật thất bại
+            if ($newAvatar !== null) {
+                $this->deleteAvatarFile($newAvatar);
+            }
+
+            if ($e instanceof \InvalidArgumentException) {
+                $this->redirectWithError($e->getMessage());
+            }
+
+            error_log(
+                '[STUDENT PROFILE] ' . $e->getMessage()
+            );
+
+            $this->redirectWithError(
+                'Không thể cập nhật hồ sơ. Vui lòng thử lại.'
+            );
+        }
+
+        // Chỉ xóa ảnh cũ sau khi database cập nhật thành công
+        if ($oldAvatar !== null && $oldAvatar !== $avatarPath) {
+            $this->deleteAvatarFile($oldAvatar);
+        }
+
+        $_SESSION['student_profile_success'] =
+            'Cập nhật thông tin cá nhân thành công.';
+
+        header('Location: /profile', true, 303);
         exit;
     }
 
@@ -147,21 +240,10 @@ class StudentController extends Controller
     {
         $user = $this->requireActiveUser('Student');
 
-        $db = Database::connect();
-
-        $stmt = $db->prepare("
-        SELECT email, status
-        FROM users
-        WHERE user_id = :user_id
-          AND role = 'Student'
-        LIMIT 1
-    ");
-
-        $stmt->execute([
-            'user_id' => (int) $user['user_id']
-        ]);
-
-        $account = $stmt->fetch(PDO::FETCH_ASSOC);
+        $account = User::getAccountSettings(
+            (int) $user['user_id'],
+            'Student'
+        );
 
         if (!$account) {
             $this->sendNotFound();
@@ -169,10 +251,13 @@ class StudentController extends Controller
         }
 
         if (empty($_SESSION['csrf_token'])) {
-            $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+            $_SESSION['csrf_token'] = bin2hex(
+                random_bytes(32)
+            );
         }
 
         $error = $_SESSION['student_settings_error'] ?? null;
+
         unset($_SESSION['student_settings_error']);
 
         $this->view('student/settings', [
@@ -185,6 +270,7 @@ class StudentController extends Controller
     {
         $user = $this->requireActiveUser('Student');
 
+        // Kiểm tra CSRF
         $token = $_POST['csrf_token'] ?? '';
 
         if (
@@ -210,8 +296,11 @@ class StudentController extends Controller
             exit('Dữ liệu không hợp lệ.');
         }
 
-        $redirectError = static function (string $message): never {
+        $redirectError = static function (
+            string $message
+        ): never {
             $_SESSION['student_settings_error'] = $message;
+
             header('Location: /settings', true, 303);
             exit;
         };
@@ -221,78 +310,38 @@ class StudentController extends Controller
             $newPassword === '' ||
             $confirmPassword === ''
         ) {
-            $redirectError('Vui lòng nhập đầy đủ các trường mật khẩu.');
+            $redirectError(
+                'Vui lòng nhập đầy đủ các trường mật khẩu.'
+            );
         }
 
-        if (strlen($newPassword) < 8 || strlen($newPassword) > 72) {
-            $redirectError('Mật khẩu mới phải có từ 8 đến 72 byte.');
+        if (
+            strlen($newPassword) < 8 ||
+            strlen($newPassword) > 72
+        ) {
+            $redirectError(
+                'Mật khẩu mới phải có từ 8 đến 72 byte.'
+            );
         }
 
         if (!hash_equals($newPassword, $confirmPassword)) {
-            $redirectError('Xác nhận mật khẩu mới không khớp.');
+            $redirectError(
+                'Xác nhận mật khẩu mới không khớp.'
+            );
         }
 
-        $db = Database::connect();
-
         try {
-            $db->beginTransaction();
-
-            $stmt = $db->prepare("
-            SELECT password_hash
-            FROM users
-            WHERE user_id = :user_id
-              AND role = 'Student'
-              AND status = 'Active'
-            LIMIT 1
-            FOR UPDATE
-        ");
-
-            $stmt->execute([
-                'user_id' => (int) $user['user_id']
-            ]);
-
-            $account = $stmt->fetch(PDO::FETCH_ASSOC);
-
-            if (!$account) {
-                $db->rollBack();
-                $redirectError('Tài khoản không còn hợp lệ.');
-            }
-
-            if (!password_verify(
+            // Đổi mật khẩu thông qua Model
+            User::changePassword(
+                (int) $user['user_id'],
+                'Student',
                 $currentPassword,
-                $account['password_hash']
-            )) {
-                $db->rollBack();
-                $redirectError('Mật khẩu hiện tại không chính xác.');
-            }
+                $newPassword
+            );
 
-            if (password_verify(
-                $newPassword,
-                $account['password_hash']
-            )) {
-                $db->rollBack();
-                $redirectError('Mật khẩu mới phải khác mật khẩu hiện tại.');
-            }
-
-            $newHash = password_hash($newPassword, PASSWORD_DEFAULT);
-
-            $stmt = $db->prepare("
-            UPDATE users
-            SET password_hash = :password_hash
-            WHERE user_id = :user_id
-              AND role = 'Student'
-              AND status = 'Active'
-        ");
-
-            $stmt->execute([
-                'password_hash' => $newHash,
-                'user_id' => (int) $user['user_id']
-            ]);
-
-            $db->commit();
-
-            // Đăng xuất phiên hiện tại sau khi đổi mật khẩu.
+            // Đăng xuất phiên hiện tại
             $_SESSION = [];
+
             session_regenerate_id(true);
 
             $_SESSION['login_success_message'] =
@@ -300,13 +349,14 @@ class StudentController extends Controller
 
             header('Location: /login', true, 303);
             exit;
+        } catch (\InvalidArgumentException $e) {
+
+            $redirectError($e->getMessage());
         } catch (\Throwable $e) {
-            if ($db->inTransaction()) {
-                $db->rollBack();
-            }
 
             error_log(
-                'Update Student password failed: ' . $e->getMessage()
+                'Update Student password failed: '
+                    . $e->getMessage()
             );
 
             $redirectError(
@@ -321,5 +371,150 @@ class StudentController extends Controller
 
         header('Location: /profile');
         exit;
+    }
+
+    // Xử lý tải ảnh đại diện
+    private function uploadAvatar(): ?string
+    {
+        $file = $_FILES['avatar'] ?? null;
+
+        if ($file === null) {
+            return null;
+        }
+
+        if (
+            !is_array($file) ||
+            !isset($file['error']) ||
+            !is_int($file['error'])
+        ) {
+            throw new \InvalidArgumentException(
+                'Dữ liệu ảnh đại diện không hợp lệ.'
+            );
+        }
+
+        if ($file['error'] === UPLOAD_ERR_NO_FILE) {
+            return null;
+        }
+
+        if (
+            $file['error'] !== UPLOAD_ERR_OK ||
+            !is_string($file['tmp_name'] ?? null) ||
+            !is_uploaded_file($file['tmp_name'])
+        ) {
+            throw new \InvalidArgumentException(
+                'Không thể tải ảnh đại diện lên.'
+            );
+        }
+
+        // Giới hạn dung lượng 2 MB
+        $size = filesize($file['tmp_name']);
+
+        if (
+            $size === false ||
+            $size <= 0 ||
+            $size > 2 * 1024 * 1024
+        ) {
+            throw new \InvalidArgumentException(
+                'Ảnh đại diện không được vượt quá 2 MB.'
+            );
+        }
+
+        // Kiểm tra định dạng thực tế
+        $mime = (new \finfo(FILEINFO_MIME_TYPE))
+            ->file($file['tmp_name']);
+
+        $allowedTypes = [
+            'image/jpeg' => 'jpg',
+            'image/png' => 'png',
+            'image/webp' => 'webp'
+        ];
+
+        if (!isset($allowedTypes[$mime])) {
+            throw new \InvalidArgumentException(
+                'Chỉ chấp nhận ảnh JPG, PNG hoặc WEBP.'
+            );
+        }
+
+        // Kiểm tra file có thực sự là ảnh
+        $imageInfo = @getimagesize($file['tmp_name']);
+
+        if (
+            $imageInfo === false ||
+            ($imageInfo['mime'] ?? '') !== $mime ||
+            $imageInfo[0] > 4096 ||
+            $imageInfo[1] > 4096
+        ) {
+            throw new \InvalidArgumentException(
+                'Ảnh không hợp lệ hoặc kích thước quá lớn.'
+            );
+        }
+
+        // Thư mục lưu ảnh
+        $uploadDir = dirname(__DIR__, 2)
+            . '/public/assets/uploads/avatars/';
+
+        if (
+            !is_dir($uploadDir) &&
+            !mkdir($uploadDir, 0755, true) &&
+            !is_dir($uploadDir)
+        ) {
+            throw new \RuntimeException(
+                'Không thể tạo thư mục lưu ảnh đại diện.'
+            );
+        }
+
+        // Tạo tên ảnh ngẫu nhiên
+        $fileName = 'avatar_'
+            . bin2hex(random_bytes(16))
+            . '.'
+            . $allowedTypes[$mime];
+
+        if (!move_uploaded_file(
+            $file['tmp_name'],
+            $uploadDir . $fileName
+        )) {
+            throw new \RuntimeException(
+                'Không thể lưu ảnh đại diện.'
+            );
+        }
+
+        return '/assets/uploads/avatars/' . $fileName;
+    }
+
+    // Chỉ xóa ảnh đại diện do hệ thống tạo
+    private function deleteAvatarFile(?string $avatar): void
+    {
+        if (
+            empty($avatar) ||
+            !preg_match(
+                '~^/assets/uploads/avatars/avatar_[a-f0-9]{32}\.(jpg|png|webp)$~D',
+                $avatar
+            )
+        ) {
+            return;
+        }
+
+        $directory = realpath(
+            dirname(__DIR__, 2)
+                . '/public/assets/uploads/avatars'
+        );
+
+        if ($directory === false) {
+            return;
+        }
+
+        $filePath = realpath(
+            $directory . DIRECTORY_SEPARATOR . basename($avatar)
+        );
+
+        if (
+            $filePath !== false &&
+            dirname($filePath) === $directory &&
+            is_file($filePath)
+        ) {
+            if (!@unlink($filePath)) {
+                error_log('Không thể xóa avatar cũ.');
+            }
+        }
     }
 }

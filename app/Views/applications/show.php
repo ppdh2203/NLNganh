@@ -3,27 +3,27 @@
 /** @var array $application */
 /** @var array $uploadedDocuments */
 ?>
-<main style="background:#f8f7fc; min-height:75vh;">
-    <section class="py-5">
-        <div class="container" style="max-width:900px;">
+<main class="application-detail-bg">
 
+    <div class="application-detail-hero">
+        <div class="container">
             <a href="/my-applications"
-                class="text-decoration-none d-inline-block mb-4"
-                style="color:var(--primary);">
-                <i class="bi bi-arrow-left me-2"></i>
-                Quay lại hồ sơ đã nộp
+                class="text-decoration-none text-secondary">
+                <i class="bi bi-arrow-left me-1"></i>
+                Quay lại
             </a>
 
-            <div class="bg-white border rounded-4 p-4 p-md-5">
+            <h1 class="h4 fw-bold mt-3 mb-2">
+                CHI TIẾT HỒ SƠ
+            </h1>
+        </div>
+    </div>
 
-                <div class="mb-4">
-                    <h2 class="fw-bold mb-2">Chi tiết hồ sơ</h2>
-                    <p class="text-muted mb-0">
-                        Thông tin hồ sơ học bổng đã gửi
-                    </p>
-                </div>
+    <section class="application-detail-content">
+        <div class="container application-detail-container">
+            <div class="student-profile-card">
 
-                <hr>
+
 
                 <h4 class="fw-bold mb-4">
                     <?= htmlspecialchars(
@@ -32,6 +32,7 @@
                         'UTF-8'
                     ) ?>
                 </h4>
+                <hr>
 
                 <?php
                 $statusLabels = [
@@ -116,77 +117,77 @@
                         ))
                         : '<span class="text-muted">Không có ghi chú.</span>' ?>
                 </div>
-            </div>
 
 
-            <hr class="my-4">
 
-            <h5 class="fw-bold mb-3">
-                <i class="bi bi-file-earmark-pdf me-2"
-                    style="color:var(--primary);"></i>
-                Giấy tờ đã nộp
-            </h5>
+                <hr class="my-4">
 
-            <?php if (!empty($uploadedDocuments)): ?>
+                <h5 class="fw-bold mb-3">
+                    <i class="bi bi-file-earmark-pdf me-2"
+                        style="color:var(--primary);"></i>
+                    Giấy tờ đã nộp
+                </h5>
 
-                <div class="d-flex flex-column gap-3">
+                <?php if (!empty($uploadedDocuments)): ?>
 
-                    <?php foreach ($uploadedDocuments as $document): ?>
+                    <div class="d-flex flex-column gap-3">
 
-                        <div class="border rounded-3 p-3
+                        <?php foreach ($uploadedDocuments as $document): ?>
+
+                            <div class="border rounded-3 p-3
                         d-flex justify-content-between
                         align-items-center gap-3 flex-wrap">
 
-                            <div class="d-flex align-items-center gap-3">
-                                <i class="bi bi-file-earmark-pdf fs-3"
-                                    style="color:var(--primary);"></i>
+                                <div class="d-flex align-items-center gap-3">
+                                    <i class="bi bi-file-earmark-pdf fs-3"
+                                        style="color:var(--primary);"></i>
 
-                                <div>
-                                    <div class="fw-semibold">
-                                        <?= htmlspecialchars(
-                                            $document['doc_name'],
-                                            ENT_QUOTES,
-                                            'UTF-8'
-                                        ) ?>
-                                    </div>
+                                    <div>
+                                        <div class="fw-semibold">
+                                            <?= htmlspecialchars(
+                                                $document['doc_name'],
+                                                ENT_QUOTES,
+                                                'UTF-8'
+                                            ) ?>
+                                        </div>
 
-                                    <div class="text-muted small">
-                                        Tài liệu PDF
+                                        <div class="text-muted small">
+                                            Tài liệu PDF
+                                        </div>
                                     </div>
                                 </div>
+
+                                <a href="/my-applications/<?= (int) $application['application_id'] ?>/documents/<?= (int) $document['doc_id'] ?>"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="btn btn-sm fw-semibold application-link-btn">
+
+                                    <i class="bi bi-eye me-1"></i>
+                                    Xem PDF
+                                </a>
+
                             </div>
 
-                            <a href="/my-applications/<?= (int) $application['application_id'] ?>/documents/<?= (int) $document['doc_id'] ?>"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="btn btn-sm fw-semibold application-link-btn">
+                        <?php endforeach; ?>
 
-                                <i class="bi bi-eye me-1"></i>
-                                Xem PDF
-                            </a>
+                    </div>
 
-                        </div>
+                <?php else: ?>
 
-                    <?php endforeach; ?>
+                    <p class="text-muted">
+                        Hồ sơ này không có tài liệu đính kèm.
+                    </p>
 
+                <?php endif; ?>
+
+                <div class="mt-4">
+                    <a href="/scholarships/<?= (int) $application['scholarship_id'] ?>"
+                        class="btn fw-semibold application-link-btn">
+                        Xem học bổng
+                    </a>
                 </div>
 
-            <?php else: ?>
-
-                <p class="text-muted">
-                    Hồ sơ này không có tài liệu đính kèm.
-                </p>
-
-            <?php endif; ?>
-
-            <div class="mt-4">
-                <a href="/scholarships/<?= (int) $application['scholarship_id'] ?>"
-                    class="btn fw-semibold application-link-btn">
-                    Xem học bổng
-                </a>
             </div>
-
-        </div>
         </div>
     </section>
 </main>

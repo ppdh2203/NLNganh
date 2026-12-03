@@ -1,23 +1,31 @@
-
 <main class="applications-page-bg">
-    <section class="py-5">
-        <div class="container">
-            <h2 class="fw-bold mb-2">Hồ sơ đã nộp</h2>
-            <p class="text-muted mb-4">
-                Theo dõi các hồ sơ học bổng bạn đã ứng tuyển.
-            </p>
 
+    <div class="applications-page-hero">
+        <div class="container">
+            <a href="/" class="text-decoration-none text-secondary">
+                <i class="bi bi-arrow-left me-1"></i>
+                Quay lại
+            </a>
+
+            <h1 class="h4 fw-bold mt-3 mb-2">
+                HỒ SƠ ĐÃ NỘP
+            </h1>
+        </div>
+    </div>
+
+    <section class="applications-page-content">
+        <div class="container">
             <?php if (empty($applications)): ?>
                 <div class="bg-white border rounded-4 p-5 text-center">
                     <i class="bi bi-file-earmark-text fs-1"
-                       style="color:var(--primary);"></i>
+                        style="color:var(--primary);"></i>
                     <h5 class="fw-bold mt-3">Chưa có hồ sơ nào</h5>
                     <p class="text-muted">
                         Bạn chưa nộp hồ sơ ứng tuyển học bổng.
                     </p>
                     <a href="/scholarships"
-                       class="btn text-white px-4"
-                       style="background:var(--primary);">
+                        class="btn text-white px-4"
+                        style="background:var(--primary);">
                         Khám phá học bổng
                     </a>
                 </div>
@@ -39,8 +47,7 @@
                         ?>
 
                         <div class="col-lg-6">
-                            <div class="bg-white border rounded-4 p-4 h-100">
-
+                            <div class="student-profile-card h-100">
                                 <div class="d-flex justify-content-between
                                             align-items-start gap-3 mb-3">
                                     <h5 class="fw-bold mb-0">
@@ -52,7 +59,7 @@
                                     </h5>
 
                                     <span class="badge rounded-pill px-3 py-2"
-                                          style="background:#eeeaff;
+                                        style="background:#eeeaff;
                                                  color:var(--primary);">
                                         <?= htmlspecialchars($statusText) ?>
                                     </span>
@@ -81,14 +88,16 @@
                                     <strong style="color:var(--primary);">
                                         <?= number_format(
                                             (float) $application['amount'],
-                                            0, ',', '.'
+                                            0,
+                                            ',',
+                                            '.'
                                         ) ?> VNĐ
                                     </strong>
                                 </p>
 
                                 <a href="/my-applications/<?= (int) $application['application_id'] ?>"
-                                   class="btn text-white fw-semibold w-100"
-                                   style="background:var(--primary);">
+                                    class="btn text-white fw-semibold w-100"
+                                    style="background:var(--primary);">
                                     <i class="bi bi-eye me-2"></i>
                                     Xem chi tiết hồ sơ
                                 </a>

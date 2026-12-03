@@ -5,57 +5,64 @@ declare(strict_types=1);
 $currentUser = null;
 
 if (!empty($_SESSION['user_id'])) {
-    $db = \App\Core\Database::connect();
-
-    $stmt = $db->prepare("
-        SELECT
-            u.user_id,
-            u.role,
-            u.avatar,
-            p.provider_logo,
-            COALESCE(
-                NULLIF(p.organization, ''),
-                NULLIF(p.provider_name, ''),
-                s.student_name,
-                u.email
-            ) AS display_name
-        FROM users u
-        LEFT JOIN students s
-            ON s.user_id = u.user_id
-        LEFT JOIN providers p
-            ON p.user_id = u.user_id
-        WHERE u.user_id = :user_id
-          AND u.status = 'Active'
-          AND u.role IN ('Student', 'Provider')
-        LIMIT 1
-    ");
-
-    $stmt->execute([
-        'user_id' => (int) $_SESSION['user_id']
-    ]);
-
-    $currentUser = $stmt->fetch(\PDO::FETCH_ASSOC) ?: null;
+    $currentUser = \App\Models\User::getHeaderUser(
+        (int) $_SESSION['user_id']
+    );
 }
 ?>
 
 <!-- Thanh điều hướng phụ phía trên Header -->
 <div class="top-bar">
     <div class="container-fluid px-4 px-xl-5">
-        <?php if (empty($_SESSION['user_id'])): ?>
-            <div class="top-bar-links">
-                <button type="button" class="top-role-btn active" id="student-header-btn">For Students</button>
-                <button type="button" class="top-role-btn" id="provider-header-btn">For Scholarship Providers</button>
+        <div class="top-bar-content">
+
+            <?php if (empty($_SESSION['user_id'])): ?>
+
+                <div class="top-bar-links">
+                    <button type="button"
+                        class="top-role-btn active"
+                        id="student-header-btn">
+                        For Students
+                    </button>
+
+                    <button type="button"
+                        class="top-role-btn"
+                        id="provider-header-btn">
+                        For Scholarship Providers
+                    </button>
+                </div>
+
+            <?php else: ?>
+
+                <div class="top-bar-contact">
+                    <a href="mailto:ppdh2005@gmail.com"
+                        class="text-white text-decoration-none small">
+                        <i class="bi bi-envelope me-1"></i>
+                        ppdh2005@gmail.com
+                    </a>
+
+                    <a href="tel:0775843120"
+                        class="text-white text-decoration-none small">
+                        <i class="bi bi-telephone me-1"></i>
+                        0775843120
+                    </a>
+                </div>
+
+            <?php endif; ?>
+
+            <!-- Số người đang online -->
+            <div class="online-indicator disconnected"
+                id="online-indicator">
+
+                <span class="online-dot"></span>
+
+                <span>
+                    <strong id="online-count">--</strong> online
+                </span>
+
             </div>
-        <?php else: ?>
-            <div class="d-flex justify-content-between align-items-center w-100">
-                <a href="mailto:admin@example.com" class="text-white text-decoration-none small">
-                    <i class="bi bi-envelope me-1"></i> ppdh2005@gmail.com
-                </a>
-                <a href="tel:0123456789" class="text-white text-decoration-none small">
-                    <i class="bi bi-telephone me-1"></i> 0775843120
-                </a>
-            </div>
-        <?php endif; ?>
+
+        </div>
     </div>
 </div>
 
@@ -129,6 +136,12 @@ if (!empty($_SESSION['user_id'])) {
                                     <li>
                                         <a class="dropdown-item" href="/provider/scholarships">
                                             <i class="bi bi-journal-text me-2"></i>Quản lý học bổng
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a class="dropdown-item" href="/provider/applications">
+                                            <i class="bi bi-clipboard-check me-2"></i>Quản lý hồ sơ ứng tuyển
                                         </a>
                                     </li>
 
@@ -327,4 +340,40 @@ if (!empty($_SESSION['user_id'])) {
             });
         }
     });
+</script>
+
+<script>
+    const onlineCount = document.getElementById('online-count');
+    const onlineIndicator = document.getElementById('online-indicator');
+
+    if (onlineCount && onlineIndicator && typeof EventSource !== 'undefined') {
+
+        const source = new EventSource('/sse/online');
+
+        source.addEventListener('online', function(event) {
+            const data = JSON.parse(event.data);
+
+            onlineCount.textContent = data.online;
+            onlineIndicator.classList.remove('disconnected');
+        });
+
+        source.addEventListener('unavailable', function() {
+            onlineCount.textContent = '--';
+            onlineIndicator.classList.add('disconnected');
+        });
+
+        // Kiểm tra dữ liệu có còn được cập nhật không
+        let lastUpdate = Date.now();
+
+        source.addEventListener('online', function() {
+            lastUpdate = Date.now();
+        });
+
+        setInterval(function() {
+            if (Date.now() - lastUpdate > 15000) {
+                onlineCount.textContent = '--';
+                onlineIndicator.classList.add('disconnected');
+            }
+        }, 5000);
+    }
 </script>

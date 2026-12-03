@@ -6,38 +6,571 @@
 /** @var array $approvedProviders */
 /** @var array $pendingScholarships */
 /** @var array $rejectedProviders */
+/** @var array $scholarshipCriteria */
+/** @var array $managedScholarships */
+/** @var array $scholarshipStats */
+/** @var array $applicationStats */
+/** @var array $recentScholarships */
+
+$adminEscape = static fn($value): string =>
+htmlspecialchars(
+    (string) ($value ?? ''),
+    ENT_QUOTES,
+    'UTF-8'
+);
+
+$managementStatusLabels = [
+    'Open' => ['Đang nhận hồ sơ', 'success'],
+    'Upcoming' => ['Sắp mở', 'info'],
+    'Expired' => ['Hết hạn', 'secondary'],
+    'Pending' => ['Chờ duyệt', 'warning'],
+    'Rejected' => ['Bị từ chối', 'danger'],
+    'Other' => ['Khác', 'secondary']
+];
+
+$managedScholarships =
+    $managedScholarships ?? [];
+
+$scholarshipStats =
+    $scholarshipStats ?? [];
+
+$applicationStats =
+    $applicationStats ?? [];
+
+$recentScholarships =
+    $recentScholarships ?? [];
+
 
 ?>
 <section data-admin-panel="overview">
+
     <div class="mb-4">
-        <h2 class="h4 fw-bold">Tổng quan</h2>
-        <p class="text-muted">Theo dõi hoạt động của hệ thống học bổng.</p>
+
+        <h2 class="h4 fw-bold">
+            Tổng quan
+        </h2>
+
+        <p class="text-muted mb-0">
+            Theo dõi hoạt động của hệ thống học bổng.
+        </p>
+
     </div>
+
+    <!-- Thống kê tổng quan -->
     <div class="row g-3">
+
         <?php
+
         $cards = [
             ['Sinh viên', 'bi-people', 'students'],
             ['Nhà cung cấp', 'bi-building', 'providers'],
             ['Học bổng', 'bi-mortarboard', 'scholarships'],
             ['Chờ duyệt', 'bi-hourglass-split', 'pending']
         ];
+
         ?>
+
         <?php foreach ($cards as $card): ?>
+
             <div class="col-12 col-sm-6 col-xl-3">
-                <div class="admin-stat-card">
-                    <div class="admin-stat-icon"><i class="bi <?= $card[1] ?>"></i></div>
-                    <p class="text-muted mb-1"><?= $card[0] ?></p>
+
+                <div class="admin-stat-card h-100">
+
+                    <div class="admin-stat-icon">
+
+                        <i class="bi <?= $card[1] ?>"></i>
+
+                    </div>
+
+                    <p class="text-muted mb-1">
+
+                        <?= $card[0] ?>
+
+                    </p>
+
                     <h3 class="h3 fw-bold mb-0">
-                        <?= number_format($stats[$card[2]] ?? 0) ?>
+
+                        <?= number_format(
+                            (int) ($stats[$card[2]] ?? 0)
+                        ) ?>
+
                     </h3>
+
+                    <?php if ($card[2] === 'pending'): ?>
+
+                        <div class="small text-muted mt-2">
+
+                            <?= (int) ($stats['pending_providers'] ?? 0) ?>
+                            nhà cung cấp,
+
+                            <?= (int) ($stats['pending_scholarships'] ?? 0) ?>
+                            học bổng
+
+                        </div>
+
+                    <?php endif; ?>
+
                 </div>
+
             </div>
+
         <?php endforeach; ?>
+
     </div>
+
+    <!-- Hai biểu đồ thống kê -->
+    <div class="row g-3 mt-2">
+
+        <!-- Biểu đồ trạng thái học bổng -->
+        <div class="col-12 col-xl-6">
+
+            <div class="admin-section-card h-100">
+
+                <h3 class="h6 fw-bold mb-1">
+                    Trạng thái học bổng
+                </h3>
+
+                <p class="small text-muted mb-4">
+                    Phân loại theo thời gian và kết quả xét duyệt.
+                </p>
+
+                <?php
+
+                $scholarshipColors = [
+                    'Open' => '#6052DB',
+                    'Upcoming' => '#A59ADF',
+                    'Expired' => '#9CA3AF',
+                    'Pending' => '#F4B740',
+                    'Rejected' => '#DC3545',
+                    'Other' => '#6F6B80'
+                ];
+
+                $totalScholarships = array_sum(
+                    $scholarshipStats
+                );
+
+                $segments = [];
+                $offset = 0;
+
+                foreach (
+                    $scholarshipColors as $key => $color
+                ) {
+
+                    $count = (int) (
+                        $scholarshipStats[$key] ?? 0
+                    );
+
+                    if (
+                        $totalScholarships <= 0 ||
+                        $count <= 0
+                    ) {
+                        continue;
+                    }
+
+                    $percent =
+                        $count / $totalScholarships * 100;
+
+                    $end = $offset + $percent;
+
+                    $segments[] =
+                        $color . ' '
+                        . $offset . '% '
+                        . $end . '%';
+
+                    $offset = $end;
+                }
+
+                $donutBackground = !empty($segments)
+
+                    ? 'conic-gradient('
+                    . implode(', ', $segments)
+                    . ')'
+
+                    : 'var(--border)';
+
+                ?>
+
+                <div class="admin-donut-layout">
+
+                    <div class="admin-donut"
+                        style="background: <?= $adminEscape($donutBackground) ?>"
+                        role="img"
+                        aria-label="Biểu đồ phân loại học bổng">
+
+                        <div class="admin-donut-center">
+
+                            <strong>
+
+                                <?= $totalScholarships ?>
+
+                            </strong>
+
+                            <span>Học bổng</span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="admin-chart-legend">
+
+                        <?php foreach (
+                            $scholarshipColors as $key => $color
+                        ): ?>
+
+                            <?php if (
+                                $key === 'Other' &&
+                                empty($scholarshipStats[$key])
+                            ) continue; ?>
+
+                            <div class="admin-legend-item">
+
+                                <span
+                                    class="admin-legend-dot"
+                                    style="background:<?= $color ?>">
+                                </span>
+
+                                <span class="admin-legend-label">
+
+                                    <?= $managementStatusLabels[$key][0] ?>
+
+                                </span>
+
+                                <strong>
+
+                                    <?= (int) ($scholarshipStats[$key] ?? 0) ?>
+
+                                </strong>
+
+                            </div>
+
+                        <?php endforeach; ?>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Biểu đồ hồ sơ ứng tuyển -->
+        <div class="col-12 col-xl-6">
+
+            <div class="admin-section-card h-100">
+
+                <h3 class="h6 fw-bold mb-1">
+                    Tình hình hồ sơ ứng tuyển
+                </h3>
+
+                <p class="small text-muted mb-4">
+                    Theo dõi tiến độ chấm điểm toàn hệ thống.
+                </p>
+
+                <?php
+
+                $applicationBars = [
+
+                    [
+                        'Chưa chấm',
+                        (int) ($applicationStats['submitted'] ?? 0),
+                        '#C8C0F5'
+                    ],
+
+                    [
+                        'Đang chấm',
+                        (int) ($applicationStats['under_review'] ?? 0),
+                        '#A59ADF'
+                    ],
+
+                    [
+                        'Đã chấm',
+                        (int) ($applicationStats['reviewed'] ?? 0),
+                        '#6052DB'
+                    ]
+
+                ];
+
+                $maxBar = max(
+                    1,
+                    ...array_column($applicationBars, 1)
+                );
+
+                ?>
+
+                <div class="admin-application-chart"
+                    role="img"
+                    aria-label="Biểu đồ tiến độ chấm điểm">
+
+                    <?php foreach ($applicationBars as $bar): ?>
+
+                        <?php
+
+                        $height =
+                            $bar[1] / $maxBar * 100;
+
+                        ?>
+
+                        <div class="admin-chart-column">
+
+                            <div class="admin-chart-track">
+
+                                <div class="admin-chart-bar"
+                                    style="<?= $adminEscape(
+                                                'height: ' . $height . '%; '
+                                                    . 'background-color: ' . $bar[2] . ';'
+                                            ) ?>">
+
+                                    <span class="admin-chart-value">
+
+                                        <?= $bar[1] ?>
+
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                            <span class="admin-chart-label">
+
+                                <?= $bar[0] ?>
+
+                            </span>
+
+                        </div>
+
+                    <?php endforeach; ?>
+
+                </div>
+
+                <div class="admin-chart-footer">
+
+                    <span class="text-muted small">
+                        Tổng hồ sơ ứng tuyển
+                    </span>
+
+                    <strong>
+
+                        <?= (int) ($applicationStats['total'] ?? 0) ?>
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Thống kê công bố kết quả -->
     <div class="admin-section-card mt-4">
-        <h3 class="h6 fw-bold">Hoạt động hệ thống</h3>
-        <p class="text-muted mb-0">Biểu đồ và thống kê chi tiết sẽ được kết nối với cơ sở dữ liệu ở bước tiếp theo.</p>
+
+        <h3 class="h6 fw-bold mb-3">
+            Tiến độ xét tuyển
+        </h3>
+
+        <div class="row g-3">
+
+            <div class="col-12 col-md-4">
+
+                <div class="admin-overview-summary">
+
+                    <i class="bi bi-file-earmark-text"></i>
+
+                    <div>
+
+                        <div class="small text-muted">
+                            Tổng hồ sơ ứng tuyển
+                        </div>
+
+                        <strong>
+
+                            <?= (int) ($applicationStats['total'] ?? 0) ?>
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-12 col-md-4">
+
+                <div class="admin-overview-summary">
+
+                    <i class="bi bi-check2-circle"></i>
+
+                    <div>
+
+                        <div class="small text-muted">
+                            Hồ sơ đã chấm
+                        </div>
+
+                        <strong>
+
+                            <?= (int) ($applicationStats['reviewed'] ?? 0) ?>
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-12 col-md-4">
+
+                <div class="admin-overview-summary">
+
+                    <i class="bi bi-megaphone"></i>
+
+                    <div>
+
+                        <div class="small text-muted">
+                            Học bổng đã công bố kết quả
+                        </div>
+
+                        <strong>
+
+                            <?= (int) ($stats['published_results'] ?? 0) ?>
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
     </div>
+
+    <!-- Học bổng mới nhất -->
+    <div class="admin-section-card mt-4">
+
+        <div class="d-flex justify-content-between
+                    align-items-center flex-wrap gap-2 mb-3">
+
+            <h3 class="h6 fw-bold mb-0">
+                Học bổng mới nhất
+            </h3>
+
+            <a href="/admin?tab=scholarships"
+                class="btn btn-sm btn-outline-primary
+                       admin-provider-btn">
+
+                Xem tất cả
+                <i class="bi bi-arrow-right ms-1"></i>
+
+            </a>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover
+                          align-middle mb-0 admin-management-table">
+
+                <thead class="table-light">
+
+                    <tr>
+
+                        <th>Tên học bổng</th>
+                        <th>Nhà cung cấp</th>
+                        <th>Ngày tạo</th>
+                        <th>Hồ sơ</th>
+                        <th>Trạng thái</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <?php foreach (
+                        $recentScholarships as $item
+                    ): ?>
+
+                        <?php
+
+                        $statusInfo =
+                            $managementStatusLabels[$item['management_status']] ?? ['Khác', 'secondary'];
+
+                        ?>
+
+                        <tr>
+
+                            <td class="fw-semibold">
+
+                                <?= $adminEscape(
+                                    $item['scholarship_name']
+                                ) ?>
+
+                            </td>
+
+                            <td>
+
+                                <?= $adminEscape(
+                                    $item['organization']
+                                        ?: $item['provider_name']
+                                ) ?>
+
+                            </td>
+
+                            <td class="text-nowrap">
+
+                                <?= date(
+                                    'd/m/Y',
+                                    strtotime($item['created_at'])
+                                ) ?>
+
+                            </td>
+
+                            <td>
+
+                                <?= (int) $item['application_count'] ?>
+
+                            </td>
+
+                            <td>
+
+                                <span class="badge text-bg-<?= $statusInfo[1] ?>">
+
+                                    <?= $statusInfo[0] ?>
+
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                    <?php endforeach; ?>
+
+                    <?php if (empty($recentScholarships)): ?>
+
+                        <tr>
+
+                            <td colspan="5"
+                                class="text-center text-muted py-4">
+
+                                Chưa có học bổng nào.
+
+                            </td>
+
+                        </tr>
+
+                    <?php endif; ?>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
 </section>
 
 <section data-admin-panel="users" hidden>
@@ -265,7 +798,7 @@ $modalProviders = array_merge(
 
     <div class="modal fade" id="<?= $modalId ?>" tabindex="-1"
         aria-labelledby="<?= $modalId ?>Label" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content">
 
                 <div class="modal-header admin-provider-header">
@@ -644,6 +1177,35 @@ $modalScholarships = array_merge(
 
     $requirements = \App\Models\Scholarship::getRequirements($scholarshipId);
     $documents = \App\Models\Scholarship::getRequiredDocuments($scholarshipId);
+
+    // Lấy tiêu chí chấm điểm của học bổng
+    $criteria = $scholarshipCriteria[$scholarshipId] ?? [];
+
+    // Phân loại tiêu chí chính
+    $mainCriteria = array_filter(
+        $criteria,
+        static fn($item) => (int) $item['is_bonus'] === 0
+    );
+
+    // Phân loại tiêu chí điểm cộng
+    $bonusCriteria = array_filter(
+        $criteria,
+        static fn($item) => (int) $item['is_bonus'] === 1
+    );
+
+    // Tính tổng trọng số chính
+    $mainWeightTotal = array_sum(
+        array_column($mainCriteria, 'weight')
+    );
+
+    // Tính tổng điểm cộng tối đa
+    $bonusWeightTotal = array_sum(
+        array_column($bonusCriteria, 'weight')
+    );
+
+    // Định dạng điểm và trọng số
+    $formatScore = static fn($value): string =>
+    rtrim(rtrim(number_format((float) $value, 2, '.', ''), '0'), '.');
     ?>
 
     <div class="modal fade"
@@ -808,6 +1370,192 @@ $modalScholarships = array_merge(
                             Chưa có danh sách giấy tờ yêu cầu.
                         </p>
                     <?php endif; ?>
+
+                    <hr class="my-4">
+
+                    <h6 class="fw-bold mb-3">
+                        <i class="bi bi-list-check me-2"></i>
+                        Tiêu chí chấm điểm
+                    </h6>
+
+                    <?php if (empty($criteria)): ?>
+
+                        <div class="alert alert-warning mb-0">
+                            <i class="bi bi-exclamation-triangle me-1"></i>
+                            Học bổng này chưa được thiết lập tiêu chí chấm điểm.
+                        </div>
+
+                    <?php else: ?>
+
+                        <p class="text-muted small mb-3">
+                            Các tiêu chí đánh giá hồ sơ ứng tuyển
+                            do nhà cung cấp thiết lập.
+                        </p>
+
+                        <!-- TIÊU CHÍ CHÍNH -->
+                        <h6 class="fw-semibold mb-3">
+                            Tiêu chí chính
+                        </h6>
+
+                        <?php if (!empty($mainCriteria)): ?>
+
+                            <div class="table-responsive">
+                                <table class="table table-bordered align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Tiêu chí</th>
+                                            <th>Giấy tờ minh chứng</th>
+                                            <th class="text-center">Thang điểm</th>
+                                            <th class="text-center">Trọng số</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        <?php foreach ($mainCriteria as $criterion): ?>
+                                            <tr>
+                                                <td>
+                                                    <div class="fw-semibold">
+                                                        <?= htmlspecialchars(
+                                                            $criterion['criteria_name'],
+                                                            ENT_QUOTES,
+                                                            'UTF-8'
+                                                        ) ?>
+                                                    </div>
+
+                                                    <?php if ($criterion['criteria_code'] === 'GPA'): ?>
+                                                        <div class="text-muted small">
+                                                            Tự động tính điểm
+                                                        </div>
+                                                    <?php endif; ?>
+                                                </td>
+
+                                                <td>
+                                                    <?= htmlspecialchars(
+                                                        $criterion['document_name']
+                                                            ?? ($criterion['criteria_code'] === 'GPA'
+                                                                ? 'GPA trong hồ sơ ứng tuyển'
+                                                                : 'Chưa có minh chứng'),
+                                                        ENT_QUOTES,
+                                                        'UTF-8'
+                                                    ) ?>
+                                                </td>
+
+                                                <td class="text-center">
+                                                    <?= $formatScore($criterion['max_score']) ?>
+                                                </td>
+
+                                                <td class="text-center fw-semibold">
+                                                    <?= $formatScore($criterion['weight']) ?>%
+                                                </td>
+                                            </tr>
+                                        <?php endforeach; ?>
+                                    </tbody>
+
+                                    <tfoot class="table-light">
+                                        <tr>
+                                            <td colspan="3" class="fw-semibold">
+                                                Tổng trọng số
+                                            </td>
+
+                                            <td class="text-center fw-bold
+                            <?= abs($mainWeightTotal - 100) < 0.00001
+                                ? 'text-success'
+                                : 'text-danger' ?>">
+
+                                                <?= $formatScore($mainWeightTotal) ?>%
+                                            </td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+
+                        <?php else: ?>
+
+                            <p class="text-muted small">
+                                Chưa có tiêu chí chính.
+                            </p>
+
+                        <?php endif; ?>
+
+
+                        <!-- TIÊU CHÍ ĐIỂM CỘNG -->
+                        <h6 class="fw-semibold mt-4 mb-3">
+                            Tiêu chí điểm cộng
+                        </h6>
+
+                        <?php if (!empty($bonusCriteria)): ?>
+
+                            <div class="table-responsive">
+                                <table class="table table-bordered align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Tiêu chí</th>
+                                            <th>Giấy tờ minh chứng</th>
+                                            <th class="text-center">Thang điểm</th>
+                                            <th class="text-center">Điểm cộng tối đa</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        <?php foreach ($bonusCriteria as $criterion): ?>
+                                            <tr>
+                                                <td class="fw-semibold">
+                                                    <?= htmlspecialchars(
+                                                        $criterion['criteria_name'],
+                                                        ENT_QUOTES,
+                                                        'UTF-8'
+                                                    ) ?>
+                                                </td>
+
+                                                <td>
+                                                    <?= htmlspecialchars(
+                                                        $criterion['document_name']
+                                                            ?? 'Chưa có minh chứng',
+                                                        ENT_QUOTES,
+                                                        'UTF-8'
+                                                    ) ?>
+                                                </td>
+
+                                                <td class="text-center">
+                                                    <?= $formatScore($criterion['max_score']) ?>
+                                                </td>
+
+                                                <td class="text-center text-success fw-semibold">
+                                                    +<?= $formatScore($criterion['weight']) ?>
+                                                </td>
+                                            </tr>
+                                        <?php endforeach; ?>
+                                    </tbody>
+
+                                    <tfoot class="table-light">
+                                        <tr>
+                                            <td colspan="3" class="fw-semibold">
+                                                Tổng điểm cộng tối đa
+                                            </td>
+
+                                            <td class="text-center text-success fw-bold">
+                                                +<?= $formatScore($bonusWeightTotal) ?>
+                                            </td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+
+                            <div class="bg-light rounded-3 p-3 small text-muted">
+                                <i class="bi bi-info-circle me-1"></i>
+                                Sinh viên không có minh chứng không bắt buộc
+                                sẽ không được cộng điểm nhưng không bị trừ điểm chính.
+                            </div>
+
+                        <?php else: ?>
+
+                            <p class="text-muted small mb-0">
+                                Học bổng không có tiêu chí điểm cộng.
+                            </p>
+
+                        <?php endif; ?>
+
+                    <?php endif; ?>
                 </div>
 
                 <div class="modal-footer d-flex justify-content-between align-items-center">
@@ -889,24 +1637,24 @@ $modalScholarships = array_merge(
     <?php $id = (int) $scholarship['scholarship_id']; ?>
 
     <div class="modal fade"
-         id="rejectScholarshipModal<?= $id ?>"
-         tabindex="-1"
-         aria-hidden="true">
+        id="rejectScholarshipModal<?= $id ?>"
+        tabindex="-1"
+        aria-hidden="true">
 
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
 
                 <form method="POST"
-                      action="/admin/scholarships/review">
+                    action="/admin/scholarships/review">
 
                     <div class="modal-header">
                         <h5 class="modal-title fw-bold">
                             Từ chối học bổng
                         </h5>
                         <button type="button"
-                                class="btn-close"
-                                data-bs-dismiss="modal"
-                                aria-label="Đóng"></button>
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Đóng"></button>
                     </div>
 
                     <div class="modal-body">
@@ -922,7 +1670,7 @@ $modalScholarships = array_merge(
                         </p>
 
                         <label for="reason<?= $id ?>"
-                               class="form-label fw-semibold">
+                            class="form-label fw-semibold">
                             Lý do từ chối
                             <span class="text-danger">*</span>
                         </label>
@@ -939,29 +1687,29 @@ $modalScholarships = array_merge(
 
                     <div class="modal-footer">
                         <button type="button"
-                                class="btn btn-outline-secondary"
-                                data-bs-dismiss="modal">
+                            class="btn btn-outline-secondary"
+                            data-bs-dismiss="modal">
                             Hủy
                         </button>
 
                         <input type="hidden"
-                               name="csrf_token"
-                               value="<?= htmlspecialchars(
-                                   $_SESSION['csrf_token'] ?? '',
-                                   ENT_QUOTES,
-                                   'UTF-8'
-                               ) ?>">
+                            name="csrf_token"
+                            value="<?= htmlspecialchars(
+                                        $_SESSION['csrf_token'] ?? '',
+                                        ENT_QUOTES,
+                                        'UTF-8'
+                                    ) ?>">
 
                         <input type="hidden"
-                               name="scholarship_id"
-                               value="<?= $id ?>">
+                            name="scholarship_id"
+                            value="<?= $id ?>">
 
                         <input type="hidden"
-                               name="action"
-                               value="reject">
+                            name="action"
+                            value="reject">
 
                         <button type="submit"
-                                class="btn btn-danger">
+                            class="btn btn-danger">
                             Xác nhận từ chối
                         </button>
                     </div>
@@ -976,10 +1724,1039 @@ $modalScholarships = array_merge(
 
 <!-- QUẢN LÝ HỌC BỔNG -->
 <section data-admin-panel="scholarships" hidden>
-    <h2 class="h4 fw-bold mb-3">Quản lý học bổng</h2>
-    <div class="admin-section-card">
+
+    <div class="mb-4">
+
+        <h2 class="h4 fw-bold">
+            Quản lý học bổng
+        </h2>
+
         <p class="text-muted mb-0">
-            Theo dõi và quản lý trạng thái các học bổng.
+            Theo dõi học bổng và tiến độ xét tuyển trong hệ thống.
         </p>
+
     </div>
+
+    <?php
+
+    // Danh sách nhà cung cấp dùng cho bộ lọc
+    $managementProviders = [];
+
+    foreach ($managedScholarships as $item) {
+
+        $managementProviders[(int) $item['user_id']] = $item['organization']
+            ?: $item['provider_name']
+            ?: 'Chưa cập nhật';
+    }
+
+    asort($managementProviders);
+
+    ?>
+
+    <!-- Thống kê học bổng -->
+    <div class="row g-3 mb-4">
+
+        <?php
+
+        $managementCards = [
+
+            [
+                'Tổng học bổng',
+                'bi-mortarboard',
+                count($managedScholarships)
+            ],
+
+            [
+                'Đang nhận hồ sơ',
+                'bi-calendar-check',
+                $scholarshipStats['Open'] ?? 0
+            ],
+
+            [
+                'Đã hết hạn',
+                'bi-calendar-x',
+                $scholarshipStats['Expired'] ?? 0
+            ],
+
+            [
+                'Đã công bố kết quả',
+                'bi-megaphone',
+                $stats['published_results'] ?? 0
+            ]
+
+        ];
+
+        ?>
+
+        <?php foreach ($managementCards as $card): ?>
+
+            <div class="col-6 col-xl-3">
+
+                <div class="admin-stat-card h-100">
+
+                    <div class="admin-stat-icon">
+
+                        <i class="bi <?= $card[1] ?>"></i>
+
+                    </div>
+
+                    <p class="text-muted mb-1">
+
+                        <?= $card[0] ?>
+
+                    </p>
+
+                    <h3 class="h3 fw-bold mb-0">
+
+                        <?= (int) $card[2] ?>
+
+                    </h3>
+
+                </div>
+
+            </div>
+
+        <?php endforeach; ?>
+
+    </div>
+
+    <div class="admin-section-card">
+
+        <!-- Bộ lọc -->
+        <div class="row g-3 mb-4">
+
+            <div class="col-12 col-lg-4">
+
+                <label
+                    for="adminScholarshipSearch"
+                    class="form-label fw-semibold small">
+
+                    Tìm kiếm
+
+                </label>
+
+                <div class="input-group">
+
+                    <span class="input-group-text bg-white">
+
+                        <i class="bi bi-search"></i>
+
+                    </span>
+
+                    <input
+                        type="search"
+                        id="adminScholarshipSearch"
+                        class="form-control"
+                        placeholder="Nhập tên học bổng...">
+
+                </div>
+
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+
+                <label
+                    for="adminProviderFilter"
+                    class="form-label fw-semibold small">
+
+                    Nhà cung cấp
+
+                </label>
+
+                <select
+                    id="adminProviderFilter"
+                    class="form-select">
+
+                    <option value="">
+                        Tất cả nhà cung cấp
+                    </option>
+
+                    <?php foreach (
+                        $managementProviders as $id => $name
+                    ): ?>
+
+                        <option value="<?= (int) $id ?>">
+
+                            <?= $adminEscape($name) ?>
+
+                        </option>
+
+                    <?php endforeach; ?>
+
+                </select>
+
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+
+                <label
+                    for="adminScholarshipStatus"
+                    class="form-label fw-semibold small">
+
+                    Trạng thái
+
+                </label>
+
+                <select
+                    id="adminScholarshipStatus"
+                    class="form-select">
+
+                    <option value="">
+                        Tất cả trạng thái
+                    </option>
+
+                    <?php foreach (
+                        $managementStatusLabels as $key => $info
+                    ): ?>
+
+                        <option value="<?= $key ?>">
+
+                            <?= $info[0] ?>
+
+                        </option>
+
+                    <?php endforeach; ?>
+
+                </select>
+
+            </div>
+
+            <div class="col-12 col-lg-2 d-flex align-items-end">
+
+                <button
+                    type="button"
+                    id="adminResetScholarshipFilters"
+                    class="btn btn-outline-primary
+                           admin-provider-btn w-100">
+
+                    <i class="bi bi-arrow-clockwise me-1"></i>
+                    Đặt lại
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Danh sách học bổng -->
+        <div class="d-flex justify-content-between
+                    align-items-center mb-3">
+
+            <h3 class="h6 fw-bold mb-0">
+                Danh sách học bổng
+            </h3>
+
+            <span class="text-muted small">
+
+                Hiển thị
+
+                <strong id="adminScholarshipCount">
+
+                    <?= count($managedScholarships) ?>
+
+                </strong>
+
+                / <?= count($managedScholarships) ?> học bổng
+
+            </span>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle
+                          mb-0 admin-management-table">
+
+                <thead class="table-light">
+
+                    <tr>
+
+                        <th>Học bổng</th>
+                        <th>Nhà cung cấp</th>
+                        <th>Giá trị</th>
+                        <th>Hạn nộp</th>
+                        <th>Trạng thái</th>
+                        <th>Hồ sơ</th>
+                        <th>Công bố kết quả</th>
+                        <th class="text-center">Thao tác</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="adminScholarshipRows">
+
+                    <?php foreach (
+                        $managedScholarships as $item
+                    ): ?>
+
+                        <?php
+
+                        $id = (int) $item['scholarship_id'];
+
+                        $providerName =
+                            $item['organization']
+                            ?: $item['provider_name']
+                            ?: 'Chưa cập nhật';
+
+                        $statusInfo =
+                            $managementStatusLabels[$item['management_status']] ?? ['Khác', 'secondary'];
+
+                        $applicationCount =
+                            (int) $item['application_count'];
+
+                        $reviewedCount =
+                            (int) $item['reviewed_count'];
+
+                        $isResultPublished =
+                            !empty($item['results_published_at']);
+
+                        $progress = $applicationCount > 0
+
+                            ? min(
+                                100,
+                                round(
+                                    $reviewedCount
+                                        / $applicationCount
+                                        * 100
+                                )
+                            )
+
+                            : 0;
+
+                        ?>
+
+                        <tr
+                            data-admin-scholarship-row
+                            data-name="<?= $adminEscape(
+                                            $item['scholarship_name']
+                                        ) ?>"
+                            data-provider="<?= (int) $item['user_id'] ?>"
+                            data-provider-name="<?= $adminEscape(
+                                                    $providerName
+                                                ) ?>"
+                            data-status="<?= $adminEscape(
+                                                $item['management_status']
+                                            ) ?>">
+
+                            <!-- Tên học bổng -->
+                            <td class="admin-scholarship-name">
+
+                                <div class="fw-semibold">
+
+                                    <?= $adminEscape(
+                                        $item['scholarship_name']
+                                    ) ?>
+
+                                </div>
+
+                                <div class="small text-muted mt-1">
+
+                                    Ngày tạo:
+
+                                    <?= date(
+                                        'd/m/Y',
+                                        strtotime($item['created_at'])
+                                    ) ?>
+
+                                </div>
+
+                            </td>
+
+                            <!-- Nhà cung cấp -->
+                            <td>
+
+                                <?= $adminEscape($providerName) ?>
+
+                            </td>
+
+                            <!-- Giá trị học bổng -->
+                            <td class="text-nowrap fw-semibold">
+
+                                <?= number_format(
+                                    (float) $item['amount'],
+                                    0,
+                                    ',',
+                                    '.'
+                                ) ?> đ
+
+                            </td>
+
+                            <!-- Hạn nộp -->
+                            <td class="text-nowrap">
+
+                                <?= date(
+                                    'd/m/Y',
+                                    strtotime($item['end_date'])
+                                ) ?>
+
+                            </td>
+
+                            <!-- Trạng thái -->
+                            <td>
+
+                                <span class="badge text-bg-<?= $statusInfo[1] ?>">
+
+                                    <?= $statusInfo[0] ?>
+
+                                </span>
+
+                            </td>
+
+                            <!-- Tiến độ chấm điểm -->
+                            <td>
+
+                                <div class="admin-review-progress">
+
+                                    <div class="small fw-semibold">
+
+                                        <?= $reviewedCount ?>
+                                        /
+                                        <?= $applicationCount ?>
+
+                                        đã chấm
+
+                                    </div>
+
+                                    <div class="progress mt-2"
+                                        role="progressbar"
+                                        aria-label="Tiến độ chấm điểm"
+                                        aria-valuenow="<?= $progress ?>"
+                                        aria-valuemin="0"
+                                        aria-valuemax="100">
+
+                                        <div class="progress-bar"
+                                            style="width:<?= $progress ?>%">
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+                            <!-- Công bố kết quả -->
+                            <td>
+
+                                <?php if ($isResultPublished): ?>
+
+                                    <span class="badge text-bg-success">
+                                        Đã công bố
+                                    </span>
+
+                                    <div class="small text-muted mt-1">
+
+                                        <?= date(
+                                            'd/m/Y',
+                                            strtotime(
+                                                $item['results_published_at']
+                                            )
+                                        ) ?>
+
+                                    </div>
+
+                                <?php else: ?>
+
+                                    <span class="text-muted small">
+
+                                        Chưa công bố
+
+                                    </span>
+
+                                <?php endif; ?>
+
+                            </td>
+
+                            <!-- Thao tác -->
+                            <td>
+
+                                <div class="d-flex flex-column gap-2">
+
+                                    <?php if (
+                                        in_array(
+                                            $item['status'],
+                                            ['Pending', 'Published', 'Rejected'],
+                                            true
+                                        ) && !empty($item['provider_name'])
+                                    ): ?>
+
+                                        <button
+                                            type="button"
+                                            class="btn btn-sm
+                                                   btn-outline-primary
+                                                   admin-provider-btn
+                                                   text-nowrap"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#scholarshipModal<?= $id ?>">
+
+                                            <i class="bi bi-eye me-1"></i>
+                                            Chi tiết
+
+                                        </button>
+
+                                    <?php endif; ?>
+
+                                    <button
+                                        type="button"
+                                        class="btn btn-sm
+                                               btn-outline-primary
+                                               admin-provider-btn
+                                               text-nowrap"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#managementModal<?= $id ?>">
+
+                                        <i class="bi bi-bar-chart me-1"></i>
+                                        Tiến độ
+
+                                    </button>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    <?php endforeach; ?>
+
+                    <tr id="adminScholarshipEmpty"
+                        <?= !empty($managedScholarships)
+                            ? 'hidden'
+                            : '' ?>>
+
+                        <td colspan="8"
+                            class="text-center text-muted py-5">
+
+                            <i class="bi bi-search fs-3 d-block mb-2"></i>
+
+                            Không tìm thấy học bổng phù hợp.
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
 </section>
+
+<!-- MODAL THEO DÕI TIẾN ĐỘ XÉT TUYỂN -->
+<?php foreach ($managedScholarships as $item): ?>
+
+    <?php
+
+    $id = (int) $item['scholarship_id'];
+
+    $statusInfo =
+        $managementStatusLabels[$item['management_status']] ?? ['Khác', 'secondary'];
+
+    $isResultPublished =
+        !empty($item['results_published_at']);
+
+    ?>
+
+    <div
+        class="modal fade"
+        id="managementModal<?= $id ?>"
+        tabindex="-1"
+        aria-labelledby="managementTitle<?= $id ?>"
+        aria-hidden="true">
+
+        <div class="modal-dialog modal-lg
+                    modal-dialog-centered
+                    modal-dialog-scrollable">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5
+                        class="modal-title fw-bold"
+                        id="managementTitle<?= $id ?>">
+
+                        Tiến độ xét tuyển
+
+                    </h5>
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Đóng">
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <h5 class="fw-bold mb-2">
+
+                        <?= $adminEscape(
+                            $item['scholarship_name']
+                        ) ?>
+
+                    </h5>
+
+                    <span class="badge text-bg-<?= $statusInfo[1] ?>">
+
+                        <?= $statusInfo[0] ?>
+
+                    </span>
+
+                    <hr>
+
+                    <h6 class="fw-bold mb-3">
+                        Tình hình hồ sơ ứng tuyển
+                    </h6>
+
+                    <div class="row g-3">
+
+                        <?php
+
+                        $progressCards = [
+
+                            [
+                                'Tổng hồ sơ',
+                                $item['application_count']
+                            ],
+
+                            [
+                                'Chưa chấm',
+                                $item['submitted_count']
+                            ],
+
+                            [
+                                'Đang chấm',
+                                $item['under_review_count']
+                            ],
+
+                            [
+                                'Đã chấm',
+                                $item['reviewed_count']
+                            ]
+
+                        ];
+
+                        ?>
+
+                        <?php foreach ($progressCards as $card): ?>
+
+                            <div class="col-6 col-md-3">
+
+                                <div class="admin-management-stat">
+
+                                    <div class="small text-muted">
+
+                                        <?= $card[0] ?>
+
+                                    </div>
+
+                                    <strong>
+
+                                        <?= (int) $card[1] ?>
+
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                        <?php endforeach; ?>
+
+                    </div>
+
+                    <hr>
+
+                    <h6 class="fw-bold mb-3">
+                        Kết quả xét chọn
+                    </h6>
+
+                    <?php if ($isResultPublished): ?>
+
+                        <div class="alert alert-success small">
+
+                            <i class="bi bi-check-circle me-1"></i>
+
+                            Nhà cung cấp đã công bố kết quả vòng hồ sơ.
+
+                        </div>
+
+                        <div class="row g-3 mb-4">
+
+                            <div class="col-6">
+
+                                <div class="admin-management-stat">
+
+                                    <div class="small text-muted">
+                                        Được mời phỏng vấn
+                                    </div>
+
+                                    <strong class="text-success">
+
+                                        <?= (int) $item['passed_count'] ?>
+
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-6">
+
+                                <div class="admin-management-stat">
+
+                                    <div class="small text-muted">
+                                        Không được chọn
+                                    </div>
+
+                                    <strong class="text-danger">
+
+                                        <?= (int) $item['failed_count'] ?>
+
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <h6 class="fw-bold mb-3">
+                            Thông tin phỏng vấn
+                        </h6>
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+
+                                <div class="small text-muted">
+                                    Ngày công bố kết quả
+                                </div>
+
+                                <div class="fw-semibold">
+
+                                    <?= date(
+                                        'd/m/Y H:i',
+                                        strtotime(
+                                            $item['results_published_at']
+                                        )
+                                    ) ?>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <div class="small text-muted">
+                                    Thời gian phỏng vấn
+                                </div>
+
+                                <div class="fw-semibold">
+
+                                    <?= !empty($item['interview_at'])
+                                        ? date(
+                                            'd/m/Y H:i',
+                                            strtotime($item['interview_at'])
+                                        )
+                                        : 'Chưa cập nhật' ?>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-12">
+
+                                <div class="small text-muted">
+                                    Địa điểm / Hình thức
+                                </div>
+
+                                <div class="fw-semibold text-break">
+
+                                    <?= nl2br($adminEscape(
+                                        $item['interview_location']
+                                            ?: 'Chưa cập nhật'
+                                    )) ?>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <hr>
+
+                        <h6 class="fw-bold">
+                            Tiến độ gửi email
+                        </h6>
+
+                        <?php
+
+                        $emailTotal =
+                            (int) $item['passed_count']
+                            + (int) $item['failed_count'];
+
+                        $emailSent =
+                            (int) $item['email_sent_count'];
+
+                        $emailPercent = $emailTotal > 0
+
+                            ? min(
+                                100,
+                                round(
+                                    $emailSent / $emailTotal * 100
+                                )
+                            )
+
+                            : 0;
+
+                        ?>
+
+                        <div class="d-flex justify-content-between
+                                    small text-muted mb-2">
+
+                            <span>Email đã gửi</span>
+
+                            <strong>
+
+                                <?= $emailSent ?>
+                                /
+                                <?= $emailTotal ?>
+
+                            </strong>
+
+                        </div>
+
+                        <div class="progress admin-email-progress"
+                            role="progressbar"
+                            aria-label="Tiến độ gửi email kết quả"
+                            aria-valuenow="<?= $emailPercent ?>"
+                            aria-valuemin="0"
+                            aria-valuemax="100">
+
+                            <div class="progress-bar"
+                                style="width:<?= $emailPercent ?>%">
+
+                            </div>
+
+                        </div>
+
+                    <?php else: ?>
+
+                        <div class="alert alert-light border mb-0">
+
+                            <i class="bi bi-info-circle me-1"></i>
+
+                            <?php if (
+                                $item['management_status'] !== 'Expired'
+                            ): ?>
+
+                                Học bổng chưa đủ điều kiện về trạng thái
+                                hoặc thời hạn để công bố kết quả.
+
+                            <?php elseif (
+                                (int) $item['application_count'] === 0
+                            ): ?>
+
+                                Học bổng chưa có hồ sơ ứng tuyển.
+
+                            <?php elseif (
+                                (int) $item['reviewed_count']
+                                < (int) $item['application_count']
+                            ): ?>
+
+                                Nhà cung cấp chưa hoàn tất chấm điểm
+                                tất cả hồ sơ.
+
+                            <?php else: ?>
+
+                                Đã ghi nhận tất cả hồ sơ ở trạng thái
+                                đã chấm. Nhà cung cấp chưa công bố kết quả.
+
+                            <?php endif; ?>
+
+                        </div>
+
+                    <?php endif; ?>
+
+                    <?php if (
+                        $item['status'] === 'Rejected' &&
+                        !empty($item['rejection_reason'])
+                    ): ?>
+
+                        <hr>
+
+                        <h6 class="fw-bold">
+                            Lý do từ chối học bổng
+                        </h6>
+
+                        <p class="text-muted mb-0">
+
+                            <?= nl2br($adminEscape(
+                                $item['rejection_reason']
+                            )) ?>
+
+                        </p>
+
+                    <?php endif; ?>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button
+                        type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+
+                        Đóng
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+<?php endforeach; ?>
+
+<!-- Tìm kiếm và lọc học bổng -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+
+        const searchInput =
+            document.getElementById('adminScholarshipSearch');
+
+        const providerFilter =
+            document.getElementById('adminProviderFilter');
+
+        const statusFilter =
+            document.getElementById('adminScholarshipStatus');
+
+        const resetButton =
+            document.getElementById('adminResetScholarshipFilters');
+
+        const countElement =
+            document.getElementById('adminScholarshipCount');
+
+        const emptyRow =
+            document.getElementById('adminScholarshipEmpty');
+
+        const rows = Array.from(
+            document.querySelectorAll(
+                '[data-admin-scholarship-row]'
+            )
+        );
+
+        if (
+            !searchInput ||
+            !providerFilter ||
+            !statusFilter ||
+            !resetButton ||
+            !countElement ||
+            !emptyRow
+        ) {
+            return;
+        }
+
+        // Hỗ trợ tìm kiếm tiếng Việt có dấu và không dấu
+        function normalize(value) {
+
+            return String(value ?? '')
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/đ/g, 'd')
+                .trim();
+        }
+
+        function filterScholarships() {
+
+            const keyword =
+                normalize(searchInput.value);
+
+            const provider =
+                providerFilter.value;
+
+            const status =
+                statusFilter.value;
+
+            let visibleCount = 0;
+
+            rows.forEach(row => {
+
+                const name =
+                    normalize(row.dataset.name);
+
+                const providerName =
+                    normalize(row.dataset.providerName);
+
+                const matchesKeyword =
+                    keyword === '' ||
+                    name.includes(keyword) ||
+                    providerName.includes(keyword);
+
+                const matchesProvider =
+                    provider === '' ||
+                    row.dataset.provider === provider;
+
+                const matchesStatus =
+                    status === '' ||
+                    row.dataset.status === status;
+
+                const visible =
+                    matchesKeyword &&
+                    matchesProvider &&
+                    matchesStatus;
+
+                row.hidden = !visible;
+
+                if (visible) {
+                    visibleCount++;
+                }
+            });
+
+            countElement.textContent =
+                visibleCount;
+
+            emptyRow.hidden =
+                visibleCount !== 0;
+        }
+
+        searchInput.addEventListener(
+            'input',
+            filterScholarships
+        );
+
+        providerFilter.addEventListener(
+            'change',
+            filterScholarships
+        );
+
+        statusFilter.addEventListener(
+            'change',
+            filterScholarships
+        );
+
+        resetButton.addEventListener('click', function() {
+
+            searchInput.value = '';
+
+            providerFilter.value = '';
+
+            statusFilter.value = '';
+
+            filterScholarships();
+        });
+
+        filterScholarships();
+    });
+</script>

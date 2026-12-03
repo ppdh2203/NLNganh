@@ -5,6 +5,9 @@ declare(strict_types=1);
 /** @var array $student */
 /** @var string|null $success */
 /** @var string|null $error */
+/** @var string|null $avatar */
+
+$avatar = $avatar ?? null;
 
 $e = static fn($value): string =>
 htmlspecialchars((string) ($value ?? ''), ENT_QUOTES, 'UTF-8');
@@ -57,12 +60,101 @@ htmlspecialchars((string) ($value ?? ''), ENT_QUOTES, 'UTF-8');
             </div>
         <?php endif; ?>
 
-        <form action="/profile" method="POST" id="studentProfileForm">
-
+        <form action="/profile"
+            method="POST"
+            enctype="multipart/form-data"
+            id="studentProfileForm">
             <input type="hidden"
                 name="csrf_token"
                 value="<?= $e($_SESSION['csrf_token'] ?? '') ?>">
 
+            <!-- Ảnh đại diện -->
+            <div class="student-profile-card mb-4">
+
+                <h2 class="h6 fw-bold mb-4">
+                    <i class="bi bi-person-circle me-2"></i>
+                    Ảnh đại diện
+                </h2>
+
+                <div class="student-avatar-section">
+
+                    <!-- Khung hiển thị ảnh -->
+                    <div class="student-avatar-frame">
+
+                        <img
+                            id="avatarPreview"
+                            src="<?= $e($avatar) ?>"
+                            alt="Ảnh đại diện"
+                            <?= empty($avatar) ? 'hidden' : '' ?>>
+
+                        <div
+                            id="avatarPlaceholder"
+                            class="student-avatar-placeholder"
+                            <?= !empty($avatar) ? 'hidden' : '' ?>>
+
+                            <i class="bi bi-person-fill"></i>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Các nút thao tác -->
+                    <div class="student-avatar-actions">
+
+                        <input
+                            type="file"
+                            name="avatar"
+                            id="avatarInput"
+                            accept="image/jpeg,image/png,image/webp"
+                            hidden>
+
+                        <input
+                            type="hidden"
+                            name="remove_avatar"
+                            id="removeAvatarInput"
+                            value="0">
+
+                        <div class="d-flex flex-wrap gap-2">
+
+                            <button
+                                type="button"
+                                id="changeAvatarBtn"
+                                class="btn scholarship-save-btn">
+
+                                <i class="bi bi-camera me-1"></i>
+                                Thay đổi ảnh
+
+                            </button>
+
+                            <button
+                                type="button"
+                                id="removeAvatarBtn"
+                                class="btn btn-outline-danger"
+                                <?= empty($avatar) ? 'hidden' : '' ?>>
+
+                                <i class="bi bi-trash me-1"></i>
+                                Xóa ảnh
+
+                            </button>
+
+                        </div>
+
+                        <div class="form-text mt-2">
+                            JPG, PNG hoặc WEBP. Tối đa 2 MB.
+                        </div>
+
+                        <div
+                            id="avatarError"
+                            class="text-danger small mt-2"
+                            role="alert"
+                            hidden>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
             <!-- Thông tin tài khoản -->
             <div class="student-profile-card mb-4">
 
@@ -214,44 +306,198 @@ htmlspecialchars((string) ($value ?? ''), ENT_QUOTES, 'UTF-8');
         </form>
     </div>
 </section>
-
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const form = document.getElementById('studentProfileForm');
-        const saveButton = document.getElementById('saveProfileBtn');
-        const cancelButton = document.getElementById('cancelProfileBtn');
+document.addEventListener('DOMContentLoaded', function() {
 
-        if (!form || !saveButton || !cancelButton) return;
+    const form = document.getElementById('studentProfileForm');
 
-        const fields = [
-            ...form.querySelectorAll(
-                'input[name]:not([type="hidden"])'
-            )
-        ];
+    const saveButton = document.getElementById('saveProfileBtn');
+    const cancelButton = document.getElementById('cancelProfileBtn');
 
-        const originalValues = fields.map(field => field.value);
+    const avatarInput = document.getElementById('avatarInput');
+    const avatarPreview = document.getElementById('avatarPreview');
+    const avatarPlaceholder = document.getElementById('avatarPlaceholder');
 
-        function checkChanges() {
-            const changed = fields.some(
-                (field, index) => field.value !== originalValues[index]
+    const changeAvatarBtn = document.getElementById('changeAvatarBtn');
+    const removeAvatarBtn = document.getElementById('removeAvatarBtn');
+    const removeAvatarInput = document.getElementById('removeAvatarInput');
+
+    const avatarError = document.getElementById('avatarError');
+
+    if (!form || !saveButton || !cancelButton) return;
+
+    // Các trường thông tin cá nhân
+    const fields = [
+        ...form.querySelectorAll(
+            'input[name]:not([type="hidden"]):not([type="file"])'
+        )
+    ];
+
+    const originalValues = fields.map(field => field.value);
+
+    // Lưu lại ảnh ban đầu
+    const originalAvatar =
+        avatarPreview.getAttribute('src') || '';
+
+    let previewUrl = null;
+
+    function releasePreview() {
+        if (previewUrl !== null) {
+            URL.revokeObjectURL(previewUrl);
+            previewUrl = null;
+        }
+    }
+
+    function showAvatar(url) {
+
+        if (url) {
+            avatarPreview.src = url;
+            avatarPreview.hidden = false;
+            avatarPlaceholder.hidden = true;
+            removeAvatarBtn.hidden = false;
+        } else {
+            avatarPreview.removeAttribute('src');
+            avatarPreview.hidden = true;
+            avatarPlaceholder.hidden = false;
+            removeAvatarBtn.hidden = true;
+        }
+    }
+
+    // Kiểm tra thông tin hoặc avatar có thay đổi không
+    function checkChanges() {
+
+        const profileChanged = fields.some(
+            (field, index) =>
+                field.value !== originalValues[index]
+        );
+
+        const avatarChanged =
+            avatarInput.files.length > 0 ||
+            removeAvatarInput.value === '1';
+
+        const changed = profileChanged || avatarChanged;
+
+        saveButton.disabled = !changed;
+        cancelButton.disabled = !changed;
+    }
+
+    // Mở cửa sổ chọn ảnh
+    changeAvatarBtn.addEventListener('click', function() {
+        avatarInput.click();
+    });
+
+    // Xem trước ảnh mới
+    avatarInput.addEventListener('change', function() {
+
+        const file = avatarInput.files[0];
+
+        avatarError.hidden = true;
+
+        releasePreview();
+
+        if (!file) {
+            showAvatar(
+                removeAvatarInput.value === '1'
+                    ? ''
+                    : originalAvatar
             );
 
-            saveButton.disabled = !changed;
-            cancelButton.disabled = !changed;
+            checkChanges();
+            return;
         }
 
-        fields.forEach(field => {
-            field.addEventListener('input', checkChanges);
-        });
+        const allowedTypes = [
+            'image/jpeg',
+            'image/png',
+            'image/webp'
+        ];
 
-        cancelButton.addEventListener('click', function() {
-            fields.forEach((field, index) => {
-                field.value = originalValues[index];
-            });
+        if (!allowedTypes.includes(file.type)) {
+
+            avatarError.textContent =
+                'Chỉ chấp nhận ảnh JPG, PNG hoặc WEBP.';
+
+            avatarError.hidden = false;
+            avatarInput.value = '';
+
+            showAvatar(
+                removeAvatarInput.value === '1'
+                    ? ''
+                    : originalAvatar
+            );
 
             checkChanges();
+            return;
+        }
+
+        if (file.size > 2 * 1024 * 1024) {
+
+            avatarError.textContent =
+                'Ảnh không được vượt quá 2 MB.';
+
+            avatarError.hidden = false;
+            avatarInput.value = '';
+
+            showAvatar(
+                removeAvatarInput.value === '1'
+                    ? ''
+                    : originalAvatar
+            );
+
+            checkChanges();
+            return;
+        }
+
+        removeAvatarInput.value = '0';
+
+        previewUrl = URL.createObjectURL(file);
+
+        showAvatar(previewUrl);
+        checkChanges();
+    });
+
+    // Xóa ảnh đại diện
+    removeAvatarBtn.addEventListener('click', function() {
+
+        releasePreview();
+
+        avatarInput.value = '';
+
+        removeAvatarInput.value =
+            originalAvatar ? '1' : '0';
+
+        avatarError.hidden = true;
+
+        showAvatar('');
+        checkChanges();
+    });
+
+    // Theo dõi thay đổi thông tin cá nhân
+    fields.forEach(field => {
+        field.addEventListener('input', checkChanges);
+    });
+
+    // Hủy toàn bộ thay đổi
+    cancelButton.addEventListener('click', function() {
+
+        fields.forEach((field, index) => {
+            field.value = originalValues[index];
         });
+
+        releasePreview();
+
+        avatarInput.value = '';
+        removeAvatarInput.value = '0';
+        avatarError.hidden = true;
+
+        showAvatar(originalAvatar);
 
         checkChanges();
     });
+
+    window.addEventListener('pagehide', releasePreview);
+
+    showAvatar(originalAvatar);
+    checkChanges();
+});
 </script>

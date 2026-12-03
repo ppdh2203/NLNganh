@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
-use App\Core\Database;
+use App\Models\User;
 
 class LoginController extends Controller
 {
@@ -51,17 +51,7 @@ class LoginController extends Controller
         }
 
         // Tìm tài khoản theo email
-        $db = Database::connect();
-
-        $stmt = $db->prepare("
-            SELECT user_id, email, password_hash, role, status
-            FROM users
-            WHERE email = :email
-            LIMIT 1
-        ");
-
-        $stmt->execute(['email' => $email]);
-        $user = $stmt->fetch();
+        $user = User::findByEmail($email);
 
         // Kiểm tra tài khoản và mật khẩu
         if (!$user || !password_verify($password, $user['password_hash'])) {

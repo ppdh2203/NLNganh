@@ -39,8 +39,7 @@ class Student
 
     public static function updateProfile(int $userId, array $data): bool
     {
-        $db = Database::connect();
-
+        $db = $db ?? Database::connect();
         $stmt = $db->prepare("
             UPDATE students
             SET
@@ -87,5 +86,85 @@ class Student
         ]);
 
         return (bool) $stmt->fetchColumn();
+    }
+
+    public static function phoneExists(string $phone): bool
+    {
+        $db = Database::connect();
+
+        $stmt = $db->prepare("
+        SELECT user_id
+        FROM students
+        WHERE student_phone = :phone
+        LIMIT 1
+    ");
+
+        $stmt->execute([
+            'phone' => $phone
+        ]);
+
+        return $stmt->fetchColumn() !== false;
+    }
+
+    public static function studentCodeExists(
+        string $school,
+        string $studentCode
+    ): bool {
+        $db = Database::connect();
+
+        $stmt = $db->prepare("
+        SELECT user_id
+        FROM students
+        WHERE student_school = :school
+          AND student_code = :student_code
+        LIMIT 1
+    ");
+
+        $stmt->execute([
+            'school' => $school,
+            'student_code' => $studentCode
+        ]);
+
+        return $stmt->fetchColumn() !== false;
+    }
+
+    public static function create(
+        int $userId,
+        array $data,
+        PDO $db
+    ): bool {
+        $stmt = $db->prepare("
+        INSERT INTO students (
+            user_id,
+            student_name,
+            student_code,
+            student_school,
+            student_major,
+            student_address,
+            student_cohort,
+            student_phone
+        )
+        VALUES (
+            :user_id,
+            :student_name,
+            :student_code,
+            :student_school,
+            :student_major,
+            :student_address,
+            :student_cohort,
+            :student_phone
+        )
+    ");
+
+        return $stmt->execute([
+            'user_id' => $userId,
+            'student_name' => $data['student_name'],
+            'student_code' => $data['student_code'],
+            'student_school' => $data['student_school'],
+            'student_major' => $data['student_major'],
+            'student_address' => $data['student_address'],
+            'student_cohort' => $data['student_cohort'],
+            'student_phone' => $data['student_phone']
+        ]);
     }
 }

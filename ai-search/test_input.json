@@ -1,0 +1,22 @@
+
+{
+  "query": "cô giáo",
+  "scholarships": [
+    {
+      "scholarship_id": 1,
+      "text": "Học bổng hỗ trợ sinh viên ngành AI và khoa học dữ liệu"
+    },
+    {
+      "scholarship_id": 2,
+      "text": "Học bổng dành cho sinh viên học giáo viên"
+    },
+    {
+      "scholarship_id": 3,
+      "text": "Học bổng nghiên cứu công nghệ thông tin"
+    },
+    {
+      "scholarship_id": 4,
+      "text": "Học bổng hỗ trợ sinh viên có hoàn cảnh khó khăn"
+    }
+  ]
+}

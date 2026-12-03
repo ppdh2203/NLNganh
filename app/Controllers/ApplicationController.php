@@ -8,7 +8,8 @@ use App\Core\Database;
 use App\Models\Application;
 use App\Models\ApplicationDocument;
 use App\Models\Scholarship;
-use PDO;
+use App\Services\MailService;
+use App\Models\ApplicationRequirement;
 use Throwable;
 
 class ApplicationController extends Controller
@@ -201,11 +202,14 @@ class ApplicationController extends Controller
 
 
         $requiredYear = $requirements !== false
-            ? (int) ($requirements['required_year'] ?? 0)
-            : 0;
+            ? ($requirements['required_year'] ?? null)
+            : null;
 
-        // 0 hoặc NULL nghĩa là không giới hạn năm học
-        if ($requiredYear > 0 && $studentYear !== $requiredYear) {
+        // Kiểm tra điều kiện năm học
+        if (!ApplicationRequirement::matchesYear(
+            $studentYear,
+            $requiredYear !== null ? (string) $requiredYear : null
+        )) {
             $this->redirectToForm(
                 $scholarshipId,
                 'Năm học không phù hợp với yêu cầu học bổng.'
@@ -225,54 +229,7 @@ class ApplicationController extends Controller
         }
 
 
-        $requiredMajor = $requirements !== false
-            ? trim((string) ($requirements['required_major'] ?? ''))
-            : '';
 
-        $normalizeMajor = static function (string $value): string {
-            $value = mb_strtolower(trim($value), 'UTF-8');
-
-            if (class_exists(\Normalizer::class)) {
-                $value = \Normalizer::normalize(
-                    $value,
-                    \Normalizer::FORM_D
-                ) ?: $value;
-            }
-
-            $value = preg_replace('/\p{Mn}+/u', '', $value);
-            $value = str_replace('đ', 'd', $value);
-            $value = preg_replace('/\s+/u', ' ', $value);
-
-            return trim($value);
-        };
-
-        if ($requiredMajor !== '') {
-            $allowedMajors = preg_split(
-                '/[,;\r\n]+/u',
-                $requiredMajor
-            );
-
-            $normalizedInput = $normalizeMajor($studentMajor);
-
-            $isValidMajor = false;
-
-            foreach ($allowedMajors as $allowedMajor) {
-                if (
-                    $normalizeMajor($allowedMajor)
-                    === $normalizedInput
-                ) {
-                    $isValidMajor = true;
-                    break;
-                }
-            }
-
-            if (!$isValidMajor) {
-                $this->redirectToForm(
-                    $scholarshipId,
-                    'Ngành học không phù hợp với yêu cầu học bổng.'
-                );
-            }
-        }
 
         $note = trim((string) ($_POST['note'] ?? ''));
 
@@ -439,26 +396,15 @@ class ApplicationController extends Controller
 
             $db->beginTransaction();
 
-            // Khóa bản ghi học bổng và kiểm tra lại
-            // trạng thái, thời hạn tại thời điểm nộp.
-            $stmt = $db->prepare("
-                SELECT scholarship_id
-                FROM scholarships
-                WHERE scholarship_id = :id
-                  AND status = 'Published'
-                  AND start_date <= CURDATE()
-                  AND end_date >= CURDATE()
-                FOR UPDATE
-            ");
-
-            $stmt->execute(['id' => $scholarshipId]);
-
-            if (!$stmt->fetchColumn()) {
+            // Kiểm tra học bổng còn nhận hồ sơ
+            if (!Scholarship::lockAvailableForApplication(
+                $scholarshipId,
+                $db
+            )) {
                 throw new \RuntimeException(
                     'Học bổng không còn nhận hồ sơ.'
                 );
             }
-
             // Lưu thông tin ứng tuyển
             $applicationId = Application::create(
                 $userId,
@@ -501,9 +447,14 @@ class ApplicationController extends Controller
 
             $db->commit();
 
+            // Gửi email xác nhận sau khi lưu hồ sơ thành công
+            $this->sendSubmissionEmail(
+                $applicationId,
+                $userId
+            );
+
             $_SESSION['application_message'] =
                 'Nộp hồ sơ học bổng thành công!';
-
             header(
                 'Location: /scholarships/' . $scholarshipId,
                 true,
@@ -654,5 +605,75 @@ class ApplicationController extends Controller
             'application' => $application,
             'uploadedDocuments' => $uploadedDocuments
         ]);
+    }
+
+    private function sendSubmissionEmail(
+        int $applicationId,
+        int $studentId
+    ): void {
+        try {
+            $data = Scholarship::getApplicationEmailData(
+                $applicationId,
+                $studentId
+            );
+
+            if ($data === false) {
+                error_log(
+                    'Email data not found for application: '
+                        . $applicationId
+                );
+
+                return;
+            }
+
+            // Ưu tiên tên tổ chức, nếu không có thì dùng tên Provider
+            $providerName = trim(
+                (string) ($data['organization'] ?? '')
+            );
+
+            if ($providerName === '') {
+                $providerName = (string) $data['provider_name'];
+            }
+
+            // Định dạng thời gian nộp hồ sơ
+            $submittedAt = date(
+                'd/m/Y H:i',
+                strtotime($data['submitted_at'])
+            );
+
+            // Đường dẫn theo dõi hồ sơ
+            $appUrl = rtrim(
+                $_ENV['APP_URL'] ?? 'http://localhost:8000',
+                '/'
+            );
+
+            $applicationUrl = $appUrl
+                . '/applications/'
+                . $applicationId;
+
+            // Gửi email xác nhận
+            $sent = MailService::sendApplicationSuccess(
+                (string) $data['student_email'],
+                (string) $data['student_name'],
+                $providerName,
+                (string) $data['scholarship_name'],
+                $applicationId,
+                $submittedAt,
+                $applicationUrl,
+                $data['provider_email'] ?? null
+            );
+
+            if (!$sent) {
+                error_log(
+                    'Confirmation email failed for application: '
+                        . $applicationId
+                );
+            }
+        } catch (Throwable $e) {
+            error_log(
+                'Application confirmation email error: '
+                    . $e->getMessage()
+            );
+        }
     }
 }

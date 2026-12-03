@@ -1,6 +1,11 @@
 <?php
 $router->get('/', '\App\Controllers\HomeController@index');
-// Xem tài liệu PDF của hồ sơ đã nộp
+
+// SSE - Số lượng người đang online
+$router->get(
+    '/sse/online',
+    '\App\Controllers\SseController@online'
+); // Xem tài liệu PDF của hồ sơ đã nộp
 $router->get(
     '/my-applications/(\d+)/documents/(\d+)',
     '\App\Controllers\ApplicationController@viewDocument'
@@ -13,6 +18,33 @@ $router->post('/register', '\App\Controllers\RegisterController@register');
 $router->get('/login', '\App\Controllers\LoginController@showLogin');
 $router->post('/login', '\App\Controllers\LoginController@login');
 $router->post('/logout', '\App\Controllers\LoginController@logout');
+
+// ================= FORGOT PASSWORD =================
+
+// Hiển thị trang quên mật khẩu
+$router->get(
+    '/forgot-password',
+    '\App\Controllers\PasswordResetController@showForgot'
+);
+
+// Xử lý yêu cầu gửi email
+$router->post(
+    '/forgot-password',
+    '\App\Controllers\PasswordResetController@requestReset'
+);
+
+// Hiển thị trang đặt lại mật khẩu
+$router->get(
+    '/reset-password',
+    '\App\Controllers\PasswordResetController@showReset'
+);
+
+// Xử lý cập nhật mật khẩu mới
+$router->post(
+    '/reset-password',
+    '\App\Controllers\PasswordResetController@reset'
+);
+
 
 $router->get('/about', '\App\Controllers\AboutController@index');
 
@@ -214,5 +246,58 @@ $router->get(
     '/my-applications/{id:\d+}',
     '\App\Controllers\ApplicationController@show'
 );
+// ================= PROVIDER APPLICATIONS =================
 
+// Danh sách hồ sơ ứng tuyển
+$router->get(
+    '/provider/applications',
+    '\App\Controllers\ProviderController@applications'
+);
 
+// Danh sách kết quả chấm điểm
+$router->get(
+    '/provider/applications/results',
+    '\App\Controllers\ProviderController@applicationResults'
+);
+
+// Trang công bố kết quả
+$router->get(
+    '/provider/applications/publish',
+    '\App\Controllers\ProviderController@applicationPublish'
+);
+
+// Xuất kết quả chấm điểm kèm minh chứng
+$router->get(
+    '/provider/applications/results/export',
+    '\App\Controllers\ProviderController@exportApplicationResults'
+);
+
+// Công bố kết quả xét chọn
+$router->post(
+    '/provider/applications/results/publish',
+    '\App\Controllers\ProviderController@publishSelectionResults'
+);
+
+// Gửi email kết quả xét chọn
+$router->post(
+    '/provider/applications/results/send-emails',
+    '\App\Controllers\ProviderController@sendSelectionEmails'
+);
+
+// Chi tiết hồ sơ ứng tuyển
+$router->get(
+    '/provider/applications/(\d+)',
+    '\App\Controllers\ProviderController@showApplication'
+);
+
+// Provider xem tài liệu PDF của hồ sơ
+$router->get(
+    '/provider/applications/(\d+)/documents/(\d+)',
+    '\App\Controllers\ProviderController@viewApplicationDocument'
+);
+
+// Provider lưu điểm hoặc hoàn tất chấm điểm
+$router->post(
+    '/provider/applications/(\d+)/score',
+    '\App\Controllers\ProviderController@saveApplicationScore'
+);
