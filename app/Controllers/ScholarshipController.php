@@ -14,16 +14,32 @@ class ScholarshipController extends Controller
 
     public function index(): void
     {
-        $keyword = trim((string) ($_GET['keyword'] ?? ''));
 
-        // Không nhập từ khóa: giữ nguyên cách hiển thị hiện tại
+        $keyword = is_string($_GET['keyword'] ?? null)
+            ? trim($_GET['keyword'])
+            : '';
+
+        $perPage = 9;
+
+        // Kiểm tra số trang hợp lệ
+        $page = filter_var(
+            $_GET['page'] ?? 1,
+            FILTER_VALIDATE_INT,
+            ['options' => ['min_range' => 1]]
+        );
+
+        $page = $page !== false ? (int) $page : 1;
+
+        // Không nhập từ khóa: phân trang bằng MySQL
         if ($keyword === '') {
-            $scholarships = Scholarship::searchPublished();
+            $pagination = Scholarship::paginatePublished(
+                $page,
+                $perPage
+            );
 
-            $this->view('scholarships/index', [
-                'scholarships' => $scholarships,
-                'keyword' => $keyword
-            ]);
+            $pagination['keyword'] = $keyword;
+
+            $this->view('scholarships/index', $pagination);
             return;
         }
 
@@ -186,9 +202,31 @@ class ScholarshipController extends Controller
             );
         }
 
+        // Phân trang sau khi hoàn thành tìm kiếm và xếp hạng
+        $totalScholarships = count($scholarships);
+
+        $totalPages = max(
+            1,
+            (int) ceil($totalScholarships / $perPage)
+        );
+
+        $page = min($page, $totalPages);
+
+        $offset = ($page - 1) * $perPage;
+
+        $scholarships = array_slice(
+            $scholarships,
+            $offset,
+            $perPage
+        );
+
         $this->view('scholarships/index', [
             'scholarships' => $scholarships,
-            'keyword' => $keyword
+            'keyword' => $keyword,
+            'totalScholarships' => $totalScholarships,
+            'totalPages' => $totalPages,
+            'currentPage' => $page,
+            'perPage' => $perPage
         ]);
     }
 

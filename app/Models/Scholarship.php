@@ -39,6 +39,69 @@ class Scholarship
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    // Phân trang danh sách học bổng đang nhận hồ sơ
+    public static function paginatePublished(
+        int $page = 1,
+        int $perPage = 9
+    ): array {
+        $db = Database::connect();
+
+        $page = max(1, $page);
+        $perPage = max(1, min(100, $perPage));
+
+        $from = "
+        FROM scholarships s
+        INNER JOIN providers p
+            ON p.user_id = s.user_id
+        WHERE s.status = 'Published'
+          AND s.start_date <= CURDATE()
+          AND s.end_date >= CURDATE()
+    ";
+
+        // Đếm tổng số học bổng hợp lệ
+        $stmt = $db->query("SELECT COUNT(*) " . $from);
+
+        $total = (int) $stmt->fetchColumn();
+
+        // Tính tổng số trang
+        $totalPages = max(1, (int) ceil($total / $perPage));
+
+        // Xử lý số trang vượt quá giới hạn
+        $page = min($page, $totalPages);
+
+        $offset = ($page - 1) * $perPage;
+
+        // Lấy học bổng thuộc trang hiện tại
+        $sql = "
+        SELECT
+            s.scholarship_id,
+            s.scholarship_name,
+            s.description,
+            s.amount,
+            s.start_date,
+            s.end_date,
+            p.provider_name
+        " . $from . "
+        ORDER BY s.created_at DESC, s.scholarship_id DESC
+        LIMIT :limit OFFSET :offset
+    ";
+
+        $stmt = $db->prepare($sql);
+
+        $stmt->bindValue(':limit', $perPage, PDO::PARAM_INT);
+        $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
+
+        $stmt->execute();
+
+        return [
+            'scholarships' => $stmt->fetchAll(PDO::FETCH_ASSOC),
+            'totalScholarships' => $total,
+            'totalPages' => $totalPages,
+            'currentPage' => $page,
+            'perPage' => $perPage
+        ];
+    }
+
     // Tìm kiếm và lọc học bổng công khai
     // Tìm học bổng công khai theo tên
     public static function searchPublished(string $keyword = ''): array

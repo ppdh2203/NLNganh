@@ -1,3 +1,13 @@
+<?php
+
+$scholarships = $scholarships ?? [];
+$keyword = $keyword ?? '';
+$totalScholarships = (int) ($totalScholarships ?? count($scholarships));
+$totalPages = (int) ($totalPages ?? 1);
+$currentPage = (int) ($currentPage ?? 1);
+$perPage = (int) ($perPage ?? 9);
+
+?>
 <main>
     <!-- Giới thiệu trang học bổng -->
 
@@ -111,10 +121,10 @@
             </form>
 
             <!-- Danh sách học bổng -->
-            <div class="d-flex justify-content-between align-items-center mb-4">
+            <div id="scholarship-results" class="d-flex justify-content-between align-items-center mb-4">
                 <h2 class="h4 fw-bold mb-0">Danh sách học bổng</h2>
                 <span class="text-muted">
-                    <?= count($scholarships ?? []) ?> học bổng
+                    <?= (int) ($totalScholarships ?? 0) ?> học bổng
                 </span>
             </div>
 
@@ -141,10 +151,141 @@
             </div>
 
             <?php if (empty($scholarships)): ?>
+
                 <div class="text-center py-5 text-muted">
                     <i class="bi bi-inbox fs-1 d-block mb-3"></i>
-                    Hiện chưa có học bổng nào đang nhận hồ sơ.
+
+                    <?= empty($keyword)
+                        ? 'Hiện chưa có học bổng nào đang nhận hồ sơ.'
+                        : 'Không tìm thấy học bổng phù hợp.' ?>
                 </div>
+
+            <?php endif; ?>
+
+            <?php if (($totalPages ?? 1) > 1): ?>
+
+                <?php
+                // Tạo URL phân trang và giữ nguyên từ khóa
+                $pageUrl = static function (int $page) use ($keyword): string {
+                    $params = ['page' => $page];
+
+                    if ($keyword !== '') {
+                        $params['keyword'] = $keyword;
+                    }
+
+                    return htmlspecialchars(
+                        '/scholarships?' . http_build_query($params)
+                            . '#scholarship-results',
+                        ENT_QUOTES,
+                        'UTF-8'
+                    );
+                };
+
+                // Hiển thị trang đầu, trang cuối và các trang lân cận
+                $visiblePages = array_unique(array_merge(
+                    [1],
+                    range(
+                        max(1, $currentPage - 2),
+                        min($totalPages, $currentPage + 2)
+                    ),
+                    [$totalPages]
+                ));
+
+                sort($visiblePages);
+                ?>
+
+                <nav class="scholarship-pagination mt-5"
+                    aria-label="Phân trang học bổng">
+
+                    <ul class="pagination justify-content-center flex-wrap">
+
+                        <!-- Trang trước -->
+                        <li class="page-item <?= $currentPage <= 1 ? 'disabled' : '' ?>">
+
+                            <?php if ($currentPage > 1): ?>
+
+                                <a class="page-link"
+                                    href="<?= $pageUrl($currentPage - 1) ?>"
+                                    aria-label="Trang trước">
+
+                                    <i class="bi bi-chevron-left"></i>
+                                </a>
+
+                            <?php else: ?>
+
+                                <span class="page-link" aria-disabled="true">
+                                    <i class="bi bi-chevron-left"></i>
+                                </span>
+
+                            <?php endif; ?>
+
+                        </li>
+
+                        <!-- Danh sách số trang -->
+                        <?php $previousPage = 0; ?>
+
+                        <?php foreach ($visiblePages as $i): ?>
+
+                            <?php if ($i - $previousPage > 1): ?>
+
+                                <li class="page-item disabled">
+                                    <span class="page-link">...</span>
+                                </li>
+
+                            <?php endif; ?>
+
+                            <li class="page-item <?= $i === $currentPage ? 'active' : '' ?>">
+
+                                <?php if ($i === $currentPage): ?>
+
+                                    <span class="page-link" aria-current="page">
+                                        <?= $i ?>
+                                    </span>
+
+                                <?php else: ?>
+
+                                    <a class="page-link"
+                                        href="<?= $pageUrl($i) ?>">
+
+                                        <?= $i ?>
+                                    </a>
+
+                                <?php endif; ?>
+
+                            </li>
+
+                            <?php $previousPage = $i; ?>
+
+                        <?php endforeach; ?>
+
+                        <!-- Trang tiếp theo -->
+                        <li class="page-item <?= $currentPage >= $totalPages ? 'disabled' : '' ?>">
+
+                            <?php if ($currentPage < $totalPages): ?>
+
+                                <a class="page-link"
+                                    href="<?= $pageUrl($currentPage + 1) ?>"
+                                    aria-label="Trang tiếp theo">
+
+                                    <i class="bi bi-chevron-right"></i>
+                                </a>
+
+                            <?php else: ?>
+
+                                <span class="page-link" aria-disabled="true">
+                                    <i class="bi bi-chevron-right"></i>
+                                </span>
+
+                            <?php endif; ?>
+
+                        </li>
+
+                    </ul>
+
+                    
+
+                </nav>
+
             <?php endif; ?>
         </div>
     </section>

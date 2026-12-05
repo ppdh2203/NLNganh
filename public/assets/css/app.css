@@ -4287,3 +4287,76 @@ body:has(.provider-applications-page) .site-footer {
         font-size: 22px;
     }
 }
+
+/* ==========================================
+   SCHOLARSHIP - PHÂN TRANG
+   ========================================== */
+
+.scholarship-pagination .pagination {
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.scholarship-pagination .page-link {
+    min-width: 40px;
+    height: 40px;
+    padding: 8px 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    background-color: var(--white);
+    color: var(--primary);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: all 0.2s ease;
+}
+
+.scholarship-pagination .page-link:hover {
+    color: var(--primary);
+    background-color: var(--light-blue);
+    border-color: var(--primary);
+}
+
+.scholarship-pagination .page-item.active .page-link {
+    color: var(--white);
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.scholarship-pagination .page-item.disabled .page-link {
+    color: var(--text-muted);
+    background-color: var(--background);
+    border-color: var(--border);
+    opacity: 0.65;
+}
+
+.scholarship-pagination .page-link:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+#scholarship-results {
+    scroll-margin-top: 100px;
+}
+
+@media (max-width: 576px) {
+    .scholarship-pagination .pagination {
+        gap: 5px;
+    }
+
+    .scholarship-pagination .page-link {
+        min-width: 34px;
+        height: 36px;
+        padding: 6px 9px;
+        font-size: 13px;
+    }
+}
