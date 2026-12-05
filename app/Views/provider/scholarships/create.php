@@ -1,6 +1,14 @@
 <?php
 
 declare(strict_types=1);
+
+$oldScholarship = is_array($oldScholarship ?? null) ? $oldScholarship : [];
+$hasOldScholarship = (bool) ($hasOldScholarship ?? false);
+$documents = $documents ?? [];
+$criteria = $criteria ?? [];
+$formError = $formError ?? null;
+$e = static fn($value): string =>
+    htmlspecialchars((string) ($value ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 ?>
 
 <main class="student-saved-page provider-create-page">
@@ -25,6 +33,13 @@ declare(strict_types=1);
     <!-- Nội dung trang -->
     <section class="student-saved-content provider-dashboard">
         <div class="container">
+
+            <?php if (is_string($formError) && $formError !== ''): ?>
+            <div class="alert alert-danger d-flex align-items-start gap-2" role="alert">
+                <i class="bi bi-exclamation-circle flex-shrink-0"></i>
+                <span><?= $e($formError) ?></span>
+            </div>
+            <?php endif; ?>
 
             <form action="/provider/scholarships/create"
                 method="POST"
@@ -51,7 +66,8 @@ declare(strict_types=1);
                                 name="scholarship_name"
                                 class="form-control"
                                 maxlength="255"
-                                required>
+                                required
+                                value="<?= $e($oldScholarship['scholarship_name'] ?? '') ?>">
                         </div>
 
                         <div class="col-md-4">
@@ -65,7 +81,8 @@ declare(strict_types=1);
                                 class="form-control"
                                 min="1"
                                 step="1"
-                                required>
+                                required
+                                value="<?= $e($oldScholarship['amount'] ?? '') ?>">
                         </div>
 
                         <div class="col-md-6">
@@ -77,7 +94,8 @@ declare(strict_types=1);
                             <input type="date"
                                 name="start_date"
                                 class="form-control"
-                                required>
+                                required
+                                value="<?= $e($oldScholarship['start_date'] ?? '') ?>">
                         </div>
 
                         <div class="col-md-6">
@@ -89,7 +107,8 @@ declare(strict_types=1);
                             <input type="date"
                                 name="end_date"
                                 class="form-control"
-                                required>
+                                required
+                                value="<?= $e($oldScholarship['end_date'] ?? '') ?>">
                         </div>
 
                         <div class="col-12">
@@ -101,7 +120,7 @@ declare(strict_types=1);
                             <textarea name="description"
                                 class="form-control"
                                 rows="5"
-                                required></textarea>
+                                required><?= $e($oldScholarship['description'] ?? '') ?></textarea>
                         </div>
                     </div>
                 </div>
@@ -124,7 +143,8 @@ declare(strict_types=1);
                                 class="form-control"
                                 min="0"
                                 max="4"
-                                step="0.01">
+                                step="0.01"
+                                value="<?= $e($oldScholarship['required_gpa'] ?? '') ?>">
                         </div>
 
                         <div class="col-md-4">
@@ -136,7 +156,8 @@ declare(strict_types=1);
                                 name="required_year"
                                 class="form-control"
                                 maxlength="50"
-                                placeholder="Ví dụ: 2,3,4 hoặc >=2">
+                                placeholder="Ví dụ: 2,3,4 hoặc >=2"
+                                value="<?= $e($oldScholarship['required_year'] ?? '') ?>">
                         </div>
 
                         <div class="col-md-4">
@@ -148,7 +169,8 @@ declare(strict_types=1);
                                 name="required_major"
                                 class="form-control"
                                 maxlength="255"
-                                placeholder="Ví dụ: Công nghệ thông tin">
+                                placeholder="Ví dụ: Công nghệ thông tin"
+                                value="<?= $e($oldScholarship['required_major'] ?? '') ?>">
                         </div>
                     </div>
                 </div>
@@ -343,6 +365,24 @@ declare(strict_types=1);
         let documentIndex = 0;
         let criterionIndex = 0;
 
+        const existingDocuments = <?= json_encode(
+                                        $documents,
+                                        JSON_HEX_TAG | JSON_HEX_AMP |
+                                            JSON_HEX_APOS | JSON_HEX_QUOT |
+                                            JSON_INVALID_UTF8_SUBSTITUTE
+                                    ) ?>;
+
+        const existingCriteria = <?= json_encode(
+                                        $criteria,
+                                        JSON_HEX_TAG | JSON_HEX_AMP |
+                                            JSON_HEX_APOS | JSON_HEX_QUOT |
+                                            JSON_INVALID_UTF8_SUBSTITUTE
+                                    ) ?>;
+
+        const hasOldScholarship = <?= $hasOldScholarship ? 'true' : 'false' ?>;
+        const documentIdMap = new Map();
+        let initializing = true;
+
         // ==========================================
         // 1. CÁC HÀM HỖ TRỢ
         // ==========================================
@@ -397,8 +437,7 @@ declare(strict_types=1);
         // 3. THÊM GIẤY TỜ
         // ==========================================
 
-        function addDocument() {
-
+        function addDocument(doc = {}) {
             if (documentList.children.length >= 30) {
                 alert('Chỉ được thêm tối đa 30 giấy tờ.');
                 return;
@@ -436,7 +475,7 @@ declare(strict_types=1);
 
                         <input type="text"
                             name="document_description[${index}]"
-                            class="form-control"
+                            class="form-control document-description"
                             placeholder="Ví dụ: Bảng điểm gần nhất">
                     </div>
 
@@ -533,9 +572,31 @@ declare(strict_types=1);
 
                 });
 
+            // Khôi phục thông tin giấy tờ đã lưu
+            row.querySelector('.document-name').value =
+                doc.document_name ?? '';
+
+            row.querySelector('.document-description').value =
+                doc.description ?? '';
+
+            row.querySelector('.document-required').checked =
+                doc.is_required === undefined ?
+                true :
+                Number(doc.is_required) === 1;
+
+            // Ánh xạ ID giấy tờ trong CSDL sang index trên form
+            if (doc.required_documents_id != null) {
+                documentIdMap.set(
+                    String(doc.required_documents_id),
+                    String(index)
+                );
+            }
+
             documentList.appendChild(row);
 
-            refreshDocumentOptions();
+            if (!initializing) {
+                refreshDocumentOptions();
+            }
         }
 
         // ==========================================
@@ -613,9 +674,9 @@ declare(strict_types=1);
             updateTotals();
         }
 
-        function addCriterion() {
-            if (getCriterionRows().length >= 30) return showError('Chỉ được thiết lập tối đa 30 tiêu chí.');
-            if (!getDocuments().some(d => !d.required)) return showError('Vui lòng thêm giấy tờ không bắt buộc trước.');
+        function addCriterion(criterion = {}, restoring = false) {
+            if (!restoring && getCriterionRows().length >= 30) return showError('Chỉ được thiết lập tối đa 30 tiêu chí.');
+            if (!restoring && !getDocuments().some(d => !d.required)) return showError('Vui lòng thêm giấy tờ không bắt buộc trước.');
             const index = criterionIndex++;
             const row = document.createElement('div');
             row.className = 'criterion-row border rounded-3 p-3 mb-3';
@@ -638,8 +699,29 @@ declare(strict_types=1);
                 updateTotals();
                 clearError();
             });
+            row.querySelector('.criterion-name').value =
+                criterion.criteria_name ?? '';
+
+            row.querySelector('.criterion-weight').value =
+                criterion.weight ?? '';
+
             bonusCriteriaList.appendChild(row);
+
             refreshDocumentOptions();
+
+            // Khôi phục giấy tờ minh chứng đã lưu
+            if (criterion.required_document_id != null) {
+                const mappedIndex = documentIdMap.get(
+                    String(criterion.required_document_id)
+                );
+
+                if (mappedIndex !== undefined) {
+                    row.querySelector('.criterion-document').value =
+                        mappedIndex;
+                }
+            }
+
+            updateTotals();
             clearError();
         }
         gpaInput.addEventListener('input', () => {
@@ -714,6 +796,134 @@ declare(strict_types=1);
         // ==========================================
         // 9. KIỂM TRA TRƯỚC KHI GỬI XÉT DUYỆT
         // ==========================================
+
+        // Hiển thị lỗi ngay dưới ô nhập bằng Bootstrap.
+        let attemptedSubmit = false;
+        let feedbackIndex = 0;
+        const fieldFeedback = new WeakMap();
+        const fieldNames = {
+            scholarship_name: 'tên học bổng', amount: 'giá trị học bổng',
+            start_date: 'ngày bắt đầu', end_date: 'hạn nộp hồ sơ',
+            description: 'mô tả học bổng', required_gpa: 'GPA',
+            required_year: 'năm học', required_major: 'ngành học'
+        };
+
+        function getFieldError(field) {
+            if (!field.willValidate) return '';
+            const value = field.value.trim();
+            const name = field.name;
+            const validity = field.validity;
+
+            if (validity.badInput) return 'Vui lòng nhập giá trị hợp lệ.';
+            if (field.required && value === '') {
+                if (field.classList.contains('document-name')) return 'Tên giấy tờ không được để trống.';
+                if (field.classList.contains('criterion-name')) return 'Tên tiêu chí không được để trống.';
+                if (field.classList.contains('criterion-weight')) return 'Vui lòng nhập trọng số hoặc điểm cộng.';
+                if (field.classList.contains('criterion-document')) return 'Vui lòng chọn giấy tờ minh chứng.';
+                return 'Vui lòng nhập ' + (fieldNames[name] || 'thông tin bắt buộc') + '.';
+            }
+            if (value === '') return '';
+
+            if (name === 'amount') {
+                if (Number(value) <= 0) return 'Số tiền học bổng phải lớn hơn 0.';
+                if (!/^\d{1,15}$/.test(value)) return 'Số tiền học bổng phải là số nguyên dương, tối đa 15 chữ số.';
+            }
+            if (name === 'required_gpa') {
+                if (Number(value) < 0 || Number(value) > 4) return 'GPA phải nằm trong khoảng từ 0 đến 4.';
+                if (!/^\d+(?:\.\d{1,2})?$/.test(value)) return 'GPA chỉ được có tối đa 2 chữ số thập phân.';
+            }
+            if (name === 'end_date') {
+                const start = form.elements.namedItem('start_date').value;
+                if (start && value < start) return 'Hạn nộp không được trước ngày bắt đầu.';
+            }
+            if (name === 'required_year') {
+                const year = value.replace(/\s+/g, '');
+                const unit = '(?:[1-9]|1[0-9]|20)';
+                const simple = new RegExp('^(?:>=|<=)?' + unit + '$');
+                const range = new RegExp('^(' + unit + ')-(' + unit + ')$');
+                const list = new RegExp('^' + unit + '(?:,' + unit + ')+$');
+                const match = year.match(range);
+                if (!simple.test(year) && !list.test(year) && !(match && Number(match[1]) <= Number(match[2]))) {
+                    return 'Năm học không hợp lệ. Ví dụ: 2, 2,3,4, >=2, <=3 hoặc 2-4.';
+                }
+            }
+            if (field.classList.contains('criterion-weight')) {
+                if (Number(value) <= 0 || Number(value) > 100 || !/^\d{1,3}(?:\.\d{1,2})?$/.test(value)) {
+                    return 'Trọng số hoặc điểm cộng phải lớn hơn 0, không vượt quá 100 và có tối đa 2 chữ số thập phân.';
+                }
+            }
+            if (field.maxLength >= 0 && value.length > field.maxLength) {
+                return 'Thông tin vượt quá ' + field.maxLength + ' ký tự.';
+            }
+            if (!validity.valid) return 'Vui lòng nhập giá trị hợp lệ.';
+            return '';
+        }
+
+        function renderFieldError(field, message) {
+            let feedback = fieldFeedback.get(field);
+            if (!message) {
+                field.classList.remove('is-invalid');
+                field.removeAttribute('aria-invalid');
+                if (feedback) {
+                    const ids = (field.getAttribute('aria-describedby') || '').split(/\s+/).filter(id => id && id !== feedback.id);
+                    if (ids.length) field.setAttribute('aria-describedby', ids.join(' '));
+                    else field.removeAttribute('aria-describedby');
+                    feedback.remove();
+                    fieldFeedback.delete(field);
+                }
+                return;
+            }
+            if (!feedback) {
+                feedback = document.createElement('div');
+                feedback.id = 'scholarship-feedback-' + (++feedbackIndex);
+                feedback.className = 'invalid-feedback d-block';
+                field.insertAdjacentElement('afterend', feedback);
+                fieldFeedback.set(field, feedback);
+                field.setAttribute('aria-describedby', [field.getAttribute('aria-describedby'), feedback.id].filter(Boolean).join(' '));
+            }
+            feedback.textContent = message;
+            field.classList.add('is-invalid');
+            field.setAttribute('aria-invalid', 'true');
+        }
+
+        function validateFields() {
+            let firstInvalid = null;
+            for (const field of form.elements) {
+                if (!field.matches('input, textarea, select') || field.type === 'hidden') continue;
+                const message = getFieldError(field);
+                renderFieldError(field, message);
+                if (message && !firstInvalid) firstInvalid = field;
+            }
+            if (firstInvalid) {
+                firstInvalid.focus({preventScroll: true});
+                firstInvalid.scrollIntoView({behavior: 'smooth', block: 'center'});
+                return false;
+            }
+            return true;
+        }
+
+        function updateFieldFeedback(event) {
+            const field = event.target;
+            if (!field.matches('input, textarea, select') || field.type === 'hidden') return;
+            if (attemptedSubmit || field.classList.contains('is-invalid') ||
+                ['amount', 'required_gpa', 'required_year', 'end_date'].includes(field.name)) {
+                if (field.value !== '' || attemptedSubmit || event.type === 'focusout' || field.validity.badInput) {
+                    renderFieldError(field, getFieldError(field));
+                } else {
+                    renderFieldError(field, '');
+                }
+            }
+            if (field.name === 'start_date') {
+                const end = form.elements.namedItem('end_date');
+                if (end.value || attemptedSubmit) renderFieldError(end, getFieldError(end));
+            }
+            // Bỏ tính điểm thì không giữ thông báo lỗi ở ô trọng số đã vô hiệu hóa.
+            if (field.classList.contains('criterion-enabled')) {
+                const weight = field.closest('.criterion-row').querySelector('.criterion-weight');
+                if (weight.disabled) renderFieldError(weight, '');
+                else if (attemptedSubmit) renderFieldError(weight, getFieldError(weight));
+            }
+        }
 
         function validateCriteria() {
 
@@ -860,7 +1070,9 @@ declare(strict_types=1);
 
         addDocumentButton.addEventListener(
             'click',
-            addDocument
+            function() {
+                addDocument();
+            }
         );
 
         addCriterionButton.addEventListener(
@@ -874,6 +1086,27 @@ declare(strict_types=1);
 
         form.addEventListener('submit', function(event) {
 
+            // Đồng bộ trạng thái tiêu chí chính trước khi gửi form
+            mainCriteriaList.querySelectorAll('.criterion-row')
+                .forEach(row => {
+
+                    const enabled = row.querySelector(
+                        '.criterion-enabled'
+                    ).checked;
+
+                    row.querySelectorAll('[name]').forEach(input => {
+                        input.disabled = !enabled;
+                    });
+                });
+
+            attemptedSubmit = true;
+            clearError();
+            if (!validateFields()) {
+                event.preventDefault();
+                return;
+            }
+
+            // Kiểm tra dữ liệu trước khi lưu
             if (!validateCriteria()) {
 
                 event.preventDefault();
@@ -889,6 +1122,87 @@ declare(strict_types=1);
         // 11. KHỞI TẠO GIAO DIỆN
         // ==========================================
 
+        // Bước 1: Khôi phục giấy tờ đã lưu
+        existingDocuments.forEach(doc => {
+            addDocument(doc);
+        });
+
+        // Bước 2: Xác định các tiêu chí chính đã lưu
+        const savedMainCriteria = new Map();
+
+        existingCriteria.forEach(criterion => {
+
+            if (Number(criterion.is_bonus) === 1) {
+                return;
+            }
+
+            if (criterion.criteria_code === 'GPA') {
+                savedMainCriteria.set('gpa', criterion);
+                return;
+            }
+
+            if (criterion.required_document_id != null) {
+                const mappedIndex = documentIdMap.get(
+                    String(criterion.required_document_id)
+                );
+
+                if (mappedIndex !== undefined) {
+                    savedMainCriteria.set(
+                        'doc-' + mappedIndex,
+                        criterion
+                    );
+                }
+            }
+        });
+
+        // Bước 3: Khôi phục trạng thái tính điểm GPA
+        if (gpaInput.value !== '') {
+
+            const savedGpa = savedMainCriteria.get('gpa');
+
+            mainState.set('gpa', {
+                enabled: (!hasOldScholarship && existingCriteria.length === 0) || !!savedGpa,
+                weight: savedGpa?.weight ?? ''
+            });
+        }
+
+        // Bước 4: Khôi phục trạng thái tính điểm giấy tờ
+        getDocuments()
+            .filter(doc => doc.required)
+            .forEach(doc => {
+
+                const key = 'doc-' + doc.index;
+                const savedCriterion = savedMainCriteria.get(key);
+
+                mainState.set(key, {
+                    enabled: (!hasOldScholarship && existingCriteria.length === 0) || !!savedCriterion,
+                    weight: savedCriterion?.weight ?? ''
+                });
+            });
+
+        // Bước 5: Hiển thị tiêu chí chính
+        initializing = false;
         refreshDocumentOptions();
+
+        // Bước 6: Khôi phục tiêu chí điểm cộng
+        existingCriteria
+            .filter(criterion => Number(criterion.is_bonus) === 1)
+            .forEach(criterion => {
+                addCriterion(criterion, true);
+            });
+
+        // Bước 7: Cập nhật tổng trọng số
+        updateTotals();
+
+        if (!hasOldScholarship && existingCriteria.length === 0 && <?= isset($scholarship) ? 'true' : 'false' ?>) {
+            showError(
+                'Học bổng này chưa có tiêu chí chấm điểm. ' +
+                'Vui lòng thiết lập tiêu chí trước khi lưu.'
+            );
+        }
+        form.addEventListener('input', updateFieldFeedback);
+        form.addEventListener('change', updateFieldFeedback);
+        form.addEventListener('focusout', updateFieldFeedback);
+        form.noValidate = true;
     });
 </script>

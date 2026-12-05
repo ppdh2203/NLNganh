@@ -8,13 +8,31 @@ declare(strict_types=1);
 /** @var array $criteria */
 
 $e = static fn($value): string =>
-htmlspecialchars((string) ($value ?? ''), ENT_QUOTES, 'UTF-8');
+htmlspecialchars((string) ($value ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 
 $id = (int) $scholarship['scholarship_id'];
+
+$oldScholarship = is_array($oldScholarship ?? null) ? $oldScholarship : [];
+$hasOldScholarship = (bool) ($hasOldScholarship ?? false);
+$documents = $documents ?? [];
 $criteria = $criteria ?? [];
+$formError = $formError ?? null;
+
 
 $isRejected = $scholarship['status'] === 'Rejected';
 ?>
+
+<?php if (!empty($formBlocked)): ?>
+<section class="provider-dashboard">
+    <div class="provider-card">
+        <h2 class="h4 fw-bold mb-3">Chỉnh sửa học bổng</h2>
+        <div class="alert alert-danger" role="alert">
+            <i class="bi bi-exclamation-circle me-2"></i><?= $e($formError) ?>
+        </div>
+        <a class="btn btn-provider" href="/provider/scholarships/<?= $id ?>">Quay lại chi tiết học bổng</a>
+    </div>
+</section>
+<?php return; endif; ?>
 
 <section class="provider-dashboard">
     <div class="mb-4">
@@ -29,6 +47,13 @@ $isRejected = $scholarship['status'] === 'Rejected';
                 : 'Cập nhật thông tin học bổng trước khi Admin xét duyệt.' ?>
         </p>
     </div>
+
+    <?php if (is_string($formError) && $formError !== ''): ?>
+            <div class="alert alert-danger d-flex align-items-start gap-2" role="alert">
+                <i class="bi bi-exclamation-circle flex-shrink-0"></i>
+                <span><?= $e($formError) ?></span>
+            </div>
+            <?php endif; ?>
 
     <form action="/provider/scholarships/<?= $id ?>/edit"
         method="POST"
@@ -48,7 +73,7 @@ $isRejected = $scholarship['status'] === 'Rejected';
                         name="scholarship_name"
                         class="form-control"
                         maxlength="255"
-                        value="<?= $e($scholarship['scholarship_name'] ?? '') ?>"
+                        value="<?= $e($oldScholarship['scholarship_name'] ?? ($scholarship['scholarship_name'] ?? '')) ?>"
                         required>
                 </div>
 
@@ -59,7 +84,7 @@ $isRejected = $scholarship['status'] === 'Rejected';
                         class="form-control"
                         min="1"
                         step="1"
-                        value="<?= $e(number_format((float) $scholarship['amount'], 0, '.', '')) ?>"
+                        value="<?= $e($oldScholarship['amount'] ?? (number_format((float) $scholarship['amount'], 0, '.', ''))) ?>"
                         required>
                 </div>
 
@@ -68,7 +93,7 @@ $isRejected = $scholarship['status'] === 'Rejected';
                     <input type="date"
                         name="start_date"
                         class="form-control"
-                        value="<?= $e(substr((string) ($scholarship['start_date'] ?? ''), 0, 10)) ?>"
+                        value="<?= $e($oldScholarship['start_date'] ?? (substr((string) ($scholarship['start_date'] ?? ''), 0, 10))) ?>"
                         required>
                 </div>
 
@@ -77,7 +102,7 @@ $isRejected = $scholarship['status'] === 'Rejected';
                     <input type="date"
                         name="end_date"
                         class="form-control"
-                        value="<?= $e(substr((string) ($scholarship['end_date'] ?? ''), 0, 10)) ?>"
+                        value="<?= $e($oldScholarship['end_date'] ?? (substr((string) ($scholarship['end_date'] ?? ''), 0, 10))) ?>"
                         required>
                 </div>
 
@@ -86,7 +111,7 @@ $isRejected = $scholarship['status'] === 'Rejected';
                     <textarea name="description"
                         class="form-control"
                         rows="5"
-                        required><?= $e($scholarship['description']) ?></textarea>
+                        required><?= $e($oldScholarship['description'] ?? $scholarship['description']) ?></textarea>
                 </div>
             </div>
         </div>
@@ -103,7 +128,7 @@ $isRejected = $scholarship['status'] === 'Rejected';
                         name="required_gpa"
                         class="form-control"
                         min="0" max="4" step="0.01"
-                        value="<?= $e($requirements['required_gpa'] ?? '') ?>">
+                        value="<?= $e($oldScholarship['required_gpa'] ?? ($requirements['required_gpa'] ?? '')) ?>">
                 </div>
 
                 <div class="col-md-4">
@@ -113,7 +138,7 @@ $isRejected = $scholarship['status'] === 'Rejected';
                         class="form-control"
                         maxlength="50"
                         placeholder="Ví dụ: 2,3,4 hoặc >=2"
-                        value="<?= $e($requirements['required_year'] ?? '') ?>">
+                        value="<?= $e($oldScholarship['required_year'] ?? ($requirements['required_year'] ?? '')) ?>">
                 </div>
 
                 <div class="col-md-4">
@@ -121,7 +146,7 @@ $isRejected = $scholarship['status'] === 'Rejected';
                     <input type="text"
                         name="required_major"
                         class="form-control"
-                        value="<?= $e($requirements['required_major'] ?? '') ?>">
+                        value="<?= $e($oldScholarship['required_major'] ?? ($requirements['required_major'] ?? '')) ?>">
                 </div>
             </div>
         </div>
@@ -147,6 +172,7 @@ $isRejected = $scholarship['status'] === 'Rejected';
 
 
         <!-- 4. Thiết lập tiêu chí chấm điểm -->
+        <div class="provider-card mb-4">
         <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
 
             <h3 class="h6 fw-bold mb-0">
@@ -330,6 +356,7 @@ $isRejected = $scholarship['status'] === 'Rejected';
                                             JSON_INVALID_UTF8_SUBSTITUTE
                                     ) ?>;
 
+        const hasOldScholarship = <?= $hasOldScholarship ? 'true' : 'false' ?>;
         const documentIdMap = new Map();
         let initializing = true;
 
@@ -624,9 +651,9 @@ $isRejected = $scholarship['status'] === 'Rejected';
             updateTotals();
         }
 
-        function addCriterion(criterion = {}) {
-            if (getCriterionRows().length >= 30) return showError('Chỉ được thiết lập tối đa 30 tiêu chí.');
-            if (!getDocuments().some(d => !d.required)) return showError('Vui lòng thêm giấy tờ không bắt buộc trước.');
+        function addCriterion(criterion = {}, restoring = false) {
+            if (!restoring && getCriterionRows().length >= 30) return showError('Chỉ được thiết lập tối đa 30 tiêu chí.');
+            if (!restoring && !getDocuments().some(d => !d.required)) return showError('Vui lòng thêm giấy tờ không bắt buộc trước.');
             const index = criterionIndex++;
             const row = document.createElement('div');
             row.className = 'criterion-row border rounded-3 p-3 mb-3';
@@ -746,6 +773,134 @@ $isRejected = $scholarship['status'] === 'Rejected';
         // ==========================================
         // 9. KIỂM TRA TRƯỚC KHI GỬI XÉT DUYỆT
         // ==========================================
+
+        // Hiển thị lỗi ngay dưới ô nhập bằng Bootstrap.
+        let attemptedSubmit = false;
+        let feedbackIndex = 0;
+        const fieldFeedback = new WeakMap();
+        const fieldNames = {
+            scholarship_name: 'tên học bổng', amount: 'giá trị học bổng',
+            start_date: 'ngày bắt đầu', end_date: 'hạn nộp hồ sơ',
+            description: 'mô tả học bổng', required_gpa: 'GPA',
+            required_year: 'năm học', required_major: 'ngành học'
+        };
+
+        function getFieldError(field) {
+            if (!field.willValidate) return '';
+            const value = field.value.trim();
+            const name = field.name;
+            const validity = field.validity;
+
+            if (validity.badInput) return 'Vui lòng nhập giá trị hợp lệ.';
+            if (field.required && value === '') {
+                if (field.classList.contains('document-name')) return 'Tên giấy tờ không được để trống.';
+                if (field.classList.contains('criterion-name')) return 'Tên tiêu chí không được để trống.';
+                if (field.classList.contains('criterion-weight')) return 'Vui lòng nhập trọng số hoặc điểm cộng.';
+                if (field.classList.contains('criterion-document')) return 'Vui lòng chọn giấy tờ minh chứng.';
+                return 'Vui lòng nhập ' + (fieldNames[name] || 'thông tin bắt buộc') + '.';
+            }
+            if (value === '') return '';
+
+            if (name === 'amount') {
+                if (Number(value) <= 0) return 'Số tiền học bổng phải lớn hơn 0.';
+                if (!/^\d{1,15}$/.test(value)) return 'Số tiền học bổng phải là số nguyên dương, tối đa 15 chữ số.';
+            }
+            if (name === 'required_gpa') {
+                if (Number(value) < 0 || Number(value) > 4) return 'GPA phải nằm trong khoảng từ 0 đến 4.';
+                if (!/^\d+(?:\.\d{1,2})?$/.test(value)) return 'GPA chỉ được có tối đa 2 chữ số thập phân.';
+            }
+            if (name === 'end_date') {
+                const start = form.elements.namedItem('start_date').value;
+                if (start && value < start) return 'Hạn nộp không được trước ngày bắt đầu.';
+            }
+            if (name === 'required_year') {
+                const year = value.replace(/\s+/g, '');
+                const unit = '(?:[1-9]|1[0-9]|20)';
+                const simple = new RegExp('^(?:>=|<=)?' + unit + '$');
+                const range = new RegExp('^(' + unit + ')-(' + unit + ')$');
+                const list = new RegExp('^' + unit + '(?:,' + unit + ')+$');
+                const match = year.match(range);
+                if (!simple.test(year) && !list.test(year) && !(match && Number(match[1]) <= Number(match[2]))) {
+                    return 'Năm học không hợp lệ. Ví dụ: 2, 2,3,4, >=2, <=3 hoặc 2-4.';
+                }
+            }
+            if (field.classList.contains('criterion-weight')) {
+                if (Number(value) <= 0 || Number(value) > 100 || !/^\d{1,3}(?:\.\d{1,2})?$/.test(value)) {
+                    return 'Trọng số hoặc điểm cộng phải lớn hơn 0, không vượt quá 100 và có tối đa 2 chữ số thập phân.';
+                }
+            }
+            if (field.maxLength >= 0 && value.length > field.maxLength) {
+                return 'Thông tin vượt quá ' + field.maxLength + ' ký tự.';
+            }
+            if (!validity.valid) return 'Vui lòng nhập giá trị hợp lệ.';
+            return '';
+        }
+
+        function renderFieldError(field, message) {
+            let feedback = fieldFeedback.get(field);
+            if (!message) {
+                field.classList.remove('is-invalid');
+                field.removeAttribute('aria-invalid');
+                if (feedback) {
+                    const ids = (field.getAttribute('aria-describedby') || '').split(/\s+/).filter(id => id && id !== feedback.id);
+                    if (ids.length) field.setAttribute('aria-describedby', ids.join(' '));
+                    else field.removeAttribute('aria-describedby');
+                    feedback.remove();
+                    fieldFeedback.delete(field);
+                }
+                return;
+            }
+            if (!feedback) {
+                feedback = document.createElement('div');
+                feedback.id = 'scholarship-feedback-' + (++feedbackIndex);
+                feedback.className = 'invalid-feedback d-block';
+                field.insertAdjacentElement('afterend', feedback);
+                fieldFeedback.set(field, feedback);
+                field.setAttribute('aria-describedby', [field.getAttribute('aria-describedby'), feedback.id].filter(Boolean).join(' '));
+            }
+            feedback.textContent = message;
+            field.classList.add('is-invalid');
+            field.setAttribute('aria-invalid', 'true');
+        }
+
+        function validateFields() {
+            let firstInvalid = null;
+            for (const field of form.elements) {
+                if (!field.matches('input, textarea, select') || field.type === 'hidden') continue;
+                const message = getFieldError(field);
+                renderFieldError(field, message);
+                if (message && !firstInvalid) firstInvalid = field;
+            }
+            if (firstInvalid) {
+                firstInvalid.focus({preventScroll: true});
+                firstInvalid.scrollIntoView({behavior: 'smooth', block: 'center'});
+                return false;
+            }
+            return true;
+        }
+
+        function updateFieldFeedback(event) {
+            const field = event.target;
+            if (!field.matches('input, textarea, select') || field.type === 'hidden') return;
+            if (attemptedSubmit || field.classList.contains('is-invalid') ||
+                ['amount', 'required_gpa', 'required_year', 'end_date'].includes(field.name)) {
+                if (field.value !== '' || attemptedSubmit || event.type === 'focusout' || field.validity.badInput) {
+                    renderFieldError(field, getFieldError(field));
+                } else {
+                    renderFieldError(field, '');
+                }
+            }
+            if (field.name === 'start_date') {
+                const end = form.elements.namedItem('end_date');
+                if (end.value || attemptedSubmit) renderFieldError(end, getFieldError(end));
+            }
+            // Bỏ tính điểm thì không giữ thông báo lỗi ở ô trọng số đã vô hiệu hóa.
+            if (field.classList.contains('criterion-enabled')) {
+                const weight = field.closest('.criterion-row').querySelector('.criterion-weight');
+                if (weight.disabled) renderFieldError(weight, '');
+                else if (attemptedSubmit) renderFieldError(weight, getFieldError(weight));
+            }
+        }
 
         function validateCriteria() {
 
@@ -921,6 +1076,13 @@ $isRejected = $scholarship['status'] === 'Rejected';
                     });
                 });
 
+            attemptedSubmit = true;
+            clearError();
+            if (!validateFields()) {
+                event.preventDefault();
+                return;
+            }
+
             // Kiểm tra dữ liệu trước khi lưu
             if (!validateCriteria()) {
 
@@ -976,7 +1138,7 @@ $isRejected = $scholarship['status'] === 'Rejected';
             const savedGpa = savedMainCriteria.get('gpa');
 
             mainState.set('gpa', {
-                enabled: existingCriteria.length === 0 || !!savedGpa,
+                enabled: (!hasOldScholarship && existingCriteria.length === 0) || !!savedGpa,
                 weight: savedGpa?.weight ?? ''
             });
         }
@@ -990,7 +1152,7 @@ $isRejected = $scholarship['status'] === 'Rejected';
                 const savedCriterion = savedMainCriteria.get(key);
 
                 mainState.set(key, {
-                    enabled: existingCriteria.length === 0 || !!savedCriterion,
+                    enabled: (!hasOldScholarship && existingCriteria.length === 0) || !!savedCriterion,
                     weight: savedCriterion?.weight ?? ''
                 });
             });
@@ -1003,17 +1165,21 @@ $isRejected = $scholarship['status'] === 'Rejected';
         existingCriteria
             .filter(criterion => Number(criterion.is_bonus) === 1)
             .forEach(criterion => {
-                addCriterion(criterion);
+                addCriterion(criterion, true);
             });
 
         // Bước 7: Cập nhật tổng trọng số
         updateTotals();
 
-        if (existingCriteria.length === 0) {
+        if (!hasOldScholarship && existingCriteria.length === 0 && <?= isset($scholarship) ? 'true' : 'false' ?>) {
             showError(
                 'Học bổng này chưa có tiêu chí chấm điểm. ' +
                 'Vui lòng thiết lập tiêu chí trước khi lưu.'
             );
         }
+        form.addEventListener('input', updateFieldFeedback);
+        form.addEventListener('change', updateFieldFeedback);
+        form.addEventListener('focusout', updateFieldFeedback);
+        form.noValidate = true;
     });
 </script>

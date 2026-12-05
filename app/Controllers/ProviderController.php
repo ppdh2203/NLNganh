@@ -44,6 +44,98 @@ class ProviderController extends Controller
         ]);
     }
 
+    // Phạm vi thông báo lỗi chỉ dành cho form đăng/chỉnh sửa học bổng.
+    private ?int $scholarshipFormId = null;
+
+    private function scholarshipFormError(string $message, bool $keepInput = true): void
+    {
+        $flash = [
+            'user_id' => (int) ($_SESSION['user_id'] ?? 0),
+            'id' => $this->scholarshipFormId,
+            'data' => ['formError' => $message]
+        ];
+
+        if ($keepInput) {
+            $flash['data'] += $this->scholarshipOldInput();
+        }
+
+        $_SESSION['scholarship_form_flash'] = $flash;
+        $path = $this->scholarshipFormId === null
+            ? '/provider/scholarships/create'
+            : '/provider/scholarships/' . $this->scholarshipFormId . '/edit';
+
+        header('Location: ' . $path, true, 303);
+        exit;
+    }
+
+    private function takeScholarshipFormFlash(?int $id): array
+    {
+        $flash = $_SESSION['scholarship_form_flash'] ?? null;
+        unset($_SESSION['scholarship_form_flash']);
+
+        if (!is_array($flash) ||
+            ($flash['user_id'] ?? null) !== (int) ($_SESSION['user_id'] ?? 0) ||
+            ($flash['id'] ?? null) !== $id) {
+            return [];
+        }
+
+        return $flash['data'] ?? [];
+    }
+
+    // Chỉ lưu các trường form được phép, không lưu CSRF token.
+    // Dùng cấu trúc giống dữ liệu của trang edit để phục hồi các dòng động.
+    private function scholarshipOldInput(): array
+    {
+        $text = static fn($value, int $limit = 1024): string =>
+            is_string($value) ? substr($value, 0, $limit) : '';
+        $old = [];
+        foreach (['scholarship_name', 'description', 'amount', 'start_date',
+                  'end_date', 'required_gpa', 'required_year', 'required_major'] as $field) {
+            $old[$field] = $text($_POST[$field] ?? '', $field === 'description' ? 65535 : 1024);
+        }
+
+        $names = is_array($_POST['document_name'] ?? null) ? $_POST['document_name'] : [];
+        $descriptions = is_array($_POST['document_description'] ?? null) ? $_POST['document_description'] : [];
+        $required = is_array($_POST['document_required'] ?? null) ? $_POST['document_required'] : [];
+        $documents = [];
+        $documentMap = [];
+        foreach (array_slice($names, 0, 30, true) as $index => $name) {
+            $doc = [
+                'required_documents_id' => count($documents) + 1,
+                'document_name' => $text($name),
+                'description' => $text($descriptions[$index] ?? '', 65535),
+                'is_required' => ($required[$index] ?? '') === '1' ? 1 : 0
+            ];
+            $documents[] = $doc;
+            $documentMap[(string) $index] = $doc;
+        }
+
+        $rows = is_array($_POST['criteria'] ?? null) ? $_POST['criteria'] : [];
+        $criteria = [];
+        foreach (array_slice($rows, 0, 30, true) as $row) {
+            if (!is_array($row)) {
+                continue;
+            }
+            $code = ($row['code'] ?? '') === 'GPA' ? 'GPA' : '';
+            $index = $text($row['document_index'] ?? '');
+            $doc = $index === '' ? null : ($documentMap[$index] ?? null);
+            $criteria[] = [
+                'criteria_name' => $text($row['name'] ?? ''),
+                'criteria_code' => $code,
+                'weight' => $text($row['weight'] ?? ''),
+                'is_bonus' => $code === 'GPA' || ($doc['is_required'] ?? 0) === 1 ? 0 : 1,
+                'required_document_id' => $code === 'GPA' ? null : ($doc['required_documents_id'] ?? null)
+            ];
+        }
+
+        return [
+            'oldScholarship' => $old,
+            'documents' => $documents,
+            'criteria' => $criteria,
+            'hasOldScholarship' => true
+        ];
+    }
+
     // Hiển thị form đăng học bổng
     public function createScholarship(): void
     {
@@ -53,7 +145,9 @@ class ProviderController extends Controller
             $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
         }
 
-        $this->providerView('provider/scholarships/create');
+        $this->providerView('provider/scholarships/create',
+            $this->takeScholarshipFormFlash(null)
+        );
     }
 
     // Kiểm tra tiêu chí chấm điểm khi tạo hoặc chỉnh sửa học bổng
@@ -64,8 +158,7 @@ class ProviderController extends Controller
         $rows = $_POST['criteria'] ?? [];
 
         if (!is_array($rows) || count($rows) === 0 || count($rows) > 30) {
-            http_response_code(422);
-            exit('Phải thiết lập từ 1 đến 30 tiêu chí chấm điểm.');
+            $this->scholarshipFormError('Phải thiết lập từ 1 đến 30 tiêu chí chấm điểm.');
         }
 
         $criteria = [];
@@ -77,8 +170,7 @@ class ProviderController extends Controller
         foreach ($rows as $row) {
 
             if (!is_array($row)) {
-                http_response_code(422);
-                exit('Tiêu chí chấm điểm không hợp lệ.');
+                $this->scholarshipFormError('Tiêu chí chấm điểm không hợp lệ.');
             }
 
             $name = $row['name'] ?? '';
@@ -93,16 +185,14 @@ class ProviderController extends Controller
                 trim($name) === '' ||
                 mb_strlen(trim($name)) > 255
             ) {
-                http_response_code(422);
-                exit('Tên tiêu chí không hợp lệ.');
+                $this->scholarshipFormError('Tên tiêu chí không hợp lệ.');
             }
 
             $name = trim($name);
 
             // Chỉ chấp nhận mã GPA hoặc mã rỗng
             if (!in_array($code, ['', 'GPA'], true)) {
-                http_response_code(422);
-                exit('Mã tiêu chí không hợp lệ.');
+                $this->scholarshipFormError('Mã tiêu chí không hợp lệ.');
             }
 
             // Cố định thang điểm 10
@@ -110,8 +200,7 @@ class ProviderController extends Controller
                 !is_string($maxScore) ||
                 !preg_match('/^10(?:\.0{1,2})?$/D', $maxScore)
             ) {
-                http_response_code(422);
-                exit('Tất cả tiêu chí phải sử dụng thang điểm 10.');
+                $this->scholarshipFormError('Tất cả tiêu chí phải sử dụng thang điểm 10.');
             }
 
             // Kiểm tra trọng số hoặc điểm cộng
@@ -121,8 +210,7 @@ class ProviderController extends Controller
                 (float) $weight <= 0 ||
                 (float) $weight > 100
             ) {
-                http_response_code(422);
-                exit('Trọng số hoặc điểm cộng không hợp lệ.');
+                $this->scholarshipFormError('Trọng số hoặc điểm cộng không hợp lệ.');
             }
 
             $weight = (float) $weight;
@@ -136,18 +224,15 @@ class ProviderController extends Controller
             if ($code === 'GPA') {
 
                 if ($requiredGpa === null || $requiredGpa === '') {
-                    http_response_code(422);
-                    exit('Chưa thiết lập điều kiện GPA cho học bổng.');
+                    $this->scholarshipFormError('Chưa thiết lập điều kiện GPA cho học bổng.');
                 }
 
                 if ($hasGpa) {
-                    http_response_code(422);
-                    exit('Chỉ được thiết lập một tiêu chí GPA.');
+                    $this->scholarshipFormError('Chỉ được thiết lập một tiêu chí GPA.');
                 }
 
                 if ($documentIndex !== '') {
-                    http_response_code(422);
-                    exit('Tiêu chí GPA sử dụng GPA trong hồ sơ ứng tuyển.');
+                    $this->scholarshipFormError('Tiêu chí GPA sử dụng GPA trong hồ sơ ứng tuyển.');
                 }
 
                 $hasGpa = true;
@@ -166,8 +251,7 @@ class ProviderController extends Controller
                     (string) (int) $documentIndex !== $documentIndex ||
                     !isset($documents[(int) $documentIndex])
                 ) {
-                    http_response_code(422);
-                    exit('Giấy tờ minh chứng không hợp lệ.');
+                    $this->scholarshipFormError('Giấy tờ minh chứng không hợp lệ.');
                 }
 
                 $documentIndex = (int) $documentIndex;
@@ -179,8 +263,7 @@ class ProviderController extends Controller
                 if (!$isBonus) {
 
                     if (isset($usedMainDocuments[$documentIndex])) {
-                        http_response_code(422);
-                        exit('Mỗi giấy tờ bắt buộc chỉ được tạo một tiêu chí chính.');
+                        $this->scholarshipFormError('Mỗi giấy tờ bắt buộc chỉ được tạo một tiêu chí chính.');
                     }
 
                     $usedMainDocuments[$documentIndex] = true;
@@ -190,8 +273,7 @@ class ProviderController extends Controller
 
                 // Tên GPA dành riêng cho tiêu chí tự động
                 if (mb_strtolower($name, 'UTF-8') === 'gpa') {
-                    http_response_code(422);
-                    exit('Tên GPA dành riêng cho tiêu chí GPA tự động.');
+                    $this->scholarshipFormError('Tên GPA dành riêng cho tiêu chí GPA tự động.');
                 }
             }
 
@@ -202,8 +284,7 @@ class ProviderController extends Controller
             $normalizedName = mb_strtolower($name, 'UTF-8');
 
             if (isset($usedNames[$normalizedName])) {
-                http_response_code(422);
-                exit('Tên tiêu chí chấm điểm bị trùng.');
+                $this->scholarshipFormError('Tên tiêu chí chấm điểm bị trùng.');
             }
 
             $usedNames[$normalizedName] = true;
@@ -228,25 +309,10 @@ class ProviderController extends Controller
         // ==========================================
 
         if ($mainWeight !== 10000) {
-            http_response_code(422);
-
-            echo '<pre>';
-
-            echo "TONG TRONG SO CHINH:\n";
-            print_r($mainWeight / 100);
-
-            echo "\n\nGIAY TO NHAN DUOC:\n";
-            print_r($documents);
-
-            echo "\n\nTIEU CHI TU FORM:\n";
-            print_r($_POST['criteria'] ?? []);
-
-            echo "\n\nTIEU CHI SAU KHI XU LY:\n";
-            print_r($criteria);
-
-            echo '</pre>';
-
-            exit;
+            $this->scholarshipFormError(
+                'Tổng trọng số tiêu chí chính phải bằng 100%. Hiện tại: '
+                . ($mainWeight / 100) . '%.'
+            );
         }
 
         return $criteria;
@@ -264,8 +330,7 @@ class ProviderController extends Controller
             empty($_SESSION['csrf_token']) ||
             !hash_equals($_SESSION['csrf_token'], $token)
         ) {
-            http_response_code(403);
-            exit('Yêu cầu không hợp lệ.');
+            $this->scholarshipFormError('Yêu cầu không hợp lệ.', false);
         }
 
         $fields = [
@@ -285,8 +350,7 @@ class ProviderController extends Controller
             $value = $_POST[$field] ?? '';
 
             if (!is_string($value)) {
-                http_response_code(400);
-                exit('Dữ liệu không hợp lệ.');
+                $this->scholarshipFormError('Dữ liệu không hợp lệ.');
             }
 
             $data[$field] = trim($value);
@@ -302,23 +366,20 @@ class ProviderController extends Controller
             ] as $field
         ) {
             if ($data[$field] === '') {
-                http_response_code(422);
-                exit('Vui lòng nhập đầy đủ thông tin học bổng.');
+                $this->scholarshipFormError('Vui lòng nhập đầy đủ thông tin học bổng.');
             }
         }
 
         if (mb_strlen($data['scholarship_name']) > 255) {
-            http_response_code(422);
-            exit('Tên học bổng quá dài.');
+            $this->scholarshipFormError('Tên học bổng quá dài.');
         }
 
-        if (
-            !ctype_digit($data['amount']) ||
-            (float) $data['amount'] <= 0 ||
-            strlen($data['amount']) > 15
-        ) {
-            http_response_code(422);
-            exit('Giá trị học bổng không hợp lệ.');
+        if (is_numeric($data['amount']) && (float) $data['amount'] <= 0) {
+            $this->scholarshipFormError('Số tiền học bổng phải lớn hơn 0.');
+        }
+
+        if (!ctype_digit($data['amount']) || strlen($data['amount']) > 15) {
+            $this->scholarshipFormError('Số tiền học bổng phải là số nguyên dương, tối đa 15 chữ số.');
         }
 
         $start = \DateTimeImmutable::createFromFormat(
@@ -335,11 +396,13 @@ class ProviderController extends Controller
             !$start ||
             !$end ||
             $start->format('Y-m-d') !== $data['start_date'] ||
-            $end->format('Y-m-d') !== $data['end_date'] ||
-            $end < $start
+            $end->format('Y-m-d') !== $data['end_date']
         ) {
-            http_response_code(422);
-            exit('Ngày bắt đầu hoặc hạn nộp không hợp lệ.');
+            $this->scholarshipFormError('Ngày bắt đầu hoặc hạn nộp không hợp lệ.');
+        }
+
+        if ($end < $start) {
+            $this->scholarshipFormError('Hạn nộp không được trước ngày bắt đầu.');
         }
 
         if ($data['required_gpa'] === '') {
@@ -348,8 +411,7 @@ class ProviderController extends Controller
             !preg_match('/^\d+(?:\.\d{1,2})?$/', $data['required_gpa']) ||
             (float) $data['required_gpa'] > 4
         ) {
-            http_response_code(422);
-            exit('GPA phải từ 0 đến 4, tối đa 2 chữ số thập phân.');
+            $this->scholarshipFormError('GPA phải từ 0 đến 4, tối đa 2 chữ số thập phân.');
         }
 
         if ($data['required_year'] === '') {
@@ -370,8 +432,7 @@ class ProviderController extends Controller
             }
 
             if (!$valid) {
-                http_response_code(422);
-                exit('Năm học không hợp lệ. Ví dụ: 2, 2,3,4, >=2, <=3 hoặc 2-4.');
+                $this->scholarshipFormError('Năm học không hợp lệ. Ví dụ: 2, 2,3,4, >=2, <=3 hoặc 2-4.');
             }
 
             $data['required_year'] = $year;
@@ -380,8 +441,7 @@ class ProviderController extends Controller
         if ($data['required_major'] === '') {
             $data['required_major'] = null;
         } elseif (mb_strlen($data['required_major']) > 255) {
-            http_response_code(422);
-            exit('Tên ngành học quá dài.');
+            $this->scholarshipFormError('Tên ngành học quá dài.');
         }
 
         $documentNames = $_POST['document_name'] ?? [];
@@ -394,16 +454,14 @@ class ProviderController extends Controller
             !is_array($documentRequired) ||
             count($documentNames) > 30
         ) {
-            http_response_code(400);
-            exit('Danh sách giấy tờ không hợp lệ.');
+            $this->scholarshipFormError('Danh sách giấy tờ không hợp lệ.');
         }
 
         $documents = [];
 
         foreach ($documentNames as $index => $name) {
             if (!is_string($name)) {
-                http_response_code(400);
-                exit('Tên giấy tờ không hợp lệ.');
+                $this->scholarshipFormError('Tên giấy tờ không hợp lệ.');
             }
 
             $name = trim($name);
@@ -421,8 +479,7 @@ class ProviderController extends Controller
                 !in_array($isRequired, ['0', '1'], true) ||
                 mb_strlen($name) > 255
             ) {
-                http_response_code(422);
-                exit('Thông tin giấy tờ không hợp lệ.');
+                $this->scholarshipFormError('Thông tin giấy tờ không hợp lệ.');
             }
 
             $documents[$index] = [
@@ -455,8 +512,7 @@ class ProviderController extends Controller
         } catch (\Throwable $e) {
             error_log('Create scholarship failed: ' . $e->getMessage());
 
-            http_response_code(500);
-            exit('Không thể đăng học bổng. Vui lòng thử lại.');
+            $this->scholarshipFormError('Không thể đăng học bổng. Vui lòng thử lại.');
         }
     }
 
@@ -522,20 +578,26 @@ class ProviderController extends Controller
         }
 
         if (!in_array($scholarship['status'], ['Pending', 'Rejected'], true)) {
+            $this->takeScholarshipFormFlash($id);
             http_response_code(403);
-            exit('Chỉ được chỉnh sửa học bổng đang chờ duyệt hoặc đã bị từ chối.');
+            $this->providerView('provider/scholarships/edit', [
+                'scholarship' => $scholarship,
+                'formBlocked' => true,
+                'formError' => 'Chỉ được chỉnh sửa học bổng đang chờ duyệt hoặc đã bị từ chối.'
+            ]);
+            return;
         }
 
         if (empty($_SESSION['csrf_token'])) {
             $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
         }
 
-        $this->providerView('provider/scholarships/edit', [
+        $this->providerView('provider/scholarships/edit', array_replace([
             'scholarship' => $scholarship,
             'requirements' => Scholarship::getRequirements($id),
             'documents' => Scholarship::getRequiredDocuments($id),
             'criteria' => ScoringCriteria::getByScholarship($id)
-        ]);
+        ], $this->takeScholarshipFormFlash($id)));
     }
 
     // Lưu chỉnh sửa và gửi duyệt lại
@@ -545,6 +607,7 @@ class ProviderController extends Controller
 
         $id = (int) $id;
         $providerId = (int) $user['user_id'];
+        $this->scholarshipFormId = $id;
 
         $token = $_POST['csrf_token'] ?? '';
 
@@ -553,8 +616,7 @@ class ProviderController extends Controller
             empty($_SESSION['csrf_token']) ||
             !hash_equals($_SESSION['csrf_token'], $token)
         ) {
-            http_response_code(403);
-            exit('Yêu cầu không hợp lệ.');
+            $this->scholarshipFormError('Yêu cầu không hợp lệ.', false);
         }
 
         $scholarship = Scholarship::findByProvider(
@@ -568,8 +630,7 @@ class ProviderController extends Controller
         }
 
         if (!in_array($scholarship['status'], ['Pending', 'Rejected'], true)) {
-            http_response_code(403);
-            exit('Học bổng này không được phép chỉnh sửa.');
+            $this->scholarshipFormError('Học bổng này không được phép chỉnh sửa.', false);
         }
 
         $fields = [
@@ -589,8 +650,7 @@ class ProviderController extends Controller
             $value = $_POST[$field] ?? '';
 
             if (!is_string($value)) {
-                http_response_code(400);
-                exit('Dữ liệu không hợp lệ.');
+                $this->scholarshipFormError('Dữ liệu không hợp lệ.');
             }
 
             $data[$field] = trim($value);
@@ -606,23 +666,20 @@ class ProviderController extends Controller
             ] as $field
         ) {
             if ($data[$field] === '') {
-                http_response_code(422);
-                exit('Vui lòng nhập đầy đủ thông tin học bổng.');
+                $this->scholarshipFormError('Vui lòng nhập đầy đủ thông tin học bổng.');
             }
         }
 
         if (mb_strlen($data['scholarship_name']) > 255) {
-            http_response_code(422);
-            exit('Tên học bổng quá dài.');
+            $this->scholarshipFormError('Tên học bổng quá dài.');
         }
 
-        if (
-            !ctype_digit($data['amount']) ||
-            (float) $data['amount'] <= 0 ||
-            strlen($data['amount']) > 15
-        ) {
-            http_response_code(422);
-            exit('Giá trị học bổng không hợp lệ.');
+        if (is_numeric($data['amount']) && (float) $data['amount'] <= 0) {
+            $this->scholarshipFormError('Số tiền học bổng phải lớn hơn 0.');
+        }
+
+        if (!ctype_digit($data['amount']) || strlen($data['amount']) > 15) {
+            $this->scholarshipFormError('Số tiền học bổng phải là số nguyên dương, tối đa 15 chữ số.');
         }
 
         $start = \DateTimeImmutable::createFromFormat(
@@ -639,11 +696,13 @@ class ProviderController extends Controller
             !$start ||
             !$end ||
             $start->format('Y-m-d') !== $data['start_date'] ||
-            $end->format('Y-m-d') !== $data['end_date'] ||
-            $end < $start
+            $end->format('Y-m-d') !== $data['end_date']
         ) {
-            http_response_code(422);
-            exit('Ngày bắt đầu hoặc hạn nộp không hợp lệ.');
+            $this->scholarshipFormError('Ngày bắt đầu hoặc hạn nộp không hợp lệ.');
+        }
+
+        if ($end < $start) {
+            $this->scholarshipFormError('Hạn nộp không được trước ngày bắt đầu.');
         }
 
         if ($data['required_gpa'] === '') {
@@ -652,8 +711,7 @@ class ProviderController extends Controller
             !preg_match('/^\d+(?:\.\d{1,2})?$/', $data['required_gpa']) ||
             (float) $data['required_gpa'] > 4
         ) {
-            http_response_code(422);
-            exit('GPA phải từ 0 đến 4, tối đa 2 chữ số thập phân.');
+            $this->scholarshipFormError('GPA phải từ 0 đến 4, tối đa 2 chữ số thập phân.');
         }
 
         if ($data['required_year'] === '') {
@@ -674,8 +732,7 @@ class ProviderController extends Controller
             }
 
             if (!$valid) {
-                http_response_code(422);
-                exit('Năm học không hợp lệ. Ví dụ: 2, 2,3,4, >=2, <=3 hoặc 2-4.');
+                $this->scholarshipFormError('Năm học không hợp lệ. Ví dụ: 2, 2,3,4, >=2, <=3 hoặc 2-4.');
             }
 
             $data['required_year'] = $year;
@@ -684,8 +741,7 @@ class ProviderController extends Controller
         if ($data['required_major'] === '') {
             $data['required_major'] = null;
         } elseif (mb_strlen($data['required_major']) > 255) {
-            http_response_code(422);
-            exit('Tên ngành học quá dài.');
+            $this->scholarshipFormError('Tên ngành học quá dài.');
         }
 
         $names = $_POST['document_name'] ?? [];
@@ -698,16 +754,14 @@ class ProviderController extends Controller
             !is_array($required) ||
             count($names) > 30
         ) {
-            http_response_code(400);
-            exit('Danh sách giấy tờ không hợp lệ.');
+            $this->scholarshipFormError('Danh sách giấy tờ không hợp lệ.');
         }
 
         $documents = [];
 
         foreach ($names as $index => $name) {
             if (!is_string($name) || trim($name) === '') {
-                http_response_code(422);
-                exit('Tên giấy tờ không được để trống.');
+                $this->scholarshipFormError('Tên giấy tờ không được để trống.');
             }
 
             $description = $descriptions[$index] ?? '';
@@ -719,8 +773,7 @@ class ProviderController extends Controller
                 !in_array($isRequired, ['0', '1'], true) ||
                 mb_strlen(trim($name)) > 255
             ) {
-                http_response_code(422);
-                exit('Thông tin giấy tờ không hợp lệ.');
+                $this->scholarshipFormError('Thông tin giấy tờ không hợp lệ.');
             }
 
             $documents[$index] = [
@@ -744,8 +797,7 @@ class ProviderController extends Controller
             );
 
             if (!$updated) {
-                http_response_code(409);
-                exit('Học bổng đã thay đổi trạng thái. Vui lòng tải lại trang.');
+                $this->scholarshipFormError('Học bổng đã thay đổi trạng thái. Vui lòng tải lại trang.');
             }
 
             $_SESSION['provider_success'] =
@@ -757,8 +809,7 @@ class ProviderController extends Controller
         } catch (\Throwable $e) {
             error_log('Resubmit scholarship failed: ' . $e->getMessage());
 
-            http_response_code(500);
-            exit('Không thể cập nhật học bổng. Vui lòng thử lại.');
+            $this->scholarshipFormError('Không thể cập nhật học bổng. Vui lòng thử lại.');
         }
     }
 

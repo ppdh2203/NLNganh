@@ -112,6 +112,11 @@ class ScholarshipController extends Controller
             $topScore = $similarityScores[0] ?? 0;
             $secondScore = $similarityScores[1] ?? 0;
 
+            // Ngưỡng tương đồng thích ứng theo truy vấn
+            $adaptiveThreshold = max(
+                0.22,
+                0.65 * $topScore
+            );
             // Kiểm tra kết quả đứng đầu có nổi bật không
             $hasClearTopResult = (
                 $topScore >= 0.20 &&
@@ -133,8 +138,28 @@ class ScholarshipController extends Controller
 
                 // Chấp nhận kết quả khớp từ khóa,
                 // hoặc kết quả ngữ nghĩa đủ mạnh
-                $isStrongSemanticMatch = $similarity >= 0.30;
+                $majorEvidence = (float) (
+                    $result['major_similarity'] ?? 0
+                );
 
+                $descriptionEvidence = (float) (
+                    $result['description_similarity'] ?? 0
+                );
+
+                // Kiểm tra mức độ liên quan của từng thành phần
+                $hasStrongEvidence = (
+                    $majorEvidence >= 0.35 ||
+                    $descriptionEvidence >= 0.35
+                );
+
+                // Lọc kết quả theo ngưỡng thích ứng
+                $isStrongSemanticMatch = (
+                    $similarity >= $adaptiveThreshold &&
+                    (
+                        $similarity >= 0.30 ||
+                        $hasStrongEvidence
+                    )
+                );
                 // Cho phép kết quả đứng đầu có điểm thấp hơn
                 // nếu nổi bật rõ rệt so với các kết quả còn lại
                 $isClearTopMatch = (
