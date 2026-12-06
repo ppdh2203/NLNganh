@@ -1,0 +1,21 @@
+﻿query_id,split,intent_group,query,relevant_ids,label_reason,label_status
+Q51,final,combined_year_gpa,"Em mới nhập học đại học, điểm tích lũy 3,8, có quỹ nào nhận hồ sơ không?",12;15;17;19;24,"Hiểu mới nhập học là năm nhất; lọc năm và GPA, chưa xét điều kiện khác.",reviewed
+Q52,final,combined_year_gpa,"Đang học năm 2, GPA 3.1 thì xin ở đâu?",15;17;19;20;21,Năm 2 hợp lệ và GPA tối thiểu không vượt 3.1.,reviewed
+Q53,final,gpa,"Điểm tích lũy của em là 2,7",17;25,GPA tối thiểu không vượt 2.7 hoặc không yêu cầu GPA.,reviewed
+Q54,final,combined_major_year,Em đang năm 2 và học chính trị học,26,Chuyên ngành được nêu trực tiếp và năm học phù hợp; không tính quỹ chung mọi ngành.,reviewed
+Q55,final,industry_projects,Em muốn có cơ hội làm dự án thật cùng doanh nghiệp,10,Mô tả trực tiếp nêu dự án thực tế cùng doanh nghiệp công nghệ.,reviewed
+Q56,final,international_forum,Em đang tìm quỹ giúp người học có cơ hội đi diễn đàn quốc tế,13,Mô tả trực tiếp nêu tài trợ tham gia diễn đàn quốc tế.,reviewed
+Q57,final,priority_major,Có quỹ nào ưu tiên các bạn học kinh tế và quan hệ quốc tế không?,13;29,Ngành ưu tiên ghi rõ kinh tế và quan hệ quốc tế.,reviewed
+Q58,final,award_required,"Mình có giấy khen đạt giải, nơi nào đòi nộp giấy đó?",27,Giấy chứng nhận thành tích hoặc giải thưởng có is_required=true.,reviewed
+Q59,final,award_optional,Có thể nộp thêm minh chứng đạt giải nhưng không bắt buộc?,10,Giấy chứng nhận thành tích hoặc giải thưởng có is_required=false.,reviewed
+Q60,final,research_optional,"Em không có giấy nghiên cứu khoa học, có chương trình nào cho nộp giấy này nếu có thôi?",25;26;27,Chứng nhận NCKH tùy chọn; không tính chương trình không có giấy này trong danh mục.,reviewed
+Q61,final,english_essay,Hồ sơ phải viết bài trình bày bằng tiếng Anh,13;25,Bài luận bắt buộc có tên English Statement of Purpose.,reviewed
+Q62,final,career_essay,Có quỹ nào yêu cầu viết bài luận về nghề nghiệp mình định theo đuổi?,11;26;27,Tên giấy tờ bắt buộc là bài luận định hướng nghề nghiệp.,reviewed
+Q63,final,education_innovation,Tôi muốn chương trình khuyến khích đổi mới cách dạy ở trường,21,Mô tả nêu ứng dụng công nghệ hoặc phương pháp giảng dạy mới.,reviewed
+Q64,final,hardship,"Nhà em khó xoay xở tiền sinh hoạt và học tập, có quỹ nào hướng đến hoàn cảnh như vậy?",12;17;24;25,Mô tả hướng tới khó khăn kinh tế hoặc có minh chứng hoàn cảnh khó khăn bắt buộc.,reviewed
+Q65,final,international_language,Em thích giao lưu với sinh viên quốc tế và rèn năng lực ngoại ngữ,13;14;15,Nội dung hướng tới ngoại ngữ và hội nhập hoặc giao lưu quốc tế.,reviewed
+Q66,final,no_match,Có chương trình chuyên về chế tạo robot dưới nước không?,,Không có chương trình chuyên biệt tương ứng.,reviewed
+Q67,final,no_match,Em cần học bổng chuyên ngành điều dưỡng,,Không có chương trình chuyên biệt tương ứng.,reviewed
+Q68,final,no_match,Mình muốn được hỗ trợ học nghề làm gốm,,Không có chương trình chuyên biệt tương ứng.,reviewed
+Q69,final,no_match,Có suất đào tạo thợ điện lạnh không?,,Không có chương trình chuyên biệt tương ứng.,reviewed
+Q70,final,no_eligible,"Em học năm nhất, GPA 2.0 thì còn suất nào?",,Không có chương trình thỏa mãn đồng thời năm nhất và GPA 2.0.,reviewed

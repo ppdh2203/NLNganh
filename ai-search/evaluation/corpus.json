@@ -1,0 +1,601 @@
+{
+  "snapshot_date": "2026-12-06",
+  "source": "ok.csv",
+  "repaired_csv_rows": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "scholarships": [
+    {
+      "scholarship_id": 10,
+      "scholarship_name": "Học bổng Tài năng Công nghệ Trẻ 2026",
+      "description": "Học bổng Tài năng Công nghệ Trẻ dành cho các bạn sinh viên xuất sắc thuộc các ngành Công nghệ & Kỹ thuật. Học bổng nhằm khuyến khích tinh thần đổi mới sáng tạo, hỗ trợ chi phí học tập và trao cơ hội thực tập, phát triển dự án thực tế cùng các doanh nghiệp công nghệ hàng đầu.",
+      "amount": 20000000.0,
+      "start_date": "2026-11-10",
+      "end_date": "2026-12-10",
+      "status": "Published",
+      "provider_name": "Tech Talent Admin",
+      "required_gpa": 3.6,
+      "required_year": "3",
+      "required_major": "Công nghệ thông tin, Khoa học máy tính, Kỹ thuật phần mềm",
+      "documents": [
+        {
+          "document_name": "Bảng điểm tích lũy",
+          "description": "Bảng điểm đại học chính thức tính đến học kỳ gần nhất (có xác nhận của nhà trường)",
+          "is_required": true
+        },
+        {
+          "document_name": "Giấy chứng nhận thành tích / Giải thưởng",
+          "description": "Chứng nhận giải thưởng cuộc thi học thuật, Olympic, Hackathon hoặc NCKH (nếu có)",
+          "is_required": false
+        },
+        {
+          "document_name": "Chứng chỉ ngoại ngữ",
+          "description": "Chứng chỉ IELTS (>= 6.5), TOEIC hoặc tương đương",
+          "is_required": false
+        },
+        {
+          "document_name": "Bài luận cá nhân (Personal Statement)",
+          "description": "Bài luận tối đa 500 từ trình bày về định hướng phát triển bản thân trong ngành công nghệ",
+          "is_required": true
+        }
+      ]
+    },
+    {
+      "scholarship_id": 11,
+      "scholarship_name": "Học bổng Ươm mầm Sư phạm Tương lai 2026",
+      "description": "Học bổng Ươm mầm Sư phạm Tương lai\" được thành lập nhằm hỗ trợ tài chính và khích lệ tinh thần cho các bạn sinh viên khối ngành Sư phạm có học lực khá giỏi, tâm huyết với nghề giáo, giúp các em vững bước trên con đường gieo chữ và cống hiến cho sự nghiệp giáo dục nước nhà.\"",
+      "amount": 15000000.0,
+      "start_date": "2026-11-02",
+      "end_date": "2026-12-15",
+      "status": "Published",
+      "provider_name": "Future Education",
+      "required_gpa": 3.85,
+      "required_year": ">=2",
+      "required_major": "sinh viên thuộc khối ngành Sư phạm",
+      "documents": [
+        {
+          "document_name": "Bảng điểm học tập",
+          "description": "Bảng điểm tích lũy các học kỳ gần nhất có xác nhận của phòng đào tạo trường",
+          "is_required": true
+        },
+        {
+          "document_name": "Giấy xác nhận hoàn cảnh khó khăn (nếu có)",
+          "description": "Giấy xác nhận hộ nghèo, cận nghèo hoặc đơn trình bày hoàn cảnh gia đình khó khăn được chính quyền địa phương xác nhận  Bắt buộc:  (Bỏ tích)",
+          "is_required": false
+        },
+        {
+          "document_name": "Giấy chứng nhận hoạt động tình nguyện",
+          "description": "Chứng nhận tham gia các hoạt động Đoàn/Hội, chiến dịch Mùa hè xanh, gia sư cộng đồng hoặc các hoạt động xã hội",
+          "is_required": false
+        },
+        {
+          "document_name": "Bài luận định hướng nghề nghiệp",
+          "description": "Bài luận từ 400 - 600 từ chia sẻ về lý do lựa chọn ngành sư phạm và hoài bão khi đứng trên bục giảng",
+          "is_required": true
+        }
+      ]
+    },
+    {
+      "scholarship_id": 12,
+      "scholarship_name": "Học bổng Ánh Dương - Chắp Cánh Ước Mơ 2026",
+      "description": "Học bổng Ánh Dương - Chắp Cánh Ước Mơ\" là chương trình hỗ trợ tài chính toàn quốc, không phân biệt chuyên ngành, nhằm đồng hành và tiếp sức cho các bạn sinh viên có thành tích học tập tốt, tinh thần vượt khó vươn lên trong cuộc sống để theo đuổi hoài bão học tập và lập nghiệp.\"",
+      "amount": 9999989.0,
+      "start_date": "2026-10-10",
+      "end_date": "2026-12-20",
+      "status": "Published",
+      "provider_name": "Bright Scholarship",
+      "required_gpa": 3.75,
+      "required_year": ">=1",
+      "required_major": "Tất cả các ngành",
+      "documents": [
+        {
+          "document_name": "Bảng điểm tích lũy",
+          "description": "Bảng điểm học tập học kỳ gần nhất có xác nhận của Khoa/Trường",
+          "is_required": true
+        },
+        {
+          "document_name": "Đơn xin nhận học bổng và trình bày hoàn cảnh",
+          "description": "Đơn trình bày rõ quá trình nỗ lực học tập và hoàn cảnh/định hướng tương lai của bản thân",
+          "is_required": true
+        },
+        {
+          "document_name": "Giấy xác nhận hoàn cảnh khó khăn",
+          "description": "Giấy chứng nhận hộ nghèo/cận nghèo hoặc xác nhận của địa phương về hoàn cảnh gia đình",
+          "is_required": true
+        },
+        {
+          "document_name": "Giấy chứng nhận hoạt động xã hội / Đoàn Hội",
+          "description": "Các minh chứng về tham gia hoạt động tình nguyện, công tác xã hội hoặc phong trào sinh viên",
+          "is_required": false
+        }
+      ]
+    },
+    {
+      "scholarship_id": 13,
+      "scholarship_name": "Học bổng Lãnh đạo Trẻ Toàn cầu 2026",
+      "description": "Học bổng Lãnh đạo Trẻ Toàn cầu tài trợ cho các sinh viên có thành tích học tập xuất sắc, năng nổ trong các hoạt động ngoại khóa và hội nhập quốc tế. Chương trình nhằm trang bị tư duy lãnh đạo, kỹ năng hội nhập toàn cầu và hỗ trợ tài chính để các em tham gia các diễn đàn hoặc dự án phát triển cộng đồng quốc tế.",
+      "amount": 25000000.0,
+      "start_date": "2026-10-02",
+      "end_date": "2027-04-02",
+      "status": "Published",
+      "provider_name": "Global Learning",
+      "required_gpa": 3.72,
+      "required_year": ">=3",
+      "required_major": "Tất cả các ngành (Ưu tiên khối ngành Kinh tế, Quan hệ quốc tế, Ngôn ngữ, Công nghệ)",
+      "documents": [
+        {
+          "document_name": "Bảng điểm học tập tích lũy",
+          "description": "Bảng điểm chính thức có xác nhận của nhà trường từ năm nhất đến học kỳ gần nhất",
+          "is_required": true
+        },
+        {
+          "document_name": "Chứng chỉ năng lực ngoại ngữ",
+          "description": "Chứng chỉ tiếng Anh quốc tế (IELTS từ 6.5 hoặc TOEFL iBT tương đương)",
+          "is_required": true
+        },
+        {
+          "document_name": "Bài luận cá nhân (English Statement of Purpose)",
+          "description": "Bài luận từ 500 - 700 từ bằng tiếng Anh trình bày tầm nhìn cá nhân và cam kết đóng góp cho xã hội",
+          "is_required": true
+        },
+        {
+          "document_name": "Thư giới thiệu từ giảng viên / lãnh đạo tổ chức",
+          "description": "Ít nhất 01 thư giới thiệu từ giảng viên bộ môn hoặc người quản lý trực tiếp tại các tổ chức/CLB từng tham gia",
+          "is_required": true
+        }
+      ]
+    },
+    {
+      "scholarship_id": 14,
+      "scholarship_name": "Học bổng Hội nhập Quốc tế 2027",
+      "description": "Hỗ trợ sinh viên có thành tích học tập tốt, khả năng ngoại ngữ và mong muốn tham gia các chương trình giao lưu, hội nhập quốc tế.",
+      "amount": 30000000.0,
+      "start_date": "2026-11-01",
+      "end_date": "2027-02-28",
+      "status": "Published",
+      "provider_name": "Global Learning",
+      "required_gpa": 3.2,
+      "required_year": "2,3,4",
+      "required_major": null,
+      "documents": [
+        {
+          "document_name": "Bảng điểm tích lũy",
+          "description": "Bảng điểm kết quả học tập gần nhất",
+          "is_required": true
+        },
+        {
+          "document_name": "Bài luận cá nhân",
+          "description": "Bài luận trình bày thành tích, mục tiêu và lý do ứng tuyển học bổng",
+          "is_required": true
+        }
+      ]
+    },
+    {
+      "scholarship_id": 15,
+      "scholarship_name": "Học bổng Ngoại ngữ Xuất sắc 2026",
+      "description": "Khuyến khích sinh viên có năng lực tiếng Anh hoặc ngoại ngữ khác, tích cực tham gia các hoạt động học thuật và giao lưu quốc tế.",
+      "amount": 12000000.0,
+      "start_date": "2026-11-01",
+      "end_date": "2026-12-25",
+      "status": "Published",
+      "provider_name": "Global Learning",
+      "required_gpa": 3.0,
+      "required_year": "1,2,3,4",
+      "required_major": null,
+      "documents": [
+        {
+          "document_name": "Bảng điểm tích lũy",
+          "description": "Bảng điểm kết quả học tập gần nhất",
+          "is_required": true
+        },
+        {
+          "document_name": "Bài luận cá nhân",
+          "description": "Bài luận trình bày thành tích, mục tiêu và lý do ứng tuyển học bổng",
+          "is_required": true
+        }
+      ]
+    },
+    {
+      "scholarship_id": 16,
+      "scholarship_name": "Học bổng Hành trình Du học 2027",
+      "description": "Hỗ trợ sinh viên có định hướng học tập ở nước ngoài, thành tích học tập nổi bật và kế hoạch phát triển bản thân rõ ràng.",
+      "amount": 40000000.0,
+      "start_date": "2026-11-01",
+      "end_date": "2027-03-15",
+      "status": "Published",
+      "provider_name": "Global Learning",
+      "required_gpa": 3.4,
+      "required_year": ">=2",
+      "required_major": null,
+      "documents": [
+        {
+          "document_name": "Bảng điểm tích lũy",
+          "description": "Bảng điểm kết quả học tập gần nhất",
+          "is_required": true
+        },
+        {
+          "document_name": "Bài luận cá nhân",
+          "description": "Bài luận trình bày thành tích, mục tiêu và lý do ứng tuyển học bổng",
+          "is_required": true
+        }
+      ]
+    },
+    {
+      "scholarship_id": 17,
+      "scholarship_name": "Học bổng Tiếp sức Sinh viên Vượt khó 2026",
+      "description": "Hỗ trợ sinh viên có hoàn cảnh kinh tế khó khăn, nỗ lực duy trì kết quả học tập và tích cực tham gia hoạt động cộng đồng.",
+      "amount": 8000000.0,
+      "start_date": "2026-11-01",
+      "end_date": "2026-12-20",
+      "status": "Published",
+      "provider_name": "Bright Scholarship",
+      "required_gpa": 2.5,
+      "required_year": "1,2,3,4",
+      "required_major": null,
+      "documents": [
+        {
+          "document_name": "Bảng điểm tích lũy",
+          "description": "Bảng điểm kết quả học tập gần nhất",
+          "is_required": true
+        },
+        {
+          "document_name": "Bài luận cá nhân",
+          "description": "Bài luận trình bày thành tích, mục tiêu và lý do ứng tuyển học bổng",
+          "is_required": true
+        }
+      ]
+    },
+    {
+      "scholarship_id": 18,
+      "scholarship_name": "Học bổng Chắp cánh Tài năng Trẻ 2027",
+      "description": "Trao học bổng cho sinh viên có thành tích học tập tốt, tinh thần vượt khó và tiềm năng phát triển trong lĩnh vực chuyên môn.",
+      "amount": 18000000.0,
+      "start_date": "2026-11-01",
+      "end_date": "2027-01-31",
+      "status": "Published",
+      "provider_name": "Bright Scholarship",
+      "required_gpa": 3.2,
+      "required_year": "2,3,4",
+      "required_major": null,
+      "documents": [
+        {
+          "document_name": "Bảng điểm tích lũy",
+          "description": "Bảng điểm kết quả học tập gần nhất",
+          "is_required": true
+        },
+        {
+          "document_name": "Bài luận cá nhân",
+          "description": "Bài luận trình bày thành tích, mục tiêu và lý do ứng tuyển học bổng",
+          "is_required": true
+        }
+      ]
+    },
+    {
+      "scholarship_id": 19,
+      "scholarship_name": "Học bổng Nữ sinh Tỏa sáng 2026",
+      "description": "Khuyến khích nữ sinh có kết quả học tập tốt, tinh thần chủ động, sáng tạo và đóng góp tích cực cho cộng đồng.",
+      "amount": 15000000.0,
+      "start_date": "2026-11-01",
+      "end_date": "2026-12-28",
+      "status": "Published",
+      "provider_name": "Bright Scholarship",
+      "required_gpa": 3.0,
+      "required_year": "1,2,3,4",
+      "required_major": null,
+      "documents": [
+        {
+          "document_name": "Bảng điểm tích lũy",
+          "description": "Bảng điểm kết quả học tập gần nhất",
+          "is_required": true
+        },
+        {
+          "document_name": "Bài luận cá nhân",
+          "description": "Bài luận trình bày thành tích, mục tiêu và lý do ứng tuyển học bổng",
+          "is_required": true
+        }
+      ]
+    },
+    {
+      "scholarship_id": 20,
+      "scholarship_name": "Học bổng Nhà giáo Tương lai 2027",
+      "description": "Hỗ trợ sinh viên theo học các ngành đào tạo giáo viên, có thành tích tốt và mong muốn đóng góp cho ngành giáo dục.",
+      "amount": 20000000.0,
+      "start_date": "2026-11-01",
+      "end_date": "2027-02-15",
+      "status": "Published",
+      "provider_name": "Future Education",
+      "required_gpa": 3.0,
+      "required_year": "2,3,4",
+      "required_major": "Sư phạm",
+      "documents": [
+        {
+          "document_name": "Bảng điểm tích lũy",
+          "description": "Bảng điểm kết quả học tập gần nhất",
+          "is_required": true
+        },
+        {
+          "document_name": "Bài luận cá nhân",
+          "description": "Bài luận trình bày thành tích, mục tiêu và lý do ứng tuyển học bổng",
+          "is_required": true
+        }
+      ]
+    },
+    {
+      "scholarship_id": 21,
+      "scholarship_name": "Học bổng Sáng tạo Giáo dục 2026",
+      "description": "Khuyến khích sinh viên có ý tưởng ứng dụng công nghệ, phương pháp giảng dạy mới hoặc nghiên cứu cải tiến hoạt động giáo dục.",
+      "amount": 12000000.0,
+      "start_date": "2026-11-01",
+      "end_date": "2026-12-30",
+      "status": "Published",
+      "provider_name": "Future Education",
+      "required_gpa": 3.0,
+      "required_year": ">=2",
+      "required_major": "Sư phạm, Giáo dục, Công nghệ thông tin",
+      "documents": [
+        {
+          "document_name": "Bảng điểm tích lũy",
+          "description": "Bảng điểm kết quả học tập gần nhất",
+          "is_required": true
+        },
+        {
+          "document_name": "Bài luận cá nhân",
+          "description": "Bài luận trình bày thành tích, mục tiêu và lý do ứng tuyển học bổng",
+          "is_required": true
+        }
+      ]
+    },
+    {
+      "scholarship_id": 22,
+      "scholarship_name": "Học bổng Lập trình viên Tương lai 2027",
+      "description": "Dành cho sinh viên có năng lực lập trình, tư duy giải quyết vấn đề và sản phẩm phần mềm hoặc dự án công nghệ cá nhân.",
+      "amount": 25000000.0,
+      "start_date": "2026-11-01",
+      "end_date": "2027-02-28",
+      "status": "Published",
+      "provider_name": "Tech Talent Admin",
+      "required_gpa": 3.2,
+      "required_year": "2,3,4",
+      "required_major": "Công nghệ thông tin, Kỹ thuật phần mềm",
+      "documents": [
+        {
+          "document_name": "Bảng điểm tích lũy",
+          "description": "Bảng điểm kết quả học tập gần nhất",
+          "is_required": true
+        },
+        {
+          "document_name": "Bài luận cá nhân",
+          "description": "Bài luận trình bày thành tích, mục tiêu và lý do ứng tuyển học bổng",
+          "is_required": true
+        }
+      ]
+    },
+    {
+      "scholarship_id": 23,
+      "scholarship_name": "Học bổng Nghiên cứu AI và Dữ liệu 2027",
+      "description": "Khuyến khích sinh viên nghiên cứu trí tuệ nhân tạo, khoa học dữ liệu, học máy và ứng dụng công nghệ vào các vấn đề thực tiễn.",
+      "amount": 35000000.0,
+      "start_date": "2026-11-01",
+      "end_date": "2027-03-31",
+      "status": "Published",
+      "provider_name": "Tech Talent Admin",
+      "required_gpa": 3.4,
+      "required_year": ">=2",
+      "required_major": "Công nghệ thông tin, Khoa học máy tính, Khoa học dữ liệu",
+      "documents": [
+        {
+          "document_name": "Bảng điểm tích lũy",
+          "description": "Bảng điểm kết quả học tập gần nhất",
+          "is_required": true
+        },
+        {
+          "document_name": "Bài luận cá nhân",
+          "description": "Bài luận trình bày thành tích, mục tiêu và lý do ứng tuyển học bổng",
+          "is_required": true
+        }
+      ]
+    },
+    {
+      "scholarship_id": 24,
+      "scholarship_name": "Học bổng Tiếp sức Tài năng",
+      "description": "Sinh viên tài năng",
+      "amount": 20000000.0,
+      "start_date": "2026-11-22",
+      "end_date": "2027-05-22",
+      "status": "Published",
+      "provider_name": "Tech Talent Admin",
+      "required_gpa": 3.65,
+      "required_year": "1",
+      "required_major": "Tất cả các ngành",
+      "documents": [
+        {
+          "document_name": "Bảng điểm tích lũy",
+          "description": "Bảng điểm đại học chính thức tính đến học kỳ gần nhất (có xác nhận của nhà trường)",
+          "is_required": true
+        },
+        {
+          "document_name": "Giấy xác nhận hoàn cảnh khó khăn",
+          "description": "Giấy xác nhận hộ nghèo, cận nghèo hoặc đơn trình bày hoàn cảnh gia đình khó khăn được chính quyền địa phương xác nhận  Bắt buộc:  (Bỏ tích)",
+          "is_required": true
+        },
+        {
+          "document_name": "Giấy chứng nhận hoạt động tình nguyện",
+          "description": "Chứng nhận tham gia các hoạt động Đoàn/Hội, chiến dịch Mùa hè xanh, gia sư cộng đồng hoặc các hoạt động xã hội",
+          "is_required": false
+        }
+      ]
+    },
+    {
+      "scholarship_id": 25,
+      "scholarship_name": "Học bổng Tiếp sức Công nghệ Trẻ",
+      "description": "Học bổng Tiếp sức Công nghệ Trẻ",
+      "amount": 25000000.0,
+      "start_date": "2026-11-22",
+      "end_date": "2027-05-02",
+      "status": "Published",
+      "provider_name": "Tech Talent Admin",
+      "required_gpa": null,
+      "required_year": "4",
+      "required_major": "Khối ngành Công nghệ thông tin",
+      "documents": [
+        {
+          "document_name": "Bảng điểm tích lũy",
+          "description": "Bảng điểm đại học chính thức tính đến học kỳ gần nhất (có xác nhận của nhà trường)",
+          "is_required": true
+        },
+        {
+          "document_name": "Giấy xác nhận hoàn cảnh khó khăn",
+          "description": "Giấy xác nhận hộ nghèo, cận nghèo hoặc đơn trình bày hoàn cảnh gia đình khó khăn được chính quyền địa phương xác nhận  Bắt buộc:  (Bỏ tích)",
+          "is_required": true
+        },
+        {
+          "document_name": "Bài luận cá nhân (English Statement of Purpose)",
+          "description": "Bài luận tối đa 500 từ trình bày về định hướng phát triển bản thân trong ngành công nghệ",
+          "is_required": true
+        },
+        {
+          "document_name": "Thư giới thiệu từ giảng viên / lãnh đạo tổ chức",
+          "description": "Ít nhất 01 thư giới thiệu từ giảng viên bộ môn hoặc người quản lý trực tiếp tại các tổ chức/CLB từng tham gia",
+          "is_required": true
+        },
+        {
+          "document_name": "Chứng nhận Nghiên cứu khoa học",
+          "description": "Chứng nhận Nghiên cứu khoa học",
+          "is_required": false
+        }
+      ]
+    },
+    {
+      "scholarship_id": 26,
+      "scholarship_name": "Học bổng Tiếp sức Tài năng Công nghệ",
+      "description": "Học bổng Tiếp sức Tài năng Công nghệ",
+      "amount": 15000000.0,
+      "start_date": "2026-02-22",
+      "end_date": "2027-03-12",
+      "status": "Published",
+      "provider_name": "Tech Talent Admin",
+      "required_gpa": 3.75,
+      "required_year": "2",
+      "required_major": "Chính trị học",
+      "documents": [
+        {
+          "document_name": "Bảng điểm tích lũy",
+          "description": "Bảng điểm",
+          "is_required": true
+        },
+        {
+          "document_name": "Bản sao Thẻ sinh viên",
+          "description": "Bản sao thẻ sinh viên",
+          "is_required": true
+        },
+        {
+          "document_name": "Bài luận định hướng nghề nghiệp",
+          "description": "Bài luận từ 400 - 600 từ chia sẻ về lý do lựa chọn ngành sư phạm và hoài bão khi đứng trên bục giảng",
+          "is_required": true
+        },
+        {
+          "document_name": "Chứng nhận Nghiên cứu khoa học",
+          "description": "Chứng nhận Nghiên cứu khoa học",
+          "is_required": false
+        }
+      ]
+    },
+    {
+      "scholarship_id": 27,
+      "scholarship_name": "Học bổng Cùng bạn phát triển",
+      "description": "Học bổng Cùng bạn phát triển",
+      "amount": 20000000.0,
+      "start_date": "2026-03-22",
+      "end_date": "2027-03-22",
+      "status": "Published",
+      "provider_name": "Nguyen Thi My Quy",
+      "required_gpa": 3.75,
+      "required_year": ">=3",
+      "required_major": "Tất cả các ngành",
+      "documents": [
+        {
+          "document_name": "Bảng điểm tích lũy",
+          "description": "Bảng điểm tích lũy các học kỳ gần nhất có xác nhận của phòng đào tạo trường",
+          "is_required": true
+        },
+        {
+          "document_name": "Giấy chứng nhận thành tích / Giải thưởng",
+          "description": "Chứng nhận giải thưởng cuộc thi học thuật, Olympic, Hackathon hoặc NCKH (nếu có)",
+          "is_required": true
+        },
+        {
+          "document_name": "Bản sao Thẻ sinh viên",
+          "description": "Bản sao thẻ sinh viên",
+          "is_required": true
+        },
+        {
+          "document_name": "Bài luận định hướng nghề nghiệp",
+          "description": "Bài luận từ 400 - 600 từ chia sẻ về lý do lựa chọn ngành sư phạm và hoài bão khi đứng trên bục giảng",
+          "is_required": true
+        },
+        {
+          "document_name": "Chứng nhận Nghiên cứu khoa học",
+          "description": "Chứng nhận Nghiên cứu khoa học",
+          "is_required": false
+        }
+      ]
+    },
+    {
+      "scholarship_id": 29,
+      "scholarship_name": "DH Talent Scholarship",
+      "description": "Học bổng tài trợ cho sinh viên tài năng, có thành tích học tập xuất sắc và có tham gia Nghiên cứu khoa học",
+      "amount": 30000000.0,
+      "start_date": "2026-12-05",
+      "end_date": "2026-12-06",
+      "status": "Published",
+      "provider_name": "Nguyen Thi My Quy",
+      "required_gpa": 3.75,
+      "required_year": "3",
+      "required_major": "Tất cả các ngành (Ưu tiên khối ngành Kinh tế, Quan hệ quốc tế, Ngôn ngữ, Công nghệ)",
+      "documents": [
+        {
+          "document_name": "Bảng điểm tích lũy",
+          "description": "Bảng điểm đại học chính thức tính đến học kỳ gần nhất (có xác nhận của nhà trường)",
+          "is_required": true
+        },
+        {
+          "document_name": "Đơn xin nhận học bổng",
+          "description": "Đơn trình bày rõ quá trình nỗ lực học tập và định hướng tương lai của bản thân",
+          "is_required": true
+        },
+        {
+          "document_name": "Bản sao Thẻ sinh viên",
+          "description": "Bản sao Thẻ sinh viên",
+          "is_required": true
+        },
+        {
+          "document_name": "Thư giới thiệu từ giảng viên / lãnh đạo tổ chức",
+          "description": "Ít nhất 01 thư giới thiệu từ giảng viên bộ môn hoặc người quản lý trực tiếp tại các tổ chức/CLB từng tham gia",
+          "is_required": true
+        },
+        {
+          "document_name": "Chứng nhận Nghiên cứu khoa học",
+          "description": "Chứng nhận Nghiên cứu khoa học",
+          "is_required": true
+        },
+        {
+          "document_name": "Bài luận về định hướng tương lai",
+          "description": "Bài luận về định hướng tương lai",
+          "is_required": true
+        },
+        {
+          "document_name": "Chứng nhận tham gia các hoạt động xã hội",
+          "description": "Chứng nhận tham gia các hoạt động xã hội",
+          "is_required": false
+        }
+      ]
+    }
+  ]
+}

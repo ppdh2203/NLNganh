@@ -1,0 +1,447 @@
+{
+  "queries": 20,
+  "positive_queries": 16,
+  "no_match_queries": 4,
+  "macro_positive": {
+    "precision": 0.6648574561403509,
+    "recall": 0.7364583333333333,
+    "f1": 0.6328703703703704,
+    "precision_at_5": 0.3875
+  },
+  "no_match_accuracy": 0.75,
+  "details": [
+    {
+      "query_id": "Q91",
+      "query": "Global Learning",
+      "expected_ids": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "returned_ids": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.8,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q92",
+      "query": "Học bổng ngành khoa học máy tính",
+      "expected_ids": [
+        10,
+        23
+      ],
+      "returned_ids": [
+        23,
+        10,
+        22,
+        25,
+        21
+      ],
+      "tp": 2,
+      "fp": 3,
+      "fn": 0,
+      "precision": 0.4,
+      "recall": 1.0,
+      "f1": 0.5714285714285715,
+      "precision_at_5": 0.4,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q93",
+      "query": "Học bổng giao lưu quốc tế",
+      "expected_ids": [
+        13,
+        14,
+        15
+      ],
+      "returned_ids": [
+        15,
+        14
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8,
+      "precision_at_5": 0.4,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q94",
+      "query": "Em muốn tham dự các diễn đàn dành cho giới trẻ ở nhiều nước, có quỹ nào hỗ trợ việc đó không?",
+      "expected_ids": [
+        13
+      ],
+      "returned_ids": [
+        13,
+        25
+      ],
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6666666666666666,
+      "precision_at_5": 0.2,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q95",
+      "query": "Tiền sinh hoạt ở trường còn thiếu trước hụt sau, em muốn tìm một nguồn hỗ trợ cho hoàn cảnh của mình.",
+      "expected_ids": [
+        12,
+        17,
+        24,
+        25
+      ],
+      "returned_ids": [
+        17
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.25,
+      "f1": 0.4,
+      "precision_at_5": 0.2,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q96",
+      "query": "Mình đang tự xây một phần mềm nhỏ để giải quyết vấn đề trong cuộc sống, có nơi nào đánh giá cao sản phẩm cá nhân không?",
+      "expected_ids": [
+        22
+      ],
+      "returned_ids": [
+        22
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.2,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q97",
+      "query": "Em muốn dùng máy tính để nhận ra quy luật từ dữ liệu thực tế và tạo ra công cụ dự báo.",
+      "expected_ids": [
+        23
+      ],
+      "returned_ids": [
+        23
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.2,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q98",
+      "query": "Sau này em muốn truyền đạt kiến thức cho học trò, có quỹ nào đồng hành với con đường này không?",
+      "expected_ids": [
+        11,
+        20,
+        21
+      ],
+      "returned_ids": [
+        11,
+        21,
+        16,
+        20
+      ],
+      "tp": 3,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.8571428571428571,
+      "precision_at_5": 0.6,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q99",
+      "query": "hb nganh ky thuat phan mem",
+      "expected_ids": [
+        10,
+        22
+      ],
+      "returned_ids": [
+        10,
+        22,
+        25,
+        21,
+        23
+      ],
+      "tp": 2,
+      "fp": 3,
+      "fn": 0,
+      "precision": 0.4,
+      "recall": 1.0,
+      "f1": 0.5714285714285715,
+      "precision_at_5": 0.4,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q100",
+      "query": "hb cua future education",
+      "expected_ids": [
+        11,
+        20,
+        21
+      ],
+      "returned_ids": [
+        21,
+        11,
+        16
+      ],
+      "tp": 2,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "f1": 0.6666666666666666,
+      "precision_at_5": 0.4,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q101",
+      "query": "Em đang học năm hai, điểm trung bình tích lũy 3,3/4 thì có thể nộp những học bổng nào?",
+      "expected_ids": [
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "returned_ids": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 8,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "precision_at_5": 0.0,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q102",
+      "query": "Sinh viên năm 3 có GPA 3.8 thì đủ điều kiện năm học và điểm ở chương trình nào?",
+      "expected_ids": [
+        10,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        27,
+        29
+      ],
+      "returned_ids": [
+        16,
+        21,
+        18
+      ],
+      "tp": 3,
+      "fp": 0,
+      "fn": 12,
+      "precision": 1.0,
+      "recall": 0.2,
+      "f1": 0.33333333333333337,
+      "precision_at_5": 0.6,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q103",
+      "query": "Mình là sinh viên năm cuối (năm 4), GPA 2.8, tìm học bổng xét được với mức điểm này.",
+      "expected_ids": [
+        17,
+        25
+      ],
+      "returned_ids": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "precision_at_5": 0.0,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q104",
+      "query": "Những hồ sơ nào bắt buộc nộp bảng điểm có xác nhận của trường hoặc khoa?",
+      "expected_ids": [
+        10,
+        11,
+        12,
+        13,
+        24,
+        25,
+        27,
+        29
+      ],
+      "returned_ids": [
+        11,
+        27,
+        13,
+        12,
+        29,
+        24,
+        25,
+        26,
+        10,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "tp": 8,
+      "fp": 11,
+      "fn": 0,
+      "precision": 0.42105263157894735,
+      "recall": 1.0,
+      "f1": 0.5925925925925926,
+      "precision_at_5": 1.0,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q105",
+      "query": "Em chưa đạt giải cuộc thi nào, có quỹ nào ghi giấy chứng nhận giải thưởng chỉ nộp khi có không?",
+      "expected_ids": [
+        10
+      ],
+      "returned_ids": [
+        10,
+        27
+      ],
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6666666666666666,
+      "precision_at_5": 0.2,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q106",
+      "query": "Hồ sơ nào cần viết bài giải thích vì sao mình chọn nghề giáo?",
+      "expected_ids": [
+        11,
+        26,
+        27
+      ],
+      "returned_ids": [
+        11,
+        26,
+        27
+      ],
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.6,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q107",
+      "query": "Em muốn học kỹ thuật làm đồ gốm thủ công, có chương trình riêng cho nghề này không?",
+      "expected_ids": [],
+      "returned_ids": [
+        10,
+        22,
+        26,
+        21,
+        11
+      ],
+      "tp": 0,
+      "fp": 5,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "precision_at_5": null,
+      "no_match_correct": false
+    },
+    {
+      "query_id": "Q108",
+      "query": "Có học bổng dành riêng cho người muốn trở thành trọng tài bóng đá không?",
+      "expected_ids": [],
+      "returned_ids": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "precision_at_5": null,
+      "no_match_correct": true
+    },
+    {
+      "query_id": "Q109",
+      "query": "Mình muốn theo ngành địa chất để nghiên cứu cấu tạo đá và khoáng vật.",
+      "expected_ids": [],
+      "returned_ids": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "precision_at_5": null,
+      "no_match_correct": true
+    },
+    {
+      "query_id": "Q110",
+      "query": "Tân sinh viên có điểm GPA 2.2 thì có học bổng nào đáp ứng cả năm học lẫn mức điểm này không?",
+      "expected_ids": [],
+      "returned_ids": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "precision_at_5": null,
+      "no_match_correct": true
+    }
+  ],
+  "draft_labels": false
+}

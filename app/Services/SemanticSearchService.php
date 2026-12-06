@@ -6,117 +6,78 @@ namespace App\Services;
 
 class SemanticSearchService
 {
-    public static function search(
-        string $query,
-        array $scholarships
-    ): ?array {
-        if (trim($query) === '' || empty($scholarships)) {
+    // Dùng cùng đường xử lý cho website và đánh giá trên snapshot.
+    public static function rankedSearch(string $query, array $scholarships): ?array
+    {
+        $results = self::search($query, $scholarships);
+        if ($results === null) {
+            return null;
+        }
+        $map = [];
+        foreach ($scholarships as $item) {
+            $map[(int) $item['scholarship_id']] = $item;
+        }
+        $ranked = [];
+        foreach ($results as $result) {
+            $id = (int) ($result['scholarship_id'] ?? 0);
+            if (isset($map[$id])) {
+                $ranked[$id] = $map[$id];
+            }
+        }
+        return array_values($ranked);
+    }
+
+    public static function search(string $query, array $scholarships): ?array
+    {
+        if (trim($query) === '' || !$scholarships) {
             return [];
         }
-
-        // 1. Chuẩn bị dữ liệu học bổng cho MiniLM
         $items = [];
-
-        foreach ($scholarships as $scholarship) {
-            $id = (int) ($scholarship['scholarship_id'] ?? 0);
-
-            if ($id <= 0) {
-                continue;
-            }
-
-            $text = implode('. ', array_filter([
-                trim((string) ($scholarship['scholarship_name'] ?? '')),
-                trim((string) ($scholarship['required_major'] ?? '')),
-                trim((string) ($scholarship['description'] ?? '')),
-            ], static fn($value) => $value !== ''));
-
-            if ($text === '') {
-                continue;
-            }
-
+        foreach ($scholarships as $s) {
+            $id = (int) ($s['scholarship_id'] ?? 0);
+            if ($id <= 0) continue;
             $items[] = [
                 'scholarship_id' => $id,
-                'text' => $text,
-                'name' => trim((string) ($scholarship['scholarship_name'] ?? '')),
-                'major' => trim((string) ($scholarship['required_major'] ?? '')),
-                'description' => trim((string) ($scholarship['description'] ?? '')),
+                'name' => (string) ($s['scholarship_name'] ?? ''),
+                'major' => (string) ($s['required_major'] ?? ''),
+                'description' => (string) ($s['description'] ?? ''),
+                'provider' => (string) ($s['provider_name'] ?? ''),
+                'required_gpa' => $s['required_gpa'] ?? null,
+                'required_year' => $s['required_year'] ?? null,
+                'documents' => array_map(static fn(array $d): array => [
+                    'document_name' => (string) ($d['document_name'] ?? ''),
+                    'description' => (string) ($d['description'] ?? ''),
+                    'is_required' => (bool) ($d['is_required'] ?? false),
+                ], $s['documents'] ?? []),
             ];
         }
-
-        if (!$items) {
-            return [];
-        }
-
-        $json = json_encode(
-            [
-                'query' => $query,
-                'scholarships' => $items,
-            ],
-            JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE
-        );
-
-        if ($json === false) {
-            return null;
-        }
-
-        // 2. Kết nối Python Worker trên máy cá nhân
-        $socket = @stream_socket_client(
-            'tcp://127.0.0.1:18765',
-            $errorCode,
-            $errorMessage,
-            2
-        );
-
+        if (!$items) return [];
+        $json = json_encode(['query' => trim($query), 'scholarships' => $items],
+            JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+        if ($json === false || strlen($json) > 8 * 1024 * 1024) return null;
+        $socket = @stream_socket_client('tcp://127.0.0.1:18765', $errno, $error, 2);
         if ($socket === false) {
-            error_log(
-                'Semantic worker unavailable: ' . $errorMessage
-            );
+            error_log('Semantic worker unavailable: ' . $error);
             return null;
         }
-
         try {
-            // Giới hạn thời gian chờ đọc/ghi
-            stream_set_timeout($socket, 5);
-
-            // 3. Gửi JSON UTF-8 đến Python Worker
+            stream_set_timeout($socket, 25);
             $payload = $json . "\n";
-            $length = strlen($payload);
             $written = 0;
-
-            while ($written < $length) {
-                $bytes = @fwrite(
-                    $socket,
-                    substr($payload, $written)
-                );
-
-                if ($bytes === false || $bytes === 0) {
-                    error_log('Semantic worker: write failed');
-                    return null;
-                }
-
+            while ($written < strlen($payload)) {
+                $bytes = @fwrite($socket, substr($payload, $written));
+                if ($bytes === false || $bytes === 0) return null;
                 $written += $bytes;
             }
-
-            // 4. Nhận kết quả JSON từ Worker
-            $response = fgets($socket, 1048576);
-
-            if ($response === false) {
-                error_log('Semantic worker: no response');
+            $response = fgets($socket, 8 * 1024 * 1024 + 1);
+            if ($response === false || !str_ends_with($response, "\n")) return null;
+            $data = json_decode($response, true);
+            if (!is_array($data) || ($data['version'] ?? '') !== 'hybrid-v4.3'
+                || !isset($data['results']) || !is_array($data['results'])) {
+                error_log('Semantic worker: invalid response or wrong worker version');
                 return null;
             }
-
-            $result = json_decode($response, true);
-
-            if (
-                !is_array($result) ||
-                !isset($result['results']) ||
-                !is_array($result['results'])
-            ) {
-                error_log('Semantic worker: invalid response');
-                return null;
-            }
-
-            return $result['results'];
+            return $data['results'];
         } finally {
             fclose($socket);
         }

@@ -1,0 +1,679 @@
+{
+  "queries": 30,
+  "positive_queries": 26,
+  "no_match_queries": 4,
+  "macro_positive": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "precision_at_5": 0.7230769230769231
+  },
+  "no_match_accuracy": 1,
+  "details": [
+    {
+      "query_id": "Q01",
+      "query": "Công nghệ thông tin",
+      "expected_ids": [
+        10,
+        21,
+        22,
+        23,
+        25
+      ],
+      "returned_ids": [
+        25,
+        23,
+        10,
+        22,
+        21
+      ],
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 1.0,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q02",
+      "query": "CNTT",
+      "expected_ids": [
+        10,
+        21,
+        22,
+        23,
+        25
+      ],
+      "returned_ids": [
+        25,
+        23,
+        10,
+        22,
+        21
+      ],
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 1.0,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q03",
+      "query": "hoc bong nganh cong nghe thong tin",
+      "expected_ids": [
+        10,
+        21,
+        22,
+        23,
+        25
+      ],
+      "returned_ids": [
+        25,
+        23,
+        10,
+        22,
+        21
+      ],
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 1.0,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q04",
+      "query": "Học bổng cho sinh viên IT",
+      "expected_ids": [
+        10,
+        21,
+        22,
+        23,
+        25
+      ],
+      "returned_ids": [
+        25,
+        23,
+        10,
+        22,
+        21
+      ],
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 1.0,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q05",
+      "query": "Sinh viên nghèo",
+      "expected_ids": [
+        12,
+        17,
+        24,
+        25
+      ],
+      "returned_ids": [
+        17,
+        12,
+        25,
+        24
+      ],
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.8,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q06",
+      "query": "Thiếu tiền đóng học phí",
+      "expected_ids": [
+        12,
+        17,
+        24,
+        25
+      ],
+      "returned_ids": [
+        17,
+        12,
+        25,
+        24
+      ],
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.8,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q07",
+      "query": "Khó khăn tài chính",
+      "expected_ids": [
+        12,
+        17,
+        24,
+        25
+      ],
+      "returned_ids": [
+        17,
+        12,
+        25,
+        24
+      ],
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.8,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q08",
+      "query": "Gia đình không đủ điều kiện kinh tế",
+      "expected_ids": [
+        12,
+        17,
+        24,
+        25
+      ],
+      "returned_ids": [
+        17,
+        12,
+        25,
+        24
+      ],
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.8,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q09",
+      "query": "Sư phạm",
+      "expected_ids": [
+        11,
+        20,
+        21
+      ],
+      "returned_ids": [
+        21,
+        20,
+        11
+      ],
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.6,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q10",
+      "query": "Học bổng dành cho người muốn làm giáo viên",
+      "expected_ids": [
+        11,
+        20,
+        21
+      ],
+      "returned_ids": [
+        21,
+        20,
+        11
+      ],
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.6,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q11",
+      "query": "hoc bong nganh giao duc",
+      "expected_ids": [
+        11,
+        20,
+        21
+      ],
+      "returned_ids": [
+        21,
+        20,
+        11
+      ],
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.6,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q12",
+      "query": "Học bổng ngoại ngữ",
+      "expected_ids": [
+        13,
+        14,
+        15
+      ],
+      "returned_ids": [
+        15,
+        14,
+        13
+      ],
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.6,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q13",
+      "query": "Sinh viên giỏi tiếng Anh",
+      "expected_ids": [
+        13,
+        14,
+        15
+      ],
+      "returned_ids": [
+        15,
+        14,
+        13
+      ],
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.6,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q14",
+      "query": "Có năng lực ngoại ngữ",
+      "expected_ids": [
+        13,
+        14,
+        15
+      ],
+      "returned_ids": [
+        15,
+        14,
+        13
+      ],
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.6,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q15",
+      "query": "Học bổng cho nữ sinh",
+      "expected_ids": [
+        19
+      ],
+      "returned_ids": [
+        19
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.2,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q16",
+      "query": "Con gái học đại học có học bổng riêng không",
+      "expected_ids": [
+        19
+      ],
+      "returned_ids": [
+        19
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.2,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q17",
+      "query": "Học bổng sinh viên năm nhất",
+      "expected_ids": [
+        12,
+        15,
+        17,
+        19,
+        24
+      ],
+      "returned_ids": [
+        12,
+        15,
+        17,
+        19,
+        24
+      ],
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 1.0,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q18",
+      "query": "Sinh viên mới vào đại học năm 1",
+      "expected_ids": [
+        12,
+        15,
+        17,
+        19,
+        24
+      ],
+      "returned_ids": [
+        12,
+        15,
+        17,
+        19,
+        24
+      ],
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 1.0,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q19",
+      "query": "GPA 3.0 có học bổng nào",
+      "expected_ids": [
+        15,
+        17,
+        19,
+        20,
+        21,
+        25
+      ],
+      "returned_ids": [
+        15,
+        17,
+        19,
+        20,
+        21,
+        25
+      ],
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 1.0,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q20",
+      "query": "Điểm trung bình 3 trên thang 4",
+      "expected_ids": [
+        15,
+        17,
+        19,
+        20,
+        21,
+        25
+      ],
+      "returned_ids": [
+        15,
+        17,
+        19,
+        20,
+        21,
+        25
+      ],
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 1.0,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q21",
+      "query": "Bright Scholarship",
+      "expected_ids": [
+        12,
+        17,
+        18,
+        19
+      ],
+      "returned_ids": [
+        18,
+        12,
+        19,
+        17
+      ],
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.8,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q22",
+      "query": "Học bổng của Bright Scholarship",
+      "expected_ids": [
+        12,
+        17,
+        18,
+        19
+      ],
+      "returned_ids": [
+        18,
+        12,
+        19,
+        17
+      ],
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.8,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q23",
+      "query": "Lãnh đạo trẻ",
+      "expected_ids": [
+        13
+      ],
+      "returned_ids": [
+        13
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.2,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q24",
+      "query": "Phát triển kỹ năng lãnh đạo",
+      "expected_ids": [
+        13
+      ],
+      "returned_ids": [
+        13
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.2,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q25",
+      "query": "Minh chứng hoạt động tình nguyện không bắt buộc",
+      "expected_ids": [
+        11,
+        12,
+        24,
+        29
+      ],
+      "returned_ids": [
+        12,
+        24,
+        29,
+        11
+      ],
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.8,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q26",
+      "query": "Giấy chứng nhận hoạt động xã hội tùy chọn",
+      "expected_ids": [
+        11,
+        12,
+        24,
+        29
+      ],
+      "returned_ids": [
+        12,
+        24,
+        29,
+        11
+      ],
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.8,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q27",
+      "query": "Sửa chữa xe máy",
+      "expected_ids": [],
+      "returned_ids": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "precision_at_5": null,
+      "no_match_correct": true
+    },
+    {
+      "query_id": "Q28",
+      "query": "Học bổng ngành nha khoa",
+      "expected_ids": [],
+      "returned_ids": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "precision_at_5": null,
+      "no_match_correct": true
+    },
+    {
+      "query_id": "Q29",
+      "query": "Học bổng đào tạo phi công",
+      "expected_ids": [],
+      "returned_ids": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "precision_at_5": null,
+      "no_match_correct": true
+    },
+    {
+      "query_id": "Q30",
+      "query": "Học bổng ngành thú y",
+      "expected_ids": [],
+      "returned_ids": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "precision_at_5": null,
+      "no_match_correct": true
+    }
+  ],
+  "draft_labels": true
+}

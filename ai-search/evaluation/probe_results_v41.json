@@ -1,0 +1,759 @@
+{
+    "snapshot_date": "2026-12-06",
+    "corpus_sha256": "04904721018a77293ee4ba58003af5078f1453e97718e0a34ddbddd291b59ca3",
+    "queries": [
+        {
+            "query": "Em mê viết ứng dụng trên điện thoại, có chương trình nào phù hợp không?",
+            "seconds": 0.04899191856384277,
+            "results": [
+                {
+                    "scholarship_id": 22,
+                    "score": 0.42776604064048396,
+                    "semantic": 0.4635918706655502,
+                    "lexical_coverage": 0.06989946880643907,
+                    "exact": false,
+                    "topic_evidence": true,
+                    "field_scores": {
+                        "name": 0.28162038922309873,
+                        "major": 0.4450323954224586,
+                        "description": 0.4635918706655502,
+                        "provider": 0.3107134968042374,
+                        "doc_name": 0.39086648225784304,
+                        "doc_description": 0.24181249737739563,
+                        "required_doc_name": 0.39086648225784304,
+                        "required_doc_description": 0.24181249737739563
+                    },
+                    "best_field": 0.4635918706655502,
+                    "reason": "topic_evidence",
+                    "contrast": 0,
+                    "scholarship_name": "Học bổng Lập trình viên Tương lai 2027"
+                }
+            ]
+        },
+        {
+            "query": "Mình muốn học cách để máy tính tự rút kinh nghiệm từ dữ liệu",
+            "seconds": 0.08888912200927734,
+            "results": [
+                {
+                    "scholarship_id": 23,
+                    "score": 0.539598743425739,
+                    "semantic": 0.6387616902589799,
+                    "lexical_coverage": 0.3984516321963674,
+                    "exact": false,
+                    "topic_evidence": false,
+                    "field_scores": {
+                        "name": 0.2860832139849663,
+                        "major": 0.6387616902589798,
+                        "description": 0.5236511886119842,
+                        "provider": 0.24351836517453193,
+                        "doc_name": 0.2199213795363903,
+                        "doc_description": 0.35200862437486646,
+                        "required_doc_name": 0.2199213795363903,
+                        "required_doc_description": 0.35200862437486646
+                    },
+                    "best_field": 0.6387616902589798,
+                    "reason": "semantic",
+                    "contrast": 0.34825297212928547,
+                    "scholarship_name": "Học bổng Nghiên cứu AI và Dữ liệu 2027"
+                }
+            ]
+        },
+        {
+            "query": "Ba mẹ làm thuê không ổn định, em lo không đủ khả năng tiếp tục đi học",
+            "seconds": 0.10378098487854004,
+            "results": [
+                {
+                    "scholarship_id": 17,
+                    "score": 0.3440269152206324,
+                    "semantic": 0.46550308465957646,
+                    "lexical_coverage": 0.04432347132868672,
+                    "exact": false,
+                    "topic_evidence": false,
+                    "field_scores": {
+                        "name": 0.0689178004860878,
+                        "major": 0,
+                        "description": 0.4655030846595764,
+                        "provider": 0,
+                        "doc_name": 0.03421024670824409,
+                        "doc_description": 0.10359788127243519,
+                        "required_doc_name": 0.03421024670824409,
+                        "required_doc_description": 0.10359788127243519
+                    },
+                    "best_field": 0.4655030846595764,
+                    "reason": "semantic",
+                    "contrast": 0.305476644063294,
+                    "scholarship_name": "Học bổng Tiếp sức Sinh viên Vượt khó 2026"
+                }
+            ]
+        },
+        {
+            "query": "Em dự định sau này làm nghề đứng lớp",
+            "seconds": 0.0347590446472168,
+            "results": [
+                {
+                    "scholarship_id": 11,
+                    "score": 0.53942543316694,
+                    "semantic": 0.5956681966781616,
+                    "lexical_coverage": 0.15272165779331867,
+                    "exact": false,
+                    "topic_evidence": true,
+                    "field_scores": {
+                        "name": 0.4534986019134521,
+                        "major": 0.5956681966781616,
+                        "description": 0.5157285332679749,
+                        "provider": 0.5665594339370728,
+                        "doc_name": 0.5137921571731567,
+                        "doc_description": 0.4439328610897064,
+                        "required_doc_name": 0.5137921571731567,
+                        "required_doc_description": 0.4439328610897064
+                    },
+                    "best_field": 0.5956681966781616,
+                    "reason": "topic_evidence",
+                    "contrast": 0.08100342996120458,
+                    "scholarship_name": "Học bổng Ươm mầm Sư phạm Tương lai 2026"
+                },
+                {
+                    "scholarship_id": 21,
+                    "score": 0.4823532842166225,
+                    "semantic": 0.514664766716957,
+                    "lexical_coverage": 0.15897326090206731,
+                    "exact": false,
+                    "topic_evidence": true,
+                    "field_scores": {
+                        "name": 0.522820770740509,
+                        "major": 0.4018666744232177,
+                        "description": 0.45622920989990234,
+                        "provider": 0.5665594339370728,
+                        "doc_name": 0.2774037718772888,
+                        "doc_description": 0.4887452721595764,
+                        "required_doc_name": 0.2774037718772888,
+                        "required_doc_description": 0.4887452721595764
+                    },
+                    "best_field": 0.5123643553256988,
+                    "reason": "topic_evidence",
+                    "contrast": 0,
+                    "scholarship_name": "Học bổng Sáng tạo Giáo dục 2026"
+                },
+                {
+                    "scholarship_id": 20,
+                    "score": 0.4149967265129089,
+                    "semantic": 0.4652732312679291,
+                    "lexical_coverage": 0,
+                    "exact": false,
+                    "topic_evidence": true,
+                    "field_scores": {
+                        "name": 0.4010448157787323,
+                        "major": 0.43980103731155396,
+                        "description": 0.4652732312679291,
+                        "provider": 0.5665594339370728,
+                        "doc_name": 0.2774037718772888,
+                        "doc_description": 0.4887452721595764,
+                        "required_doc_name": 0.2774037718772888,
+                        "required_doc_description": 0.4887452721595764
+                    },
+                    "best_field": 0.4652732312679291,
+                    "reason": "topic_evidence",
+                    "contrast": -0.04939153544902797,
+                    "scholarship_name": "Học bổng Nhà giáo Tương lai 2027"
+                }
+            ]
+        },
+        {
+            "query": "Có suất tài trợ riêng cho bạn nữ đang học đại học không?",
+            "seconds": 0.033987998962402344,
+            "results": [
+                {
+                    "scholarship_id": 19,
+                    "score": 0.4234836051682364,
+                    "semantic": 0.413731986284256,
+                    "lexical_coverage": 0.22798287521786023,
+                    "exact": false,
+                    "topic_evidence": true,
+                    "field_scores": {
+                        "name": 0.34224367849528786,
+                        "major": 0,
+                        "description": 0.413731986284256,
+                        "provider": 0.41913650184869766,
+                        "doc_name": 0.43251661956310267,
+                        "doc_description": 0.4096181690692901,
+                        "required_doc_name": 0.43251661956310267,
+                        "required_doc_description": 0.4096181690692901
+                    },
+                    "best_field": 0.413731986284256,
+                    "reason": "topic_evidence",
+                    "contrast": 0,
+                    "scholarship_name": "Học bổng Nữ sinh Tỏa sáng 2026"
+                }
+            ]
+        },
+        {
+            "query": "Mình muốn học một kỳ ở một quốc gia khác",
+            "seconds": 0.03143715858459473,
+            "results": [
+                {
+                    "scholarship_id": 16,
+                    "score": 0.5352279754855928,
+                    "semantic": 0.5965229481458664,
+                    "lexical_coverage": 0.12865726410284523,
+                    "exact": false,
+                    "topic_evidence": true,
+                    "field_scores": {
+                        "name": 0.4528918892145157,
+                        "major": 0,
+                        "description": 0.5965229481458664,
+                        "provider": 0.5295551344752312,
+                        "doc_name": 0.22691109851002694,
+                        "doc_description": 0.32872255742549894,
+                        "required_doc_name": 0.22691109851002694,
+                        "required_doc_description": 0.32872255742549894
+                    },
+                    "best_field": 0.5965229481458664,
+                    "reason": "topic_evidence",
+                    "contrast": 0,
+                    "scholarship_name": "Học bổng Hành trình Du học 2027"
+                }
+            ]
+        },
+        {
+            "query": "Em muốn học cách quản lý và dẫn dắt một nhóm người",
+            "seconds": 0.1119699478149414,
+            "results": [
+                {
+                    "scholarship_id": 13,
+                    "score": 0.4098200701180608,
+                    "semantic": 0.5053938746452331,
+                    "lexical_coverage": 0.2296824018674651,
+                    "exact": false,
+                    "topic_evidence": false,
+                    "field_scores": {
+                        "name": 0.3876542314887047,
+                        "major": 0.06832009926438332,
+                        "description": 0.5053938746452331,
+                        "provider": 0.34658006280660625,
+                        "doc_name": 0.5880919218063354,
+                        "doc_description": 0.5510289371013641,
+                        "required_doc_name": 0.5880919218063354,
+                        "required_doc_description": 0.5510289371013641
+                    },
+                    "best_field": 0.5053938746452331,
+                    "reason": "semantic",
+                    "contrast": 0.08497868180274964,
+                    "scholarship_name": "Học bổng Lãnh đạo Trẻ Toàn cầu 2026"
+                },
+                {
+                    "scholarship_id": 29,
+                    "score": 0.38196495139190273,
+                    "semantic": 0.46670620974779126,
+                    "lexical_coverage": 0.2296824018674651,
+                    "exact": false,
+                    "topic_evidence": false,
+                    "field_scores": {
+                        "name": 0.2547442436218262,
+                        "major": 0.06832009926438332,
+                        "description": 0.39079772531986234,
+                        "provider": 0.1791001871228218,
+                        "doc_name": 0.5880919218063354,
+                        "doc_description": 0.5729656040668487,
+                        "required_doc_name": 0.5880919218063354,
+                        "required_doc_description": 0.5729656040668487
+                    },
+                    "best_field": 0.48811629509925836,
+                    "reason": "semantic",
+                    "contrast": 0.04629101690530779,
+                    "scholarship_name": "DH Talent Scholarship"
+                },
+                {
+                    "scholarship_id": 27,
+                    "score": 0.35866228676195994,
+                    "semantic": 0.4865192949771881,
+                    "lexical_coverage": 0.04184197189192256,
+                    "exact": false,
+                    "topic_evidence": false,
+                    "field_scores": {
+                        "name": 0.4865192949771881,
+                        "major": 0.3225876271724701,
+                        "description": 0.4865192949771881,
+                        "provider": 0.1791001871228218,
+                        "doc_name": 0.38427145332098006,
+                        "doc_description": 0.40937920957803725,
+                        "required_doc_name": 0.38427145332098006,
+                        "required_doc_description": 0.40937920957803725
+                    },
+                    "best_field": 0.4865192949771881,
+                    "reason": "semantic",
+                    "contrast": 0.06610410213470463,
+                    "scholarship_name": "Học bổng Cùng bạn phát triển"
+                },
+                {
+                    "scholarship_id": 11,
+                    "score": 0.35712962961550604,
+                    "semantic": 0.4843906044960022,
+                    "lexical_coverage": 0.04184197189192256,
+                    "exact": false,
+                    "topic_evidence": false,
+                    "field_scores": {
+                        "name": 0.21055756881833076,
+                        "major": 0.4843906044960022,
+                        "description": 0.4010989010334015,
+                        "provider": 0.3424059599637985,
+                        "doc_name": 0.4529781475663185,
+                        "doc_description": 0.4776376605033874,
+                        "required_doc_name": 0.4529781475663185,
+                        "required_doc_description": 0.40937920957803725
+                    },
+                    "best_field": 0.4843906044960022,
+                    "reason": "semantic",
+                    "contrast": 0.06397541165351872,
+                    "scholarship_name": "Học bổng Ươm mầm Sư phạm Tương lai 2026"
+                },
+                {
+                    "scholarship_id": 17,
+                    "score": 0.34801680195685275,
+                    "semantic": 0.4717338994145393,
+                    "lexical_coverage": 0.04184197189192256,
+                    "exact": false,
+                    "topic_evidence": false,
+                    "field_scores": {
+                        "name": 0.19191387072205543,
+                        "major": 0,
+                        "description": 0.4717338994145393,
+                        "provider": 0.2729532927274704,
+                        "doc_name": 0.2807241231203079,
+                        "doc_description": 0.33718251734972,
+                        "required_doc_name": 0.2807241231203079,
+                        "required_doc_description": 0.33718251734972
+                    },
+                    "best_field": 0.4717338994145393,
+                    "reason": "semantic",
+                    "contrast": 0.05131870657205584,
+                    "scholarship_name": "Học bổng Tiếp sức Sinh viên Vượt khó 2026"
+                }
+            ]
+        },
+        {
+            "query": "Em năm 4, GPA 3.2, có cơ hội nào không?",
+            "seconds": 0.024934053421020508,
+            "results": [
+                {
+                    "scholarship_id": 14,
+                    "score": 1,
+                    "reason": "numeric_filter",
+                    "scholarship_name": "Học bổng Hội nhập Quốc tế 2027"
+                },
+                {
+                    "scholarship_id": 15,
+                    "score": 1,
+                    "reason": "numeric_filter",
+                    "scholarship_name": "Học bổng Ngoại ngữ Xuất sắc 2026"
+                },
+                {
+                    "scholarship_id": 17,
+                    "score": 1,
+                    "reason": "numeric_filter",
+                    "scholarship_name": "Học bổng Tiếp sức Sinh viên Vượt khó 2026"
+                },
+                {
+                    "scholarship_id": 18,
+                    "score": 1,
+                    "reason": "numeric_filter",
+                    "scholarship_name": "Học bổng Chắp cánh Tài năng Trẻ 2027"
+                },
+                {
+                    "scholarship_id": 19,
+                    "score": 1,
+                    "reason": "numeric_filter",
+                    "scholarship_name": "Học bổng Nữ sinh Tỏa sáng 2026"
+                },
+                {
+                    "scholarship_id": 20,
+                    "score": 1,
+                    "reason": "numeric_filter",
+                    "scholarship_name": "Học bổng Nhà giáo Tương lai 2027"
+                },
+                {
+                    "scholarship_id": 21,
+                    "score": 1,
+                    "reason": "numeric_filter",
+                    "scholarship_name": "Học bổng Sáng tạo Giáo dục 2026"
+                },
+                {
+                    "scholarship_id": 22,
+                    "score": 1,
+                    "reason": "numeric_filter",
+                    "scholarship_name": "Học bổng Lập trình viên Tương lai 2027"
+                },
+                {
+                    "scholarship_id": 25,
+                    "score": 1,
+                    "reason": "numeric_filter",
+                    "scholarship_name": "Học bổng Tiếp sức Công nghệ Trẻ"
+                }
+            ]
+        },
+        {
+            "query": "Em có thể xin thầy cô viết giấy giới thiệu, có chương trình nào cần không?",
+            "seconds": 0.055258989334106445,
+            "results": [
+                {
+                    "scholarship_id": 13,
+                    "score": 0.5098261511539838,
+                    "semantic": 0.6612175822257996,
+                    "lexical_coverage": 0.16874745975704034,
+                    "exact": false,
+                    "topic_evidence": false,
+                    "field_scores": {
+                        "name": 0.3486018225550651,
+                        "major": 0.1158722799271345,
+                        "description": 0.2871417969465256,
+                        "provider": 0.2696103423833847,
+                        "doc_name": 0.6612175822257996,
+                        "doc_description": 0.6520253360271453,
+                        "required_doc_name": 0.6612175822257996,
+                        "required_doc_description": 0.6520253360271453
+                    },
+                    "best_field": 0.6612175822257996,
+                    "reason": "document_evidence",
+                    "contrast": 0,
+                    "scholarship_name": "Học bổng Lãnh đạo Trẻ Toàn cầu 2026"
+                },
+                {
+                    "scholarship_id": 25,
+                    "score": 0.5098261511539838,
+                    "semantic": 0.6612175822257996,
+                    "lexical_coverage": 0.16874745975704034,
+                    "exact": false,
+                    "topic_evidence": false,
+                    "field_scores": {
+                        "name": 0.3961741417646408,
+                        "major": 0.2615804389119148,
+                        "description": 0.3961741417646408,
+                        "provider": 0.2680493131279945,
+                        "doc_name": 0.6612175822257996,
+                        "doc_description": 0.6520253360271453,
+                        "required_doc_name": 0.6612175822257996,
+                        "required_doc_description": 0.6520253360271453
+                    },
+                    "best_field": 0.6612175822257996,
+                    "reason": "document_evidence",
+                    "contrast": 0,
+                    "scholarship_name": "Học bổng Tiếp sức Công nghệ Trẻ"
+                },
+                {
+                    "scholarship_id": 29,
+                    "score": 0.5098261511539838,
+                    "semantic": 0.6612175822257996,
+                    "lexical_coverage": 0.16874745975704034,
+                    "exact": false,
+                    "topic_evidence": false,
+                    "field_scores": {
+                        "name": 0.2543263234198093,
+                        "major": 0.1158722799271345,
+                        "description": 0.3323291465640068,
+                        "provider": 0.07817151402123272,
+                        "doc_name": 0.6612175822257996,
+                        "doc_description": 0.6520253360271453,
+                        "required_doc_name": 0.6612175822257996,
+                        "required_doc_description": 0.6520253360271453
+                    },
+                    "best_field": 0.6612175822257996,
+                    "reason": "document_evidence",
+                    "contrast": 0,
+                    "scholarship_name": "DH Talent Scholarship"
+                }
+            ]
+        },
+        {
+            "query": "Hồ sơ nào yêu cầu nộp bản chụp thẻ đang học ở trường?",
+            "seconds": 0.05461597442626953,
+            "results": [
+                {
+                    "scholarship_id": 27,
+                    "score": 0.4944185809296745,
+                    "semantic": 0.6556435836672783,
+                    "lexical_coverage": 0.11177600344617104,
+                    "exact": false,
+                    "topic_evidence": false,
+                    "field_scores": {
+                        "name": 0.23963401168584822,
+                        "major": 0.20651733726263047,
+                        "description": 0.23963401168584822,
+                        "provider": 0.15165769979357718,
+                        "doc_name": 0.640334352850914,
+                        "doc_description": 0.8342378199100494,
+                        "required_doc_name": 0.640334352850914,
+                        "required_doc_description": 0.8342378199100494
+                    },
+                    "best_field": 0.6840750123262405,
+                    "reason": "document_evidence",
+                    "contrast": 0,
+                    "scholarship_name": "Học bổng Cùng bạn phát triển"
+                },
+                {
+                    "scholarship_id": 26,
+                    "score": 0.49323509680632477,
+                    "semantic": 0.6556435836672783,
+                    "lexical_coverage": 0.10585858282942218,
+                    "exact": false,
+                    "topic_evidence": false,
+                    "field_scores": {
+                        "name": 0.23651804998517037,
+                        "major": 0.1681275311857462,
+                        "description": 0.23651804998517037,
+                        "provider": 0.16881162151694296,
+                        "doc_name": 0.640334352850914,
+                        "doc_description": 0.8342378199100494,
+                        "required_doc_name": 0.640334352850914,
+                        "required_doc_description": 0.8342378199100494
+                    },
+                    "best_field": 0.6840750123262405,
+                    "reason": "document_evidence",
+                    "contrast": 0,
+                    "scholarship_name": "Học bổng Tiếp sức Tài năng Công nghệ"
+                },
+                {
+                    "scholarship_id": 29,
+                    "score": 0.48339593474189224,
+                    "semantic": 0.640334352850914,
+                    "lexical_coverage": 0.11177600344617104,
+                    "exact": false,
+                    "topic_evidence": false,
+                    "field_scores": {
+                        "name": 0.3219156265258789,
+                        "major": 0.0970079131424427,
+                        "description": 0.24895340874791144,
+                        "provider": 0.15165769979357718,
+                        "doc_name": 0.640334352850914,
+                        "doc_description": 0.640334352850914,
+                        "required_doc_name": 0.640334352850914,
+                        "required_doc_description": 0.640334352850914
+                    },
+                    "best_field": 0.640334352850914,
+                    "reason": "document_evidence",
+                    "contrast": -0.015309230816364261,
+                    "scholarship_name": "DH Talent Scholarship"
+                }
+            ]
+        },
+        {
+            "query": "Em có kinh nghiệm tham gia đề tài ở phòng thí nghiệm, có học bổng phù hợp không?",
+            "seconds": 0.08387398719787598,
+            "results": [
+                {
+                    "scholarship_id": 29,
+                    "score": 0.521308606845059,
+                    "semantic": 0.5314118057489395,
+                    "lexical_coverage": 0.2934605335291129,
+                    "exact": false,
+                    "topic_evidence": true,
+                    "field_scores": {
+                        "name": 0.263191382586956,
+                        "major": 0.12976869866251944,
+                        "description": 0.5314118057489395,
+                        "provider": 0.07727940157055854,
+                        "doc_name": 0.5507561653852463,
+                        "doc_description": 0.5507561653852463,
+                        "required_doc_name": 0.5507561653852463,
+                        "required_doc_description": 0.5507561653852463
+                    },
+                    "best_field": 0.5314118057489395,
+                    "reason": "topic_evidence",
+                    "contrast": 0.15675866901874547,
+                    "scholarship_name": "DH Talent Scholarship"
+                },
+                {
+                    "scholarship_id": 21,
+                    "score": 0.3793250138759613,
+                    "semantic": 0.4157291859388351,
+                    "lexical_coverage": 0,
+                    "exact": false,
+                    "topic_evidence": true,
+                    "field_scores": {
+                        "name": 0.23808226510882377,
+                        "major": 0.32894179373979565,
+                        "description": 0.4157291859388351,
+                        "provider": 0.2905003383755684,
+                        "doc_name": 0.22875245288014412,
+                        "doc_description": 0.385752347111702,
+                        "required_doc_name": 0.22875245288014412,
+                        "required_doc_description": 0.385752347111702
+                    },
+                    "best_field": 0.4157291859388351,
+                    "reason": "topic_evidence",
+                    "contrast": 0.04107604920864105,
+                    "scholarship_name": "Học bổng Sáng tạo Giáo dục 2026"
+                },
+                {
+                    "scholarship_id": 27,
+                    "score": 0.37815670919526123,
+                    "semantic": 0.3868450403213501,
+                    "lexical_coverage": 0.09814140081944599,
+                    "exact": false,
+                    "topic_evidence": true,
+                    "field_scores": {
+                        "name": 0.3868450403213501,
+                        "major": 0.28993088752031326,
+                        "description": 0.3868450403213501,
+                        "provider": 0.07727940157055854,
+                        "doc_name": 0.5507561653852463,
+                        "doc_description": 0.5507561653852463,
+                        "required_doc_name": 0.38780248910188675,
+                        "required_doc_description": 0.34565941989421844
+                    },
+                    "best_field": 0.3868450403213501,
+                    "reason": "topic_evidence",
+                    "contrast": 0.012191903591156017,
+                    "scholarship_name": "Học bổng Cùng bạn phát triển"
+                },
+                {
+                    "scholarship_id": 23,
+                    "score": 0.36480492295501205,
+                    "semantic": 0.3606117516756058,
+                    "lexical_coverage": 0.12582230874287947,
+                    "exact": false,
+                    "topic_evidence": true,
+                    "field_scores": {
+                        "name": 0.25977097153663636,
+                        "major": 0.34199579805135727,
+                        "description": 0.3606117516756058,
+                        "provider": 0.25904993861913683,
+                        "doc_name": 0.22875245288014412,
+                        "doc_description": 0.385752347111702,
+                        "required_doc_name": 0.22875245288014412,
+                        "required_doc_description": 0.385752347111702
+                    },
+                    "best_field": 0.3606117516756058,
+                    "reason": "topic_evidence",
+                    "contrast": -0.014041385054588296,
+                    "scholarship_name": "Học bổng Nghiên cứu AI và Dữ liệu 2027"
+                },
+                {
+                    "scholarship_id": 26,
+                    "score": 0.3583937573330344,
+                    "semantic": 0.3624612331390381,
+                    "lexical_coverage": 0.08710834736463464,
+                    "exact": false,
+                    "topic_evidence": true,
+                    "field_scores": {
+                        "name": 0.36246123313903805,
+                        "major": 0,
+                        "description": 0.36246123313903805,
+                        "provider": 0.25904993861913683,
+                        "doc_name": 0.5507561653852463,
+                        "doc_description": 0.5507561653852463,
+                        "required_doc_name": 0.38780248910188675,
+                        "required_doc_description": 0.34565941989421844
+                    },
+                    "best_field": 0.36246123313903805,
+                    "reason": "topic_evidence",
+                    "contrast": -0.012191903591155961,
+                    "scholarship_name": "Học bổng Tiếp sức Tài năng Công nghệ"
+                },
+                {
+                    "scholarship_id": 25,
+                    "score": 0.34744237867503974,
+                    "semantic": 0.3078646325618029,
+                    "lexical_coverage": 0.22889921615270806,
+                    "exact": false,
+                    "topic_evidence": true,
+                    "field_scores": {
+                        "name": 0.2905440255999565,
+                        "major": 0.22718150094151496,
+                        "description": 0.2905440255999565,
+                        "provider": 0.25904993861913683,
+                        "doc_name": 0.5507561653852463,
+                        "doc_description": 0.5507561653852463,
+                        "required_doc_name": 0.30097331702709196,
+                        "required_doc_description": 0.4009614512324333
+                    },
+                    "best_field": 0.312749931961298,
+                    "reason": "topic_evidence",
+                    "contrast": -0.06678850416839116,
+                    "scholarship_name": "Học bổng Tiếp sức Công nghệ Trẻ"
+                }
+            ]
+        },
+        {
+            "query": "Có chương trình nào tài trợ cho người học thiết kế tàu ngầm không?",
+            "seconds": 0.0843968391418457,
+            "results": []
+        },
+        {
+            "query": "Tôi muốn học nghề sửa đồng hồ cơ",
+            "seconds": 0.0808560848236084,
+            "results": [
+                {
+                    "scholarship_id": 26,
+                    "score": 0.39659546453628197,
+                    "semantic": 0.4891084223985672,
+                    "lexical_coverage": 0.22218700204656797,
+                    "exact": false,
+                    "topic_evidence": false,
+                    "field_scores": {
+                        "name": 0.4891084223985672,
+                        "major": 0.03905624039471149,
+                        "description": 0.4891084223985672,
+                        "provider": 0.27168949991464614,
+                        "doc_name": 0.30591687113046645,
+                        "doc_description": 0.3363025844097137,
+                        "required_doc_name": 0.30591687113046645,
+                        "required_doc_description": 0.3363025844097137
+                    },
+                    "best_field": 0.4891084223985672,
+                    "reason": "semantic",
+                    "contrast": 0.1971543997526169,
+                    "scholarship_name": "Học bổng Tiếp sức Tài năng Công nghệ"
+                },
+                {
+                    "scholarship_id": 24,
+                    "score": 0.3206035606527328,
+                    "semantic": 0.4452827231287956,
+                    "lexical_coverage": 0,
+                    "exact": false,
+                    "topic_evidence": false,
+                    "field_scores": {
+                        "name": 0.4509161293506622,
+                        "major": 0.23712004125118255,
+                        "description": 0.44369381368160243,
+                        "provider": 0.27168949991464614,
+                        "doc_name": 0.3005005463957786,
+                        "doc_description": 0.12705775909125805,
+                        "required_doc_name": 0.3005005463957786,
+                        "required_doc_description": 0.061859598942100996
+                    },
+                    "best_field": 0.44369381368160243,
+                    "reason": "semantic",
+                    "contrast": 0.15332870048284525,
+                    "scholarship_name": "Học bổng Tiếp sức Tài năng"
+                }
+            ]
+        },
+        {
+            "query": "Em đang học nghề cắt tóc, có suất nào dành riêng cho ngành này không?",
+            "seconds": 0.07312703132629395,
+            "results": [
+                {
+                    "scholarship_id": 27,
+                    "score": 0.33370244205466043,
+                    "semantic": 0.44033296853303905,
+                    "lexical_coverage": 0.08331352355436158,
+                    "exact": false,
+                    "topic_evidence": false,
+                    "field_scores": {
+                        "name": 0.44033296853303905,
+                        "major": 0.29997626394033433,
+                        "description": 0.44033296853303905,
+                        "provider": 0.08189292456954718,
+                        "doc_name": 0.31934068799018855,
+                        "doc_description": 0.2816780894994736,
+                        "required_doc_name": 0.31934068799018855,
+                        "required_doc_description": 0.2816780894994736
+                    },
+                    "best_field": 0.44033296853303905,
+                    "reason": "semantic",
+                    "contrast": 0.20865257907629006,
+                    "scholarship_name": "Học bổng Cùng bạn phát triển"
+                }
+            ]
+        }
+    ]
+}

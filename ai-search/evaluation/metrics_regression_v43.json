@@ -1,0 +1,396 @@
+{
+  "queries": 20,
+  "positive_queries": 15,
+  "no_match_queries": 5,
+  "macro_positive": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "precision_at_5": 0.37333333333333335
+  },
+  "no_match_accuracy": 0.6,
+  "details": [
+    {
+      "query_id": "Q71",
+      "query": "Mình muốn vừa học vừa có dịp thực tập ở công ty công nghệ.",
+      "expected_ids": [
+        10
+      ],
+      "returned_ids": [
+        10
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.2,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q72",
+      "query": "Em đã tự làm một website nhỏ, có quỹ nào coi trọng sản phẩm tự xây dựng không?",
+      "expected_ids": [
+        22
+      ],
+      "returned_ids": [
+        22
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.2,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q73",
+      "query": "Em thích làm mô hình dự đoán bằng dữ liệu, muốn theo hướng máy tự học.",
+      "expected_ids": [
+        23
+      ],
+      "returned_ids": [
+        23
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.2,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q74",
+      "query": "Em muốn thử đưa công cụ số vào lớp để học sinh dễ hiểu bài hơn.",
+      "expected_ids": [
+        21
+      ],
+      "returned_ids": [
+        21
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.2,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q75",
+      "query": "Em thích tổ chức đội nhóm và muốn rèn cách điều hành một tập thể.",
+      "expected_ids": [
+        13
+      ],
+      "returned_ids": [
+        13
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.2,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q76",
+      "query": "Em dự tính học tiếp bên ngoài Việt Nam, có nguồn hỗ trợ nào phù hợp?",
+      "expected_ids": [
+        16
+      ],
+      "returned_ids": [
+        16
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.2,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q77",
+      "query": "Các bạn là con gái có chương trình tài trợ dành riêng cho mình không?",
+      "expected_ids": [
+        19
+      ],
+      "returned_ids": [
+        19
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.2,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q78",
+      "query": "Hộ cận nghèo phải nộp giấy xác nhận của địa phương ở những chương trình nào?",
+      "expected_ids": [
+        12,
+        24,
+        25
+      ],
+      "returned_ids": [
+        24,
+        25,
+        12
+      ],
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.6,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q79",
+      "query": "Em chưa thi chứng chỉ tiếng Anh, có nơi nào liệt kê chứng chỉ này chỉ để nộp thêm nếu có?",
+      "expected_ids": [
+        10
+      ],
+      "returned_ids": [
+        10
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.2,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q80",
+      "query": "Em có bằng IELTS, nơi nào bắt buộc phải có minh chứng trình độ ngoại ngữ quốc tế?",
+      "expected_ids": [
+        13
+      ],
+      "returned_ids": [
+        13
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.2,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q81",
+      "query": "Người phụ trách câu lạc bộ có thể viết thư tiến cử cho em, hồ sơ nào cần loại thư này?",
+      "expected_ids": [
+        13,
+        25,
+        29
+      ],
+      "returned_ids": [
+        13,
+        25,
+        29
+      ],
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.6,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q82",
+      "query": "Em từng đi Mùa hè xanh, hồ sơ nào cho đính kèm giấy tham gia cộng đồng nhưng không bắt buộc?",
+      "expected_ids": [
+        11,
+        12,
+        24,
+        29
+      ],
+      "returned_ids": [
+        11,
+        24,
+        12,
+        29
+      ],
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.8,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q83",
+      "query": "Sắp hết năm thứ ba, điểm tích lũy của mình 3,5 trên 4. Có thể nộp ở đâu?",
+      "expected_ids": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "returned_ids": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 1.0,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q84",
+      "query": "Mình là tân sinh viên, GPA hiện tại 3.6. Có quỹ nào nhận không?",
+      "expected_ids": [
+        15,
+        17,
+        19
+      ],
+      "returned_ids": [
+        15,
+        17,
+        19
+      ],
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.6,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q85",
+      "query": "Em tìm quỹ không giới hạn ngành học nhưng chú trọng thành tích học tập và đã thực hiện đề tài khoa học.",
+      "expected_ids": [
+        29
+      ],
+      "returned_ids": [
+        29
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.2,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q86",
+      "query": "Em muốn theo nghề chơi đàn violin chuyên nghiệp, có quỹ riêng cho hướng này không?",
+      "expected_ids": [],
+      "returned_ids": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "precision_at_5": null,
+      "no_match_correct": true
+    },
+    {
+      "query_id": "Q87",
+      "query": "Mình cần tài trợ để học cách trồng và chăm sóc cây ăn trái.",
+      "expected_ids": [],
+      "returned_ids": [
+        29,
+        17
+      ],
+      "tp": 0,
+      "fp": 2,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "precision_at_5": null,
+      "no_match_correct": false
+    },
+    {
+      "query_id": "Q88",
+      "query": "Em đang theo hướng phục chế đồ cổ, có nơi nào hỗ trợ ngành đó không?",
+      "expected_ids": [],
+      "returned_ids": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "precision_at_5": null,
+      "no_match_correct": true
+    },
+    {
+      "query_id": "Q89",
+      "query": "Em muốn có suất học nghề làm móng tay.",
+      "expected_ids": [],
+      "returned_ids": [
+        11
+      ],
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "precision_at_5": null,
+      "no_match_correct": false
+    },
+    {
+      "query_id": "Q90",
+      "query": "Điểm trung bình của em 2.4, đang học năm thứ hai, có suất nào đủ điều kiện không?",
+      "expected_ids": [],
+      "returned_ids": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "precision_at_5": null,
+      "no_match_correct": true
+    }
+  ],
+  "draft_labels": false
+}

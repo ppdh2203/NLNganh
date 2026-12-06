@@ -1,0 +1,401 @@
+{
+  "queries": 20,
+  "positive_queries": 15,
+  "no_match_queries": 5,
+  "macro_positive": {
+    "precision": 0.52,
+    "recall": 0.6633333333333333,
+    "f1": 0.5171428571428571,
+    "precision_at_5": 0.25333333333333335
+  },
+  "no_match_accuracy": 0.4,
+  "details": [
+    {
+      "query_id": "Q51",
+      "query": "Em mới nhập học đại học, điểm tích lũy 3,8, có quỹ nào nhận hồ sơ không?",
+      "expected_ids": [
+        12,
+        15,
+        17,
+        19,
+        24
+      ],
+      "returned_ids": [
+        29,
+        12
+      ],
+      "tp": 1,
+      "fp": 1,
+      "fn": 4,
+      "precision": 0.5,
+      "recall": 0.2,
+      "f1": 0.28571428571428575,
+      "precision_at_5": 0.2,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q52",
+      "query": "Đang học năm 2, GPA 3.1 thì xin ở đâu?",
+      "expected_ids": [
+        15,
+        17,
+        19,
+        20,
+        21
+      ],
+      "returned_ids": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "precision_at_5": 0.0,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q53",
+      "query": "Điểm tích lũy của em là 2,7",
+      "expected_ids": [
+        17,
+        25
+      ],
+      "returned_ids": [
+        27
+      ],
+      "tp": 0,
+      "fp": 1,
+      "fn": 2,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "precision_at_5": 0.0,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q54",
+      "query": "Em đang năm 2 và học chính trị học",
+      "expected_ids": [
+        26
+      ],
+      "returned_ids": [
+        26
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.2,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q55",
+      "query": "Em muốn có cơ hội làm dự án thật cùng doanh nghiệp",
+      "expected_ids": [
+        10
+      ],
+      "returned_ids": [
+        10,
+        22,
+        27,
+        11,
+        26
+      ],
+      "tp": 1,
+      "fp": 4,
+      "fn": 0,
+      "precision": 0.2,
+      "recall": 1.0,
+      "f1": 0.33333333333333337,
+      "precision_at_5": 0.2,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q56",
+      "query": "Em đang tìm quỹ giúp người học có cơ hội đi diễn đàn quốc tế",
+      "expected_ids": [
+        13
+      ],
+      "returned_ids": [
+        13,
+        12,
+        29,
+        14,
+        16
+      ],
+      "tp": 1,
+      "fp": 4,
+      "fn": 0,
+      "precision": 0.2,
+      "recall": 1.0,
+      "f1": 0.33333333333333337,
+      "precision_at_5": 0.2,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q57",
+      "query": "Có quỹ nào ưu tiên các bạn học kinh tế và quan hệ quốc tế không?",
+      "expected_ids": [
+        13,
+        29
+      ],
+      "returned_ids": [
+        13,
+        29,
+        12,
+        17,
+        16
+      ],
+      "tp": 2,
+      "fp": 3,
+      "fn": 0,
+      "precision": 0.4,
+      "recall": 1.0,
+      "f1": 0.5714285714285715,
+      "precision_at_5": 0.4,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q58",
+      "query": "Mình có giấy khen đạt giải, nơi nào đòi nộp giấy đó?",
+      "expected_ids": [
+        27
+      ],
+      "returned_ids": [
+        10,
+        27
+      ],
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6666666666666666,
+      "precision_at_5": 0.2,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q59",
+      "query": "Có thể nộp thêm minh chứng đạt giải nhưng không bắt buộc?",
+      "expected_ids": [
+        10
+      ],
+      "returned_ids": [
+        11
+      ],
+      "tp": 0,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "precision_at_5": 0.0,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q60",
+      "query": "Em không có giấy nghiên cứu khoa học, có chương trình nào cho nộp giấy này nếu có thôi?",
+      "expected_ids": [
+        25,
+        26,
+        27
+      ],
+      "returned_ids": [
+        25,
+        26,
+        27
+      ],
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.6,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q61",
+      "query": "Hồ sơ phải viết bài trình bày bằng tiếng Anh",
+      "expected_ids": [
+        13,
+        25
+      ],
+      "returned_ids": [
+        13,
+        10
+      ],
+      "tp": 1,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5,
+      "precision_at_5": 0.2,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q62",
+      "query": "Có quỹ nào yêu cầu viết bài luận về nghề nghiệp mình định theo đuổi?",
+      "expected_ids": [
+        11,
+        26,
+        27
+      ],
+      "returned_ids": [
+        11,
+        26,
+        27
+      ],
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.6,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q63",
+      "query": "Tôi muốn chương trình khuyến khích đổi mới cách dạy ở trường",
+      "expected_ids": [
+        21
+      ],
+      "returned_ids": [
+        21,
+        20
+      ],
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6666666666666666,
+      "precision_at_5": 0.2,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q64",
+      "query": "Nhà em khó xoay xở tiền sinh hoạt và học tập, có quỹ nào hướng đến hoàn cảnh như vậy?",
+      "expected_ids": [
+        12,
+        17,
+        24,
+        25
+      ],
+      "returned_ids": [
+        17
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.25,
+      "f1": 0.4,
+      "precision_at_5": 0.2,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q65",
+      "query": "Em thích giao lưu với sinh viên quốc tế và rèn năng lực ngoại ngữ",
+      "expected_ids": [
+        13,
+        14,
+        15
+      ],
+      "returned_ids": [
+        14,
+        15,
+        13
+      ],
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_at_5": 0.6,
+      "no_match_correct": null
+    },
+    {
+      "query_id": "Q66",
+      "query": "Có chương trình chuyên về chế tạo robot dưới nước không?",
+      "expected_ids": [],
+      "returned_ids": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "precision_at_5": null,
+      "no_match_correct": true
+    },
+    {
+      "query_id": "Q67",
+      "query": "Em cần học bổng chuyên ngành điều dưỡng",
+      "expected_ids": [],
+      "returned_ids": [
+        11
+      ],
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "precision_at_5": null,
+      "no_match_correct": false
+    },
+    {
+      "query_id": "Q68",
+      "query": "Mình muốn được hỗ trợ học nghề làm gốm",
+      "expected_ids": [],
+      "returned_ids": [
+        11
+      ],
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "precision_at_5": null,
+      "no_match_correct": false
+    },
+    {
+      "query_id": "Q69",
+      "query": "Có suất đào tạo thợ điện lạnh không?",
+      "expected_ids": [],
+      "returned_ids": [
+        26
+      ],
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "precision_at_5": null,
+      "no_match_correct": false
+    },
+    {
+      "query_id": "Q70",
+      "query": "Em học năm nhất, GPA 2.0 thì còn suất nào?",
+      "expected_ids": [],
+      "returned_ids": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "precision_at_5": null,
+      "no_match_correct": true
+    }
+  ],
+  "draft_labels": false
+}

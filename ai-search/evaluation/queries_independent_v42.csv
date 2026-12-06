@@ -1,0 +1,21 @@
+﻿query_id,split,intent_group,query,relevant_ids,label_reason,label_status
+Q71,independent_v42,internship,Mình muốn vừa học vừa có dịp thực tập ở công ty công nghệ.,10,Chương trình trực tiếp trao cơ hội thực tập cùng doanh nghiệp công nghệ.,reviewed
+Q72,independent_v42,software,"Em đã tự làm một website nhỏ, có quỹ nào coi trọng sản phẩm tự xây dựng không?",22,Chương trình tập trung năng lực lập trình và sản phẩm phần mềm hoặc dự án cá nhân.,reviewed
+Q73,independent_v42,ai,"Em thích làm mô hình dự đoán bằng dữ liệu, muốn theo hướng máy tự học.",23,"Chương trình chuyên về AI, học máy và khoa học dữ liệu.",reviewed
+Q74,independent_v42,teaching_innovation,Em muốn thử đưa công cụ số vào lớp để học sinh dễ hiểu bài hơn.,21,Mục tiêu trực tiếp là đổi mới giáo dục qua công nghệ hoặc phương pháp giảng dạy.,reviewed
+Q75,independent_v42,leadership,Em thích tổ chức đội nhóm và muốn rèn cách điều hành một tập thể.,13,Chương trình trực tiếp phát triển tư duy lãnh đạo.,reviewed
+Q76,independent_v42,overseas,"Em dự tính học tiếp bên ngoài Việt Nam, có nguồn hỗ trợ nào phù hợp?",16,"Mục tiêu trực tiếp là học tập ở nước ngoài, không chỉ giao lưu quốc tế.",reviewed
+Q77,independent_v42,female,Các bạn là con gái có chương trình tài trợ dành riêng cho mình không?,19,Chương trình chuyên biệt hướng đến nữ sinh.,reviewed
+Q78,independent_v42,hardship_required,Hộ cận nghèo phải nộp giấy xác nhận của địa phương ở những chương trình nào?,12;24;25,Có minh chứng hoàn cảnh khó khăn bắt buộc theo is_required; không tính giấy tùy chọn hoặc chỉ mô tả khó khăn.,reviewed
+Q79,independent_v42,language_optional,"Em chưa thi chứng chỉ tiếng Anh, có nơi nào liệt kê chứng chỉ này chỉ để nộp thêm nếu có?",10,Có chứng chỉ ngoại ngữ tùy chọn; không tính chương trình không liệt kê giấy tờ này.,reviewed
+Q80,independent_v42,language_required,"Em có bằng IELTS, nơi nào bắt buộc phải có minh chứng trình độ ngoại ngữ quốc tế?",13,Có chứng chỉ năng lực ngoại ngữ bắt buộc; không tính chương trình chỉ yêu cầu năng lực chung.,reviewed
+Q81,independent_v42,recommendation,"Người phụ trách câu lạc bộ có thể viết thư tiến cử cho em, hồ sơ nào cần loại thư này?",13;25;29,Có thư giới thiệu bắt buộc cho phép người quản lý tại tổ chức hoặc CLB.,reviewed
+Q82,independent_v42,volunteering_optional,"Em từng đi Mùa hè xanh, hồ sơ nào cho đính kèm giấy tham gia cộng đồng nhưng không bắt buộc?",11;12;24;29,Có minh chứng tình nguyện hoặc hoạt động xã hội tùy chọn.,reviewed
+Q83,independent_v42,combined_year_gpa,"Sắp hết năm thứ ba, điểm tích lũy của mình 3,5 trên 4. Có thể nộp ở đâu?",14;15;16;17;18;19;20;21;22;23,"Chỉ lọc năm 3 và GPA tối thiểu không vượt 3.5, không xét ngành hoặc giấy tờ.",reviewed
+Q84,independent_v42,combined_year_gpa,"Mình là tân sinh viên, GPA hiện tại 3.6. Có quỹ nào nhận không?",15;17;19,"Chỉ lọc năm 1 và GPA tối thiểu không vượt 3.6, không xét ngành hoặc giấy tờ.",reviewed
+Q85,independent_v42,research,Em tìm quỹ không giới hạn ngành học nhưng chú trọng thành tích học tập và đã thực hiện đề tài khoa học.,29,"Mở cho mọi ngành, trực tiếp chú trọng thành tích và nghiên cứu khoa học.",reviewed
+Q86,independent_v42,no_match,"Em muốn theo nghề chơi đàn violin chuyên nghiệp, có quỹ riêng cho hướng này không?",,Không có chương trình chuyên biệt cho âm nhạc.,reviewed
+Q87,independent_v42,no_match,Mình cần tài trợ để học cách trồng và chăm sóc cây ăn trái.,,Không có chương trình chuyên biệt về trồng trọt.,reviewed
+Q88,independent_v42,no_match,"Em đang theo hướng phục chế đồ cổ, có nơi nào hỗ trợ ngành đó không?",,Không có chương trình chuyên biệt về phục chế đồ cổ.,reviewed
+Q89,independent_v42,no_match,Em muốn có suất học nghề làm móng tay.,,Không có chương trình chuyên biệt về nghề làm móng.,reviewed
+Q90,independent_v42,no_eligible,"Điểm trung bình của em 2.4, đang học năm thứ hai, có suất nào đủ điều kiện không?",,Không có học bổng đáp ứng đồng thời năm 2 và GPA 2.4; ID25 không yêu cầu GPA nhưng chỉ dành cho năm 4.,reviewed

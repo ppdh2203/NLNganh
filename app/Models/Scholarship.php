@@ -217,13 +217,35 @@ class Scholarship
               AND s.start_date <= CURDATE()
               AND s.end_date >= CURDATE()
             ORDER BY s.created_at DESC, s.scholarship_id DESC
-            LIMIT 100
         ";
 
         $stmt = $db->prepare($sql);
         $stmt->execute();
 
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $items = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        if (!$items) {
+            return [];
+        }
+
+        // Một truy vấn bổ sung để lấy toàn bộ minh chứng (không N+1).
+        $ids = array_column($items, 'scholarship_id');
+        $placeholders = implode(',', array_fill(0, count($ids), '?'));
+        $docs = $db->prepare("SELECT ar.scholarship_id, rd.document_name,
+            rd.description, rd.is_required
+            FROM application_requirements ar
+            INNER JOIN required_documents rd ON rd.requirement_id = ar.requirement_id
+            WHERE ar.scholarship_id IN ($placeholders)
+            ORDER BY ar.scholarship_id, rd.required_documents_id");
+        $docs->execute($ids);
+        $byId = [];
+        foreach ($docs->fetchAll(PDO::FETCH_ASSOC) as $doc) {
+            $byId[(int) $doc['scholarship_id']][] = $doc;
+        }
+        foreach ($items as &$item) {
+            $item['documents'] = $byId[(int) $item['scholarship_id']] ?? [];
+        }
+        unset($item);
+        return $items;
     }
 
     // Lấy thông tin chi tiết một học bổng theo ID

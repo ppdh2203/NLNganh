@@ -1,0 +1,21 @@
+query_id,split,intent_group,query,relevant_ids,label_reason,label_status
+Q91,holdout_v43,provider,Global Learning,13;14;15;16,Tên nhà cung cấp trùng khớp.,reviewed
+Q92,holdout_v43,major,Học bổng ngành khoa học máy tính,10;23,Ngành Khoa học máy tính được ghi rõ trong required_major; không tính các chương trình mở chung cho mọi ngành.,reviewed
+Q93,holdout_v43,international_exchange,Học bổng giao lưu quốc tế,13;14;15,"Mô tả trực tiếp đề cập hội nhập, diễn đàn/dự án quốc tế hoặc giao lưu quốc tế; không tính du học thuần túy.",reviewed
+Q94,holdout_v43,international_forum,"Em muốn tham dự các diễn đàn dành cho giới trẻ ở nhiều nước, có quỹ nào hỗ trợ việc đó không?",13,Mô tả nêu rõ hỗ trợ tham gia diễn đàn hoặc dự án phát triển cộng đồng quốc tế.,reviewed
+Q95,holdout_v43,financial_hardship,"Tiền sinh hoạt ở trường còn thiếu trước hụt sau, em muốn tìm một nguồn hỗ trợ cho hoàn cảnh của mình.",12;17;24;25,Hỗ trợ tài chính do khó khăn kinh tế hoặc giấy xác nhận hoàn cảnh khó khăn bắt buộc; không tính vượt khó chung hoặc giấy tùy chọn.,reviewed
+Q96,holdout_v43,software,"Mình đang tự xây một phần mềm nhỏ để giải quyết vấn đề trong cuộc sống, có nơi nào đánh giá cao sản phẩm cá nhân không?",22,Mô tả chuyên biệt về sản phẩm phần mềm hoặc dự án công nghệ cá nhân.,reviewed
+Q97,holdout_v43,ai,Em muốn dùng máy tính để nhận ra quy luật từ dữ liệu thực tế và tạo ra công cụ dự báo.,23,"Chuyên về AI, học máy và khoa học dữ liệu; không tính CNTT nói chung.",reviewed
+Q98,holdout_v43,education,"Sau này em muốn truyền đạt kiến thức cho học trò, có quỹ nào đồng hành với con đường này không?",11;20;21,"Chương trình chuyên về sư phạm, đào tạo giáo viên hoặc cải tiến giáo dục.",reviewed
+Q99,holdout_v43,major_unaccented,hb nganh ky thuat phan mem,10;22,Ngành Kỹ thuật phần mềm được ghi rõ trong required_major.,reviewed
+Q100,holdout_v43,provider_unaccented,hb cua future education,11;20;21,"Tên nhà cung cấp trùng khớp, kể cả khi viết thường và viết tắt học bổng.",reviewed
+Q101,holdout_v43,combined_year_gpa,"Em đang học năm hai, điểm trung bình tích lũy 3,3/4 thì có thể nộp những học bổng nào?",14;15;17;18;19;20;21;22,Chỉ xét năm 2 và GPA tối thiểu không vượt 3.3.,reviewed
+Q102,holdout_v43,combined_year_gpa,Sinh viên năm 3 có GPA 3.8 thì đủ điều kiện năm học và điểm ở chương trình nào?,10;12;13;14;15;16;17;18;19;20;21;22;23;27;29,Chỉ xét năm 3 và GPA tối thiểu không vượt 3.8.,reviewed
+Q103,holdout_v43,combined_year_gpa,"Mình là sinh viên năm cuối (năm 4), GPA 2.8, tìm học bổng xét được với mức điểm này.",17;25,Chỉ xét năm 4 và GPA tối thiểu không vượt 2.8; ID25 không giới hạn GPA.,reviewed
+Q104,holdout_v43,transcript_confirmed,Những hồ sơ nào bắt buộc nộp bảng điểm có xác nhận của trường hoặc khoa?,10;11;12;13;24;25;27;29,"Bảng điểm bắt buộc, mô tả có yêu cầu xác nhận; không suy diễn từ bảng điểm chung.",reviewed
+Q105,holdout_v43,award_optional,"Em chưa đạt giải cuộc thi nào, có quỹ nào ghi giấy chứng nhận giải thưởng chỉ nộp khi có không?",10,Tên giấy chứng nhận thành tích/giải thưởng và is_required=false; không tính giấy bắt buộc hoặc giấy không được liệt kê.,reviewed
+Q106,holdout_v43,teaching_essay,Hồ sơ nào cần viết bài giải thích vì sao mình chọn nghề giáo?,11;26;27,"Giấy tờ bắt buộc có mô tả bài luận về lý do lựa chọn ngành sư phạm, kể cả dữ liệu không nhất quán về ngành.",reviewed
+Q107,holdout_v43,no_match,"Em muốn học kỹ thuật làm đồ gốm thủ công, có chương trình riêng cho nghề này không?",,Không có học bổng chuyên biệt cho nghề gốm.,reviewed
+Q108,holdout_v43,no_match,Có học bổng dành riêng cho người muốn trở thành trọng tài bóng đá không?,,Không có học bổng chuyên biệt cho trọng tài thể thao.,reviewed
+Q109,holdout_v43,no_match,Mình muốn theo ngành địa chất để nghiên cứu cấu tạo đá và khoáng vật.,,Không có học bổng chuyên biệt về địa chất.,reviewed
+Q110,holdout_v43,no_eligible,Tân sinh viên có điểm GPA 2.2 thì có học bổng nào đáp ứng cả năm học lẫn mức điểm này không?,,Không có học bổng thỏa mãn năm 1 và GPA 2.2; ID25 không yêu cầu GPA nhưng chỉ nhận năm 4.,reviewed

@@ -1,0 +1,21 @@
+query_id,split,intent_group,query,relevant_ids,label_reason,label_status
+Q31,test,programming,Học bổng chuyên về lập trình,22,Chương trình tập trung rõ ràng vào lập trình/phần mềm; không tính ngành CNTT nói chung.,reviewed
+Q32,test,programming,Phát triển dự án phần mềm cá nhân,22,Chương trình tập trung rõ ràng vào lập trình/phần mềm; không tính ngành CNTT nói chung.,reviewed
+Q33,test,research_ai,Trí tuệ nhân tạo,23,Chương trình tập trung AI/học máy/khoa học dữ liệu.,reviewed
+Q34,test,research_ai,Machine learning,23,Chương trình tập trung AI/học máy/khoa học dữ liệu.,reviewed
+Q35,test,research_ai,hoc bong khoa hoc du lieu,23,Chương trình tập trung AI/học máy/khoa học dữ liệu.,reviewed
+Q36,test,study_abroad,Du học,16,"Mục tiêu trực tiếp là học tập ở nước ngoài, không chỉ giao lưu quốc tế.",reviewed
+Q37,test,study_abroad,Muốn đi học ở nước ngoài,16,"Mục tiêu trực tiếp là học tập ở nước ngoài, không chỉ giao lưu quốc tế.",reviewed
+Q38,test,research_certificate_required,Bắt buộc chứng nhận nghiên cứu khoa học,29,Giấy chứng nhận nghiên cứu khoa học bắt buộc; không lấy các chứng nhận tùy chọn.,reviewed
+Q39,test,research_certificate_required,Hồ sơ phải có giấy chứng nhận NCKH,29,Giấy chứng nhận nghiên cứu khoa học bắt buộc; không lấy các chứng nhận tùy chọn.,reviewed
+Q40,test,student_card,Bản sao thẻ sinh viên,26;27;29,Yêu cầu bản sao thẻ sinh viên.,reviewed
+Q41,test,student_card,Học bổng cần nộp bản photo thẻ sinh viên,26;27;29,Yêu cầu bản sao thẻ sinh viên.,reviewed
+Q42,test,reference_letter,Thư giới thiệu từ giảng viên,13;25;29,Có thư giới thiệu bắt buộc.,reviewed
+Q43,test,reference_letter,Học bổng cần thư giới thiệu,13;25;29,Có thư giới thiệu bắt buộc.,reviewed
+Q44,test,year4,Sinh viên năm tư có thể ứng tuyển,11;12;13;14;15;16;17;18;19;20;21;22;23;25;27,Điều kiện năm học cho phép năm 4. Chưa xét các điều kiện khác.,reviewed
+Q45,test,year4,Học bổng cho sinh viên năm 4,11;12;13;14;15;16;17;18;19;20;21;22;23;25;27,Điều kiện năm học cho phép năm 4. Chưa xét các điều kiện khác.,reviewed
+Q46,test,political_science,Chính trị học,26,Ngành yêu cầu là Chính trị học dù tên học bổng có chữ Công nghệ.,reviewed
+Q47,test,political_science,hoc bong nganh chinh tri hoc,26,Ngành yêu cầu là Chính trị học dù tên học bổng có chữ Công nghệ.,reviewed
+Q48,test,no_match_test,Học bổng ngành hàng hải,,Không có chương trình chuyên biệt tương ứng trong snapshot.,reviewed
+Q49,test,no_match_test,Học bổng đào tạo đầu bếp,,Không có chương trình chuyên biệt tương ứng trong snapshot.,reviewed
+Q50,test,no_match_test,Học bổng ngành kiến trúc,,Không có chương trình chuyên biệt tương ứng trong snapshot.,reviewed

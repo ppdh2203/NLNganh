@@ -1,0 +1,31 @@
+﻿query_id,split,intent_group,query,relevant_ids,label_reason,label_status
+Q01,dev,it_major,Công nghệ thông tin,10;21;22;23;25,Ngành CNTT được nêu rõ trong ngành yêu cầu; không tính ưu tiên công nghệ chung hoặc ngành khác.,draft
+Q02,dev,it_major,CNTT,10;21;22;23;25,Ngành CNTT được nêu rõ trong ngành yêu cầu; không tính ưu tiên công nghệ chung hoặc ngành khác.,draft
+Q03,dev,it_major,hoc bong nganh cong nghe thong tin,10;21;22;23;25,Ngành CNTT được nêu rõ trong ngành yêu cầu; không tính ưu tiên công nghệ chung hoặc ngành khác.,draft
+Q04,dev,it_major,Học bổng cho sinh viên IT,10;21;22;23;25,Ngành CNTT được nêu rõ trong ngành yêu cầu; không tính ưu tiên công nghệ chung hoặc ngành khác.,draft
+Q05,dev,economic_hardship,Sinh viên nghèo,12;17;24;25,Mô tả nêu khó khăn kinh tế hoặc bắt buộc xác nhận hoàn cảnh; không tính minh chứng tùy chọn hoặc vượt khó chung.,draft
+Q06,dev,economic_hardship,Thiếu tiền đóng học phí,12;17;24;25,Mô tả nêu khó khăn kinh tế hoặc bắt buộc xác nhận hoàn cảnh; không tính minh chứng tùy chọn hoặc vượt khó chung.,draft
+Q07,dev,economic_hardship,Khó khăn tài chính,12;17;24;25,Mô tả nêu khó khăn kinh tế hoặc bắt buộc xác nhận hoàn cảnh; không tính minh chứng tùy chọn hoặc vượt khó chung.,draft
+Q08,dev,economic_hardship,Gia đình không đủ điều kiện kinh tế,12;17;24;25,Mô tả nêu khó khăn kinh tế hoặc bắt buộc xác nhận hoàn cảnh; không tính minh chứng tùy chọn hoặc vượt khó chung.,draft
+Q09,dev,education,Sư phạm,11;20;21,"Đối tượng hoặc chủ đề chính thuộc sư phạm, giáo dục; không lấy bài luận mẫu bị dùng lại ở ngành khác.",draft
+Q10,dev,education,Học bổng dành cho người muốn làm giáo viên,11;20;21,"Đối tượng hoặc chủ đề chính thuộc sư phạm, giáo dục; không lấy bài luận mẫu bị dùng lại ở ngành khác.",draft
+Q11,dev,education,hoc bong nganh giao duc,11;20;21,"Đối tượng hoặc chủ đề chính thuộc sư phạm, giáo dục; không lấy bài luận mẫu bị dùng lại ở ngành khác.",draft
+Q12,dev,language,Học bổng ngoại ngữ,13;14;15,Ngoại ngữ là nội dung chương trình hoặc chứng chỉ ngoại ngữ bắt buộc; không tính chứng chỉ tùy chọn.,draft
+Q13,dev,language,Sinh viên giỏi tiếng Anh,13;14;15,Ngoại ngữ là nội dung chương trình hoặc chứng chỉ ngoại ngữ bắt buộc; không tính chứng chỉ tùy chọn.,draft
+Q14,dev,language,Có năng lực ngoại ngữ,13;14;15,Ngoại ngữ là nội dung chương trình hoặc chứng chỉ ngoại ngữ bắt buộc; không tính chứng chỉ tùy chọn.,draft
+Q15,dev,women,Học bổng cho nữ sinh,19,Đối tượng nữ sinh được nêu rõ.,draft
+Q16,dev,women,Con gái học đại học có học bổng riêng không,19,Đối tượng nữ sinh được nêu rõ.,draft
+Q17,dev,year1,Học bổng sinh viên năm nhất,12;15;17;19;24,"Điều kiện năm học cho phép năm nhất (1, >=1, hoặc danh sách chứa 1).",draft
+Q18,dev,year1,Sinh viên mới vào đại học năm 1,12;15;17;19;24,"Điều kiện năm học cho phép năm nhất (1, >=1, hoặc danh sách chứa 1).",draft
+Q19,dev,gpa_at_most_3,GPA 3.0 có học bổng nào,15;17;19;20;21;25,"GPA tối thiểu không quá 3.0 hoặc không yêu cầu GPA. Chưa xét ngành, năm hay minh chứng.",draft
+Q20,dev,gpa_at_most_3,Điểm trung bình 3 trên thang 4,15;17;19;20;21;25,"GPA tối thiểu không quá 3.0 hoặc không yêu cầu GPA. Chưa xét ngành, năm hay minh chứng.",draft
+Q21,dev,provider_bright,Bright Scholarship,12;17;18;19,Tên nhà cung cấp chính xác.,draft
+Q22,dev,provider_bright,Học bổng của Bright Scholarship,12;17;18;19,Tên nhà cung cấp chính xác.,draft
+Q23,dev,leadership,Lãnh đạo trẻ,13,Chương trình tập trung vào năng lực lãnh đạo.,draft
+Q24,dev,leadership,Phát triển kỹ năng lãnh đạo,13,Chương trình tập trung vào năng lực lãnh đạo.,draft
+Q25,dev,volunteer_optional,Minh chứng hoạt động tình nguyện không bắt buộc,11;12;24;29,"Có giấy chứng nhận tình nguyện/hoạt động xã hội tùy chọn, không chỉ đề cập hoạt động trong mô tả.",draft
+Q26,dev,volunteer_optional,Giấy chứng nhận hoạt động xã hội tùy chọn,11;12;24;29,"Có giấy chứng nhận tình nguyện/hoạt động xã hội tùy chọn, không chỉ đề cập hoạt động trong mô tả.",draft
+Q27,dev,no_match_dev,Sửa chữa xe máy,,Không có chương trình chuyên biệt tương ứng trong snapshot.,draft
+Q28,dev,no_match_dev,Học bổng ngành nha khoa,,Không có chương trình chuyên biệt tương ứng trong snapshot.,draft
+Q29,dev,no_match_dev,Học bổng đào tạo phi công,,Không có chương trình chuyên biệt tương ứng trong snapshot.,draft
+Q30,dev,no_match_dev,Học bổng ngành thú y,,Không có chương trình chuyên biệt tương ứng trong snapshot.,draft
