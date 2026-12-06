@@ -12,7 +12,11 @@ htmlspecialchars((string) ($value ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 
 $id = (int) $scholarship['scholarship_id'];
 
-$oldScholarship = is_array($oldScholarship ?? null) ? $oldScholarship : [];
+$oldScholarship = $oldScholarship ?? [];
+
+if (!is_array($oldScholarship)) {
+    $oldScholarship = [];
+}
 $hasOldScholarship = (bool) ($hasOldScholarship ?? false);
 $documents = $documents ?? [];
 $criteria = $criteria ?? [];
@@ -23,16 +27,17 @@ $isRejected = $scholarship['status'] === 'Rejected';
 ?>
 
 <?php if (!empty($formBlocked)): ?>
-<section class="provider-dashboard">
-    <div class="provider-card">
-        <h2 class="h4 fw-bold mb-3">Chỉnh sửa học bổng</h2>
-        <div class="alert alert-danger" role="alert">
-            <i class="bi bi-exclamation-circle me-2"></i><?= $e($formError) ?>
+    <section class="provider-dashboard">
+        <div class="provider-card">
+            <h2 class="h4 fw-bold mb-3">Chỉnh sửa học bổng</h2>
+            <div class="alert alert-danger" role="alert">
+                <i class="bi bi-exclamation-circle me-2"></i><?= $e($formError) ?>
+            </div>
+            <a class="btn btn-provider" href="/provider/scholarships/<?= $id ?>">Quay lại chi tiết học bổng</a>
         </div>
-        <a class="btn btn-provider" href="/provider/scholarships/<?= $id ?>">Quay lại chi tiết học bổng</a>
-    </div>
-</section>
-<?php return; endif; ?>
+    </section>
+<?php return;
+endif; ?>
 
 <section class="provider-dashboard">
     <div class="mb-4">
@@ -49,11 +54,11 @@ $isRejected = $scholarship['status'] === 'Rejected';
     </div>
 
     <?php if (is_string($formError) && $formError !== ''): ?>
-            <div class="alert alert-danger d-flex align-items-start gap-2" role="alert">
-                <i class="bi bi-exclamation-circle flex-shrink-0"></i>
-                <span><?= $e($formError) ?></span>
-            </div>
-            <?php endif; ?>
+        <div class="alert alert-danger d-flex align-items-start gap-2" role="alert">
+            <i class="bi bi-exclamation-circle flex-shrink-0"></i>
+            <span><?= $e($formError) ?></span>
+        </div>
+    <?php endif; ?>
 
     <form action="/provider/scholarships/<?= $id ?>/edit"
         method="POST"
@@ -173,119 +178,119 @@ $isRejected = $scholarship['status'] === 'Rejected';
 
         <!-- 4. Thiết lập tiêu chí chấm điểm -->
         <div class="provider-card mb-4">
-        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
 
-            <h3 class="h6 fw-bold mb-0">
-                <i class="bi bi-list-check me-2"></i>
-                Thiết lập tiêu chí chấm điểm
-            </h3>
+                <h3 class="h6 fw-bold mb-0">
+                    <i class="bi bi-list-check me-2"></i>
+                    Thiết lập tiêu chí chấm điểm
+                </h3>
 
-        </div>
-
-        <p class="text-muted small mb-3">
-            Tiêu chí chính được tạo tự động.
-            Tất cả tiêu chí sử dụng thang điểm 10.
-        </p>
-
-        <div class="bg-light rounded-3 p-3 mb-4 small">
-
-            <div class="mb-2">
-                <i class="bi bi-info-circle me-1"></i>
-                <strong>Quy định chấm điểm</strong>
             </div>
 
-            <ul class="mb-0 ps-3">
-                <li>
-                    Tổng trọng số các tiêu chí chính
-                    phải bằng 100%.
-                </li>
+            <p class="text-muted small mb-3">
+                Tiêu chí chính được tạo tự động.
+                Tất cả tiêu chí sử dụng thang điểm 10.
+            </p>
 
-                <li>
-                    GPA được hệ thống tính điểm tự động.
-                    Provider có thể điều chỉnh khi đánh giá.
-                </li>
+            <div class="bg-light rounded-3 p-3 mb-4 small">
 
-                <li>
-                    Tiêu chí chính tự tạo từ GPA và giấy tờ bắt buộc.
-                    Bỏ chọn Tính điểm nếu chỉ dùng để xác minh.
-                </li>
+                <div class="mb-2">
+                    <i class="bi bi-info-circle me-1"></i>
+                    <strong>Quy định chấm điểm</strong>
+                </div>
 
-                <li>
-                    Tiêu chí liên kết với giấy tờ không bắt buộc
-                    được tính vào điểm cộng.
-                </li>
+                <ul class="mb-0 ps-3">
+                    <li>
+                        Tổng trọng số các tiêu chí chính
+                        phải bằng 100%.
+                    </li>
 
-                <li>
-                    Sinh viên không có minh chứng không bắt buộc
-                    sẽ không bị trừ điểm chính.
-                </li>
-            </ul>
-        </div>
+                    <li>
+                        GPA được hệ thống tính điểm tự động.
+                        Provider có thể điều chỉnh khi đánh giá.
+                    </li>
 
-        <!-- Tiêu chí chính -->
-        <h4 class="h6 fw-semibold mb-3">
-            Tiêu chí chính
-        </h4>
+                    <li>
+                        Tiêu chí chính tự tạo từ GPA và giấy tờ bắt buộc.
+                        Bỏ chọn Tính điểm nếu chỉ dùng để xác minh.
+                    </li>
 
-        <div id="mainCriteriaList"></div>
+                    <li>
+                        Tiêu chí liên kết với giấy tờ không bắt buộc
+                        được tính vào điểm cộng.
+                    </li>
 
-        <p id="mainCriteriaEmpty"
-            class="text-muted small">
-            Chưa có tiêu chí chính.
-        </p>
+                    <li>
+                        Sinh viên không có minh chứng không bắt buộc
+                        sẽ không bị trừ điểm chính.
+                    </li>
+                </ul>
+            </div>
 
-        <div class="d-flex justify-content-between align-items-center bg-light rounded-3 p-3 mb-4">
-
-            <span class="fw-semibold">
-                Tổng trọng số tiêu chí chính
-            </span>
-
-            <span id="mainWeightTotal"
-                class="fw-bold text-danger">
-                0/100%
-            </span>
-
-        </div>
-
-        <!-- Tiêu chí điểm cộng -->
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <h4 class="h6 fw-semibold mb-0">
-                Tiêu chí điểm cộng
+            <!-- Tiêu chí chính -->
+            <h4 class="h6 fw-semibold mb-3">
+                Tiêu chí chính
             </h4>
 
-            <button type="button"
-                id="addCriterion"
-                class="btn btn-outline-primary btn-sm">
-                <i class="bi bi-plus-lg me-1"></i>
-                Thêm tiêu chí phụ
-            </button>
-        </div>
+            <div id="mainCriteriaList"></div>
 
-        <div id="bonusCriteriaList"></div>
+            <p id="mainCriteriaEmpty"
+                class="text-muted small">
+                Chưa có tiêu chí chính.
+            </p>
 
-        <p id="bonusCriteriaEmpty"
-            class="text-muted small">
-            Chưa có tiêu chí điểm cộng.
-        </p>
+            <div class="d-flex justify-content-between align-items-center bg-light rounded-3 p-3 mb-4">
 
-        <div class="d-flex justify-content-between align-items-center bg-light rounded-3 p-3">
+                <span class="fw-semibold">
+                    Tổng trọng số tiêu chí chính
+                </span>
 
-            <span class="fw-semibold">
-                Tổng điểm cộng tối đa
-            </span>
+                <span id="mainWeightTotal"
+                    class="fw-bold text-danger">
+                    0/100%
+                </span>
 
-            <span id="bonusWeightTotal"
-                class="fw-bold text-success">
-                +0 điểm
-            </span>
+            </div>
 
-        </div>
+            <!-- Tiêu chí điểm cộng -->
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="h6 fw-semibold mb-0">
+                    Tiêu chí điểm cộng
+                </h4>
 
-        <!-- Thông báo lỗi -->
-        <div id="criteriaError"
-            class="alert alert-danger mt-3 mb-0 d-none"
-            role="alert">
-        </div>
+                <button type="button"
+                    id="addCriterion"
+                    class="btn btn-outline-primary btn-sm">
+                    <i class="bi bi-plus-lg me-1"></i>
+                    Thêm tiêu chí phụ
+                </button>
+            </div>
+
+            <div id="bonusCriteriaList"></div>
+
+            <p id="bonusCriteriaEmpty"
+                class="text-muted small">
+                Chưa có tiêu chí điểm cộng.
+            </p>
+
+            <div class="d-flex justify-content-between align-items-center bg-light rounded-3 p-3">
+
+                <span class="fw-semibold">
+                    Tổng điểm cộng tối đa
+                </span>
+
+                <span id="bonusWeightTotal"
+                    class="fw-bold text-success">
+                    +0 điểm
+                </span>
+
+            </div>
+
+            <!-- Thông báo lỗi -->
+            <div id="criteriaError"
+                class="alert alert-danger mt-3 mb-0 d-none"
+                role="alert">
+            </div>
 
         </div>
 
@@ -779,10 +784,14 @@ $isRejected = $scholarship['status'] === 'Rejected';
         let feedbackIndex = 0;
         const fieldFeedback = new WeakMap();
         const fieldNames = {
-            scholarship_name: 'tên học bổng', amount: 'giá trị học bổng',
-            start_date: 'ngày bắt đầu', end_date: 'hạn nộp hồ sơ',
-            description: 'mô tả học bổng', required_gpa: 'GPA',
-            required_year: 'năm học', required_major: 'ngành học'
+            scholarship_name: 'tên học bổng',
+            amount: 'giá trị học bổng',
+            start_date: 'ngày bắt đầu',
+            end_date: 'hạn nộp hồ sơ',
+            description: 'mô tả học bổng',
+            required_gpa: 'GPA',
+            required_year: 'năm học',
+            required_major: 'ngành học'
         };
 
         function getFieldError(field) {
@@ -872,8 +881,13 @@ $isRejected = $scholarship['status'] === 'Rejected';
                 if (message && !firstInvalid) firstInvalid = field;
             }
             if (firstInvalid) {
-                firstInvalid.focus({preventScroll: true});
-                firstInvalid.scrollIntoView({behavior: 'smooth', block: 'center'});
+                firstInvalid.focus({
+                    preventScroll: true
+                });
+                firstInvalid.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                });
                 return false;
             }
             return true;
@@ -882,8 +896,7 @@ $isRejected = $scholarship['status'] === 'Rejected';
         function updateFieldFeedback(event) {
             const field = event.target;
             if (!field.matches('input, textarea, select') || field.type === 'hidden') return;
-            if (attemptedSubmit || field.classList.contains('is-invalid') ||
-                ['amount', 'required_gpa', 'required_year', 'end_date'].includes(field.name)) {
+            if (attemptedSubmit || field.classList.contains('is-invalid') || ['amount', 'required_gpa', 'required_year', 'end_date'].includes(field.name)) {
                 if (field.value !== '' || attemptedSubmit || event.type === 'focusout' || field.validity.badInput) {
                     renderFieldError(field, getFieldError(field));
                 } else {

@@ -580,9 +580,43 @@ $recentScholarships =
     </div>
 
     <div class="admin-section-card">
-        <div class="d-flex justify-content-between align-items-center mb-3">
+        <!-- Tìm kiếm và lọc tài khoản -->
+        <div class="row g-3 mb-4">
+            <div class="col-12 col-lg-4">
+                <label for="adminAccountSearch" class="form-label fw-semibold small">Tìm kiếm</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                    <input type="search" id="adminAccountSearch" class="form-control"
+                        placeholder="Nhập họ tên hoặc email...">
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <label for="adminAccountRole" class="form-label fw-semibold small">Vai trò</label>
+                <select id="adminAccountRole" class="form-select">
+                    <option value="">Tất cả vai trò</option>
+                    <option value="Student">Sinh viên</option>
+                    <option value="Provider">Nhà cung cấp</option>
+                </select>
+            </div>
+            <div class="col-6 col-lg-3">
+                <label for="adminAccountStatus" class="form-label fw-semibold small">Trạng thái</label>
+                <select id="adminAccountStatus" class="form-select">
+                    <option value="">Tất cả trạng thái</option>
+                    <option value="Active">Đang hoạt động</option>
+                    <option value="Locked">Đã khóa</option>
+                </select>
+            </div>
+            <div class="col-12 col-lg-2 d-flex align-items-end">
+                <button type="button" id="adminResetAccountFilters"
+                    class="btn btn-outline-primary admin-provider-btn w-100">
+                    <i class="bi bi-arrow-clockwise me-1"></i>Đặt lại
+                </button>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
             <h3 class="h6 fw-bold mb-0">Danh sách tài khoản</h3>
-            <span class="text-muted small">Tổng: <?= count($accounts) ?> tài khoản</span>
+            <span class="text-muted small" aria-live="polite">Hiển thị <strong id="adminAccountCount"><?= count($accounts) ?></strong> / <?= count($accounts) ?> tài khoản</span>
         </div>
 
         <div class="table-responsive">
@@ -609,7 +643,11 @@ $recentScholarships =
                             default => 'secondary'
                         };
                         ?>
-                        <tr>
+                        <tr data-admin-account-row
+                            data-name="<?= $adminEscape($account['display_name'] ?: 'Chưa cập nhật') ?>"
+                            data-email="<?= $adminEscape($account['email']) ?>"
+                            data-role="<?= $adminEscape($role) ?>"
+                            data-status="<?= $adminEscape($status) ?>">
                             <td class="fw-semibold"><?= htmlspecialchars($account['display_name'] ?: 'Chưa cập nhật', ENT_QUOTES, 'UTF-8') ?></td>
                             <td><?= htmlspecialchars($account['email'], ENT_QUOTES, 'UTF-8') ?></td>
                             <td><?= $role === 'Student' ? 'Sinh viên' : 'Nhà cung cấp' ?></td>
@@ -632,16 +670,78 @@ $recentScholarships =
                         </tr>
                     <?php endforeach; ?>
 
-                    <?php if (empty($accounts)): ?>
-                        <tr>
-                            <td colspan="6" class="text-center text-muted py-4">Chưa có tài khoản nào.</td>
-                        </tr>
-                    <?php endif; ?>
+                    <tr id="adminAccountEmpty" class="<?= empty($accounts) ? '' : 'd-none' ?>">
+                        <td colspan="6" class="text-center text-muted py-5">
+                            <i class="bi bi-search fs-3 d-block mb-2"></i>
+                            Không tìm thấy tài khoản phù hợp.
+                        </td>
+                    </tr>
                 </tbody>
             </table>
         </div>
     </div>
 </section>
+
+<!-- Tìm kiếm và lọc tài khoản -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const panel = document.querySelector('[data-admin-panel="users"]');
+        if (!panel) return;
+
+        const searchInput = panel.querySelector('#adminAccountSearch');
+        const roleFilter = panel.querySelector('#adminAccountRole');
+        const statusFilter = panel.querySelector('#adminAccountStatus');
+        const resetButton = panel.querySelector('#adminResetAccountFilters');
+        const countElement = panel.querySelector('#adminAccountCount');
+        const emptyRow = panel.querySelector('#adminAccountEmpty');
+        const rows = Array.from(panel.querySelectorAll('[data-admin-account-row]'));
+        if (!searchInput || !roleFilter || !statusFilter || !resetButton || !countElement || !emptyRow) return;
+
+        function normalize(value) {
+            return String(value ?? '')
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/đ/g, 'd')
+                .trim();
+        }
+
+        function filterAccounts() {
+            const keyword = normalize(searchInput.value);
+            const role = roleFilter.value;
+            const status = statusFilter.value;
+            let visibleCount = 0;
+
+            rows.forEach(row => {
+                const matchesKeyword = !keyword ||
+                    normalize(row.dataset.name).includes(keyword) ||
+                    normalize(row.dataset.email).includes(keyword);
+                const matchesRole = !role || row.dataset.role === role;
+                const matchesStatus = !status || row.dataset.status === status;
+                const visible = matchesKeyword && matchesRole && matchesStatus;
+
+                row.classList.toggle('d-none', !visible);
+                if (visible) visibleCount++;
+            });
+
+            countElement.textContent = visibleCount;
+            emptyRow.classList.toggle('d-none', visibleCount !== 0);
+        }
+
+        searchInput.addEventListener('input', filterAccounts);
+        roleFilter.addEventListener('change', filterAccounts);
+        statusFilter.addEventListener('change', filterAccounts);
+        resetButton.addEventListener('click', function() {
+            searchInput.value = '';
+            roleFilter.value = '';
+            statusFilter.value = '';
+            filterAccounts();
+        });
+
+        filterAccounts();
+    });
+</script>
+
 
 
 <!-- DUYỆT NHÀ CUNG CẤP -->
